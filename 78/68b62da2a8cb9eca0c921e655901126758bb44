@@ -1,0 +1,109 @@
+GraphPuzzles/Audit.lean
+  s_919c2046fadd89::t_4d647f95348c8a 9
+GraphPuzzles/Claims.lean
+  s_919c2046fadd89::t_24af9609861da0 10
+GraphPuzzles/PrimitiveSnark/AssemblyBasics.lean
+  s_919c2046fadd89::t_ef789842fba7e0 1-141
+GraphPuzzles/PrimitiveSnark/AssemblyDecomp.lean
+  s_919c2046fadd89::t_cf960c02acb2bc 1-145
+GraphPuzzles/PrimitiveSnark/AssemblySmallOrder.lean
+  s_919c2046fadd89::t_ff50d9f851a857 1-128
+GraphPuzzles/PrimitiveSnark/Audit.lean
+  s_919c2046fadd89::t_3332e48169ff04 1-95
+GraphPuzzles/PrimitiveSnark/Claims.lean
+  s_919c2046fadd89::t_5a0e015aa5c45e 1-238
+GraphPuzzles/PrimitiveSnark/CompletionBasic.lean
+  s_919c2046fadd89::t_ae289dc85fee69 1-382
+GraphPuzzles/PrimitiveSnark/CompletionClosure.lean
+  s_919c2046fadd89::t_6acf94ef60dac7 1-471
+GraphPuzzles/PrimitiveSnark/CompletionDigons.lean
+  s_919c2046fadd89::t_4ec6772ca7fc76 1-1008
+GraphPuzzles/PrimitiveSnark/CompletionGlueDefs.lean
+  s_919c2046fadd89::t_4b7d5755f5f239 1-628
+GraphPuzzles/PrimitiveSnark/CompletionGlueProps.lean
+  s_919c2046fadd89::t_f4da3c4e1674ae 1-644
+GraphPuzzles/PrimitiveSnark/CompletionHp.lean
+  s_919c2046fadd89::t_957d8c7f974870 1-538
+GraphPuzzles/PrimitiveSnark/CompletionMain.lean
+  s_919c2046fadd89::t_036184ea0a6923 1-226
+GraphPuzzles/PrimitiveSnark/CompletionOrder.lean
+  s_919c2046fadd89::t_f098f722f8b77b 1-407
+GraphPuzzles/PrimitiveSnark/CompletionPetersen.lean
+  s_919c2046fadd89::t_bae45d45da3eda 1-184
+GraphPuzzles/PrimitiveSnark/CompletionPetersenFacts.lean
+  s_919c2046fadd89::t_1467d92c3bd4cc 1-89
+GraphPuzzles/PrimitiveSnark/CutBasics.lean
+  s_919c2046fadd89::t_18bb07963e90ae 1-940
+GraphPuzzles/PrimitiveSnark/CutBranch.lean
+  s_919c2046fadd89::t_892b6d703948f4 1-376
+GraphPuzzles/PrimitiveSnark/CutMain.lean
+  s_919c2046fadd89::t_50c1f94e92293a 1-58
+GraphPuzzles/PrimitiveSnark/CutMovable.lean
+  s_919c2046fadd89::t_e16f0d1d3ed003 1-137
+GraphPuzzles/PrimitiveSnark/CutPartition.lean
+  s_919c2046fadd89::t_4d4c611d856376 1-210
+GraphPuzzles/PrimitiveSnark/CutRich.lean
+  s_919c2046fadd89::t_c7f1209213e717 1-471
+GraphPuzzles/PrimitiveSnark/CutTrees.lean
+  s_919c2046fadd89::t_0dbf5f12cb3635 1-87
+GraphPuzzles/PrimitiveSnark/CutUnicyclic.lean
+  s_919c2046fadd89::t_4c599e8c1c1267 1-424
+GraphPuzzles/PrimitiveSnark/Defs.lean
+  s_919c2046fadd89::t_f562c124af6f3a 1-374
+GraphPuzzles/PrimitiveSnark/IsoMain.lean
+  s_919c2046fadd89::t_98d556f85c5ebb 1-366
+GraphPuzzles/PrimitiveSnark/JunctionBasic.lean
+  s_919c2046fadd89::t_5c123bad65e04b 1-553
+GraphPuzzles/PrimitiveSnark/JunctionIso.lean
+  s_919c2046fadd89::t_7efd4ccb7c4061 1-485
+GraphPuzzles/PrimitiveSnark/JunctionMain.lean
+  s_919c2046fadd89::t_bd2249988ca79d 1-325
+GraphPuzzles/PrimitiveSnark/JunctionRecog.lean
+  s_919c2046fadd89::t_168fcdbb11b1a2 1-269
+GraphPuzzles/PrimitiveSnark/JunctionThread.lean
+  s_919c2046fadd89::t_ca1abf5b87cf0d 1-525
+GraphPuzzles/PrimitiveSnark/README.md
+  s_919c2046fadd89::t_69ed4201ab6911 1-98
+GraphPuzzles/PrimitiveSnark/SmallBlanusaCommon.lean
+  s_919c2046fadd89::t_837e49a88d5537 1-78
+GraphPuzzles/PrimitiveSnark/SmallBlanusaOne.lean
+  s_919c2046fadd89::t_d085e487387df6 1-91
+GraphPuzzles/PrimitiveSnark/SmallBlanusaTwo.lean
+  s_919c2046fadd89::t_2a16dec845959b 1-91
+GraphPuzzles/PrimitiveSnark/SmallBridges.lean
+  s_919c2046fadd89::t_bb0858db1f6650 1-112
+GraphPuzzles/PrimitiveSnark/SmallCheck.lean
+  s_919c2046fadd89::t_a1a0cf26f32173 1-330
+GraphPuzzles/PrimitiveSnark/SmallData.lean
+  s_919c2046fadd89::t_3fbf689f67ddeb 1-452
+GraphPuzzles/PrimitiveSnark/SmallDumbbell.lean
+  s_919c2046fadd89::t_51a21a274c0ae2 1-445
+GraphPuzzles/PrimitiveSnark/SmallMain.lean
+  s_919c2046fadd89::t_a69566d2f1c73a 1-86
+GraphPuzzles/PrimitiveSnark/SmallPetersen.lean
+  s_919c2046fadd89::t_0615b57ea09501 1-44
+GraphPuzzles/PrimitiveSnark/StNumBasic.lean
+  s_919c2046fadd89::t_09111eca9b5c74 1-513
+GraphPuzzles/PrimitiveSnark/StNumMain.lean
+  s_919c2046fadd89::t_aea1b8ae90de6e 1-102
+GraphPuzzles/README.md
+  s_919c2046fadd89::t_aa3053d6cbe0a5 17,173
+publication/public-manifest.json
+  s_919c2046fadd89::t_3c13bf3dd209a5 11,747-787,3883-4050
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "7868b62da2a8cb9eca0c921e655901126758bb44",
+  "prompts": {},
+  "sessions": {
+    "s_919c2046fadd89": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "19e4d5fc-dead-4dd4-ad4a-c0daa5c9d85f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
