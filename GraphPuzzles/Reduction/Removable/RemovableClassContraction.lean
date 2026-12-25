@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.RemovableContractionBasics
-import GraphPuzzles.Reduction.Removable.RemovableClass
+module
+
+public import GraphPuzzles.Reduction.Removable.RemovableContractionBasics
+public import GraphPuzzles.Reduction.Removable.RemovableClass
+
+@[expose] public section
 
 /-! Transport removable edge classes through separating-cut contractions. -/
 

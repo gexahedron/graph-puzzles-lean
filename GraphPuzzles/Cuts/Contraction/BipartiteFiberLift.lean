@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.RobustNearBrick
-import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+module
+
+public import GraphPuzzles.Bricks.RobustNearBrick
+public import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+
+@[expose] public section
 
 /-! Bipartiteness of a fiber persists when a bipartite contracted shore is expanded. -/
 
@@ -19,7 +23,7 @@ theorem IsBipartiteOn.expandedContractShore_of_pole_not_mem {X : Finset V}
   have h1Q := (mem_expandedContractShore X Q _).mp h1
   have h0X : H.endAt e 0 ∈ X := by
     by_contra hh
-    exact hn (by simpa only [contractVertex, dif_neg hh] using h0Q)
+    exact hn (by simpa only [contractVertex, dite_eq_right hh] using h0Q)
   exact hc ⟨e, mem_meets.mpr ⟨0, h0X⟩⟩ h0Q h1Q
 
 omit [DecidableEq E] in
@@ -33,7 +37,7 @@ theorem IsBipartiteOn.expandedContractShore {X : Finset V} {Q : Finset (Option X
   · have hsub : Finset.univ \ X ⊆ LoopMultigraph.expandedContractShore X Q := by
       intro v hv
       have hvX := (Finset.mem_sdiff.mp hv).2
-      simpa only [mem_expandedContractShore, contractVertex, dif_neg hvX] using hn
+      simpa only [mem_expandedContractShore, contractVertex, dite_eq_right hvX] using hn
     have hI : (H.contract ((Finset.univ \ X) ∩ LoopMultigraph.expandedContractShore X Q)).IsBipartite := by
       rwa [Finset.inter_eq_left.mpr hsub]
     apply IsBipartiteOn.glue_contract_region hI

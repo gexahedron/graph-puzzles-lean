@@ -1,4 +1,8 @@
-import GraphPuzzles.Bricks.Brick
+module
+
+public import GraphPuzzles.Bricks.Brick
+
+@[expose] public section
 
 /-! Induced endpoint graphs and matchings on a specified vertex set. -/
 

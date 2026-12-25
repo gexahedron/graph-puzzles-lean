@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.OddEarDecomposition
-import GraphPuzzles.Ears.OddEarMatching
+module
+
+public import GraphPuzzles.Ears.OddEarDecomposition
+public import GraphPuzzles.Ears.OddEarMatching
+
+@[expose] public section
 
 /-! Odd-ear decompositions indexed by their last ear outside a specified edge set. -/
 

@@ -1,4 +1,9 @@
-import Mathlib.Data.Finset.Card
+module
+
+public import Mathlib.Data.Finset.Basic
+public import Mathlib.Data.Finset.Card
+
+@[expose] public section
 
 /-! Counting predicates on a three-element finite type. -/
 
@@ -17,7 +22,7 @@ theorem card_filter_of_three {α : Type*} [Fintype α] [DecidableEq α] (y₁ y�
     rcases hcases x with rfl | rfl | rfl <;> simp
   rw [huniv, Finset.filter_insert, Finset.filter_insert, Finset.filter_singleton]
   by_cases ha : P y₁ <;> by_cases hb : P y₂ <;> by_cases hc : P y₃ <;>
-    simp only [ha, hb, hc, if_true, if_false] <;>
+    simp only [ha, hb, hc, ite_true, ite_false] <;>
     simp [Finset.card_insert_of_notMem, h12, h13, h23]
 
 

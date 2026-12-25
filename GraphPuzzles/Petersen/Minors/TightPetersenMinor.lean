@@ -1,7 +1,11 @@
-import GraphPuzzles.Reduction.Parallel.ParallelReduction
-import GraphPuzzles.Cuts.CutWitness
-import GraphPuzzles.Cuts.CutCharacteristic
-import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelReduction
+public import GraphPuzzles.Cuts.CutWitness
+public import GraphPuzzles.Cuts.CutCharacteristic
+public import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+
+@[expose] public section
 
 /-! The cut-preserving Petersen exception needed by the near-brick induction. -/
 

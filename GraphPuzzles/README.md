@@ -13,6 +13,9 @@ the source layout, and how to build and check the proofs.
 | Unique factorisations of hypohamiltonian, permutation and hypohamiltonian permutation snarks | `GraphPuzzles.Results.SnarkFactorisation` |
 | Four perfect matchings for snarks with a two-circuit 2-factor | `GraphPuzzles.Results.TwoCircuitFourMatchings` |
 | Oriented five-cycle double covers of colouring-defect-three snarks, containing each optimal triple's core | `GraphPuzzles.Results.OrientedFiveCycleDoubleCover` |
+| Seven further papers on flows, colourings, decompositions and hexagons | [GraphPuzzles.HexagonMathClaims](HexagonMathClaims.lean) |
+
+The [paper index](../README.md) links the individual statements and solutions.
 
 Import `GraphPuzzles` for the results together, or import one of the entry
 points above. The declarations share the `GraphPuzzles` namespace.
@@ -171,39 +174,15 @@ are defined in `FinGraph/`.
 
 ## Build and verify
 
-Lean is pinned to `v4.31.0`, Mathlib to
-`9a9483a92959bc92bd6a60176dd1fe597298c1f8`, and `cdc_lean` to
-`577e9d9ea326d520f80672ee69b830bf1d513df5`.
+Lean and Mathlib are at `v4.37.1`. The Mathlib revision is
+`58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`.
+The [CDC port](https://github.com/gexahedron/cdc-lean/tree/8d3633d799400c4a2e0c2ae4366e533f60966a15)
+is pinned in the same manifest.
 
-```bash
-lake exe cache get
-LEAN_NUM_THREADS=1 lake --wfail build
-LEAN_NUM_THREADS=1 lake --wfail build GraphPuzzles.Audit
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 GraphPuzzles/Audit.lean
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 checks/CycleDoubleCover.lean
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 checks/StrongFiveCycleDoubleCover.lean
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 checks/SnarkFactorisation.lean
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 checks/TwoCircuitFourMatchings.lean
-LEAN_NUM_THREADS=1 lake env lean -j1 -M4096 checks/OrientedFiveCycleDoubleCover.lean
-LEAN_NUM_THREADS=1 lake --wfail build SabidussiSolution
-python3 tools/publication.py check --public-tree
-```
-
-`lake-manifest.json` records the dependency revisions. Use `lake update` only
-when intentionally changing those pins. A missing dependency cache can
-require a larger local build; inspect available RAM and disk first and use
-one Lean worker.
-
-`Audit.lean` checks the exact axioms of the result declarations and
-intermediate constructions. Its guards permit only `propext`,
-`Classical.choice`, and `Quot.sound`. The [verification record](../VERIFICATION.md)
-describes the checks performed for this release. The exported files and
-their import closure are recorded in `publication/public-manifest.json`.
-
-`SabidussiChallenge.lean` is the trusted Comparator specification and contains
-an intentional proof placeholder. `SabidussiSolution.lean` supplies the
-checked proof. The placeholder is outside the production library and its
-axiom audit.
+See the [verification guide](../VERIFICATION.md) for the full build, individual
+statements and exact axiom checks. The production library has no proof holes.
+The separate Comparator challenges use deliberate placeholders to specify
+the claims independently of the solutions.
 
 ## Licensing and citation
 

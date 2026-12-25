@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorQuasiHelpers
+module
+
+public import GraphPuzzles.Factorization.FactorQuasiHelpers
+
+@[expose] public section
 
 /-!
 # A join along `∂W` is a cap along `∂Z` when `W = Z ∪ {x, y}` with `x ~ y`
@@ -272,8 +276,8 @@ theorem join_is_cap : ∃ m, Nonempty (Iso (join hPW mW) (cap hPZ m)) := by
           rw [hne']
           unfold nz
           by_cases hc : lz ∈ couple₁ hPW mW
-          · rw [if_pos (this.mpr hc), if_pos hc]
-          · rw [if_neg (fun h' ↦ hc (this.mp h')), if_neg hc]
+          · rw [ite_eq_left (this.mpr hc), ite_eq_left hc]
+          · rw [ite_eq_right (fun h' ↦ hc (this.mp h')), ite_eq_right hc]
       · obtain ⟨e', he', hne', hj⟩ := join_new_ends_cases hPW mW e (Or.inr hn)
         right; right
         rcases hj.end_eq i with h | h <;> rw [hi] at h
@@ -285,8 +289,8 @@ theorem join_is_cap : ∃ m, Nonempty (Iso (join hPW mW) (cap hPZ m)) := by
           rw [hne']
           unfold nz
           by_cases hc : lz ∈ couple₁ hPW mW
-          · rw [if_pos (this.mpr hc), if_pos hc]
-          · rw [if_neg (fun h' ↦ hc (this.mp h')), if_neg hc]
+          · rw [ite_eq_left (this.mpr hc), ite_eq_left hc]
+          · rw [ite_eq_right (fun h' ↦ hc (this.mp h')), ite_eq_right hc]
       · rw [hΓ', join_ends_eq hPW mW heP, pole_ends] at hi
         have heΔ : e ∈ Δ.Es := by
           rw [pole_Es, Finset.mem_union] at heP

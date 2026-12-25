@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingHub
+module
+
+public import GraphPuzzles.Matching.MatchingHub
+
+@[expose] public section
 
 /-!
 # Fractional perfect matchings
@@ -127,7 +131,7 @@ theorem cutWeight_le_sum_weightedDegree {x : E → ℚ} (hx : ∀ e, 0 ≤ x e) 
       intro e he
       have hn : 1 ≤ H.endsIn X e := by
         have hm := endsIn_mod_two (K := H) X e
-        rw [if_pos he] at hm
+        rw [ite_eq_left he] at hm
         omega
       have hn' : (1 : ℚ) ≤ H.endsIn X e := by exact_mod_cast hn
       simpa using mul_le_mul_of_nonneg_right hn' (hx e)

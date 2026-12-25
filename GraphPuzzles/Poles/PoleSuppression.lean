@@ -1,5 +1,9 @@
-import GraphPuzzles.Poles.Pole
-import Mathlib.Data.Nat.Nth
+module
+
+public import GraphPuzzles.Poles.Pole
+public import Mathlib.Data.Nat.Nth
+
+@[expose] public section
 
 /-!
 # Alternating cycles and their suppression
@@ -110,10 +114,8 @@ def r (p : ℕ) : ℕ := Nat.count (fun q ↦ q ∉ A.D) p
 /-- The inverse relabelling. -/
 noncomputable def rinv (q : ℕ) : ℕ := Nat.nth (fun q ↦ q ∉ A.D) q
 
-theorem infinite_notD : (setOf fun q ↦ q ∉ A.D).Infinite := by
-  have : (setOf fun q ↦ q ∉ A.D) = (↑A.D : Set ℕ)ᶜ := by
-    ext q
-    simp
+theorem infinite_notD : (Set.ofPred fun q ↦ q ∉ A.D).Infinite := by
+  have : (Set.ofPred fun q ↦ q ∉ A.D) = (↑A.D : Set ℕ)ᶜ := rfl
   rw [this]
   exact Set.Finite.infinite_compl (Finset.finite_toSet A.D)
 
@@ -133,11 +135,11 @@ theorem r_injOn {p p' : ℕ} (hp : p ∉ A.D) (hp' : p' ∉ A.D) (h : A.r p = A.
 
 theorem r_succ_of_mem {p : ℕ} (hp : p ∈ A.D) : A.r (p + 1) = A.r p := by
   unfold r
-  rw [Nat.count_succ, if_neg (not_not.mpr hp), add_zero]
+  rw [Nat.count_succ, ite_eq_right (not_not.mpr hp), add_zero]
 
 theorem r_succ_of_notMem {p : ℕ} (hp : p ∉ A.D) : A.r (p + 1) = A.r p + 1 := by
   unfold r
-  rw [Nat.count_succ, if_pos hp]
+  rw [Nat.count_succ, ite_eq_left hp]
 
 theorem r_zero : A.r 0 = 0 := Nat.count_zero _
 
@@ -330,19 +332,19 @@ theorem lab_ne_univ {i : ℕ} (hi : i < A.suppress.n) : C.lab i ≠ Finset.univ 
 
 theorem liftLab_of_mem {p : ℕ} (hp : p ∈ A.F) : A.liftLab C p = (C.lab (A.idx p))ᶜ := by
   unfold liftLab
-  rw [if_pos hp]
+  rw [ite_eq_left hp]
 
 theorem liftLab_of_notMem {p : ℕ} (hp : p ∉ A.F) : A.liftLab C p = C.lab (A.idx p) := by
   unfold liftLab
-  rw [if_neg hp]
+  rw [ite_eq_right hp]
 
 theorem liftClab_of_mem {p : ℕ} (hp : p ∈ A.D) : A.liftClab C p = ∅ := by
   unfold liftClab
-  rw [if_pos hp]
+  rw [ite_eq_left hp]
 
 theorem liftClab_of_notMem {p : ℕ} (hp : p ∉ A.D) : A.liftClab C p = C.clab (A.r p) := by
   unfold liftClab
-  rw [if_neg hp]
+  rw [ite_eq_right hp]
 
 theorem notMem_F_of_notMem_D {p : ℕ} (hp : p ∉ A.D) : p ∉ A.F := fun h ↦ hp (A.mem_D_of_mem h)
 
@@ -372,7 +374,7 @@ def lift : P.Cover where
     intro p hp
     by_cases hF : p ∈ A.F
     · rw [A.liftLab_of_mem C hF]
-      rw [Finset.nonempty_iff_ne_empty, Ne, Finset.compl_eq_empty_iff]
+      rw [Finset.ne_empty_iff_nonempty.symm, Ne, Finset.compl_eq_empty_iff]
       exact A.lab_ne_univ C (A.idx_lt hp)
     · rw [A.liftLab_of_notMem C hF]
       exact C.nonempty _ (A.idx_lt hp)

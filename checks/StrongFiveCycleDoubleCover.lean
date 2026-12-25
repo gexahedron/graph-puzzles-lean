@@ -1,4 +1,9 @@
-import GraphPuzzles
+module
+
+public import GraphPuzzles
+
+@[expose] public section
+
 
 /-! Compile the paper's conclusions using independent vertex/edge universes and only
 their stated graph hypotheses. In particular, numerical defect three does not require

@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.EarRerouting
+module
+
+public import GraphPuzzles.Ears.EarRerouting
+
+@[expose] public section
 
 /-! A matching-tail edge cannot join the last ear's interior to its older shore. -/
 

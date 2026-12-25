@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelContraction
-import GraphPuzzles.Cuts.CutWitness
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelContraction
+public import GraphPuzzles.Cuts.CutWitness
+
+@[expose] public section
 
 /-! Strictly separating cuts are preserved by parallel-edge reduction. -/
 

@@ -1,4 +1,8 @@
-import GraphPuzzles.Bricks.Brick
+module
+
+public import GraphPuzzles.Bricks.Brick
+
+@[expose] public section
 
 /-!
 # Basic separating-cut theory
@@ -123,17 +127,17 @@ theorem IsBipartite.contract_cut_count {X : Finset V} (hb : (H.contract X).IsBip
       if e ∈ H.dangling X then (1 : ℚ) else 0 := by
     by_cases h0 : H.endAt e 0 ∈ X <;> by_cases h1 : H.endAt e 1 ∈ X
     · have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-      simp only [contract_endAt, dif_pos h0, dif_pos h1] at hh
+      simp only [contract_endAt, dite_eq_left h0, dite_eq_left h1] at hh
       have hn : e ∉ H.dangling X := by simp [mem_dangling, h0, h1]
-      simp only [p, dif_pos h0, dif_pos h1, if_neg hn]
+      simp only [p, dite_eq_left h0, dite_eq_left h1, ite_eq_right hn]
       cases hc0 : c (some ⟨H.endAt e 0, h0⟩) <;>
         cases hc1 : c (some ⟨H.endAt e 1, h1⟩) <;> cases hcn : c none <;> simp_all
     · have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-      simp only [contract_endAt, dif_pos h0, dif_neg h1] at hh
+      simp only [contract_endAt, dite_eq_left h0, dite_eq_right h1] at hh
       have hn : e ∈ H.dangling X := by simp [mem_dangling, h0, h1]
       simp [p, h0, h1, hh, hn]
     · have hh := hc ⟨e, mem_meets.mpr ⟨1, h1⟩⟩
-      simp only [contract_endAt, dif_neg h0, dif_pos h1] at hh
+      simp only [contract_endAt, dite_eq_right h0, dite_eq_left h1] at hh
       have hn : e ∈ H.dangling X := by simp [mem_dangling, h0, h1]
       simp [p, h0, h1, Ne.symm hh, hn]
     · simp [p, h0, h1, mem_dangling]

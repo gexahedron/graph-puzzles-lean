@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Fractional.FractionalArithmetic
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalArithmetic
+
+@[expose] public section
 
 /-!
 # Peeling a perfect matching from a fractional matching
@@ -83,8 +87,8 @@ theorem IsFractionalPerfectMatching.peel {x : E → ℚ}
     apply eq_of_le_of_weightedDegree_eq (H := H)
     · intro e
       by_cases he : e ∈ M
-      · simpa only [matchingVector, if_pos he, haeq] using hae e he
-      · simpa only [matchingVector, if_neg he] using hx.nonneg e
+      · simpa only [matchingVector, ite_eq_left he, haeq] using hae e he
+      · simpa only [matchingVector, ite_eq_right he] using hx.nonneg e
     · intro v
       rw [hx.degree, hM.isFractional.degree]
   · right
@@ -93,9 +97,9 @@ theorem IsFractionalPerfectMatching.peel {x : E → ℚ}
     let y : E → ℚ := fun e ↦ (x e - a * matchingVector M e) / (1 - a)
     have hn (e : E) : 0 ≤ x e - a * matchingVector M e := by
       by_cases he : e ∈ M
-      · simp only [matchingVector, if_pos he, mul_one]
+      · simp only [matchingVector, ite_eq_left he, mul_one]
         exact sub_nonneg.mpr (hae e he)
-      · simp only [matchingVector, if_neg he, mul_zero, sub_zero]
+      · simp only [matchingVector, ite_eq_right he, mul_zero, sub_zero]
         exact hx.nonneg e
     have hy : H.IsFractionalPerfectMatching y := by
       refine ⟨fun e ↦ div_nonneg (hn e) hd.le, ?_, ?_⟩

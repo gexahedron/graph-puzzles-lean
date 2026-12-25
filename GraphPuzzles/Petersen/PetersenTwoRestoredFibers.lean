@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenTwoExpansionMatching
-import GraphPuzzles.Petersen.PetersenAdjacentExpansionMatching
-import GraphPuzzles.Petersen.PetersenBoundaryFibers
+module
+
+public import GraphPuzzles.Petersen.PetersenTwoExpansionMatching
+public import GraphPuzzles.Petersen.PetersenAdjacentExpansionMatching
+public import GraphPuzzles.Petersen.PetersenBoundaryFibers
+
+@[expose] public section
 
 /-! Assembling the two-nonsingleton-fiber part of Section 6, Case 6. -/
 

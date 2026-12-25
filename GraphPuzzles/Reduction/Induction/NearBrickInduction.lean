@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.Minors.TightPetersenMinor
-import GraphPuzzles.Cuts.CohesiveCrossingTransport
-import GraphPuzzles.Cuts.CutCrossing
+module
+
+public import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+public import GraphPuzzles.Cuts.CohesiveCrossingTransport
+public import GraphPuzzles.Cuts.CutCrossing
+
+@[expose] public section
 
 /-! The decreasing measure and nested tight-cut step in the main induction. -/
 

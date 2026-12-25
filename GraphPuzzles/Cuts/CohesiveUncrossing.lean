@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CutOrder
+module
+
+public import GraphPuzzles.Cuts.CutOrder
+
+@[expose] public section
 
 /-! The modularity and cohesiveness assertions of Campos--Lucchesi Lemma 4.6. -/
 

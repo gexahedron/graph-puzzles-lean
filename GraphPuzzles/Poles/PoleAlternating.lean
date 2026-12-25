@@ -1,4 +1,8 @@
-import GraphPuzzles.Poles.PoleReduce
+module
+
+public import GraphPuzzles.Poles.PoleReduce
+
+@[expose] public section
 
 /-!
 # Lemma 3.6: alternating cycles in poles with two even segments

@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingHub
+module
+
+public import GraphPuzzles.Matching.MatchingHub
+
+@[expose] public section
 
 /-! Perfect matchings and component families in spanning edge restrictions. -/
 

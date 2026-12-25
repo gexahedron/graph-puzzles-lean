@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.SeparatingCutTheory
+module
+
+public import GraphPuzzles.Cuts.SeparatingCutTheory
+
+@[expose] public section
 
 /-! Weighted cut identities and uncrossing of tight odd cuts. -/
 

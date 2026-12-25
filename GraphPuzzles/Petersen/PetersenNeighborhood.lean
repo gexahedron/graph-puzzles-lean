@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenCuts
-import GraphPuzzles.Cuts.TightCutTransport
-import GraphPuzzles.Reduction.Parallel.ParallelMatchingTransport
-import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+module
+
+public import GraphPuzzles.Petersen.PetersenCuts
+public import GraphPuzzles.Cuts.TightCutTransport
+public import GraphPuzzles.Reduction.Parallel.ParallelMatchingTransport
+public import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+
+@[expose] public section
 
 namespace GraphPuzzles.LoopMultigraph
 

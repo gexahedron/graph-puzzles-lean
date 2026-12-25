@@ -1,6 +1,10 @@
-import GraphPuzzles.Factorization.FactorRecap
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
-import GraphPuzzles.Factorization.Bicritical.FactorGirth
+module
+
+public import GraphPuzzles.Factorization.FactorRecap
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+public import GraphPuzzles.Factorization.Bicritical.FactorGirth
+
+@[expose] public section
 
 /-!
 # The pole of an adjacent pair

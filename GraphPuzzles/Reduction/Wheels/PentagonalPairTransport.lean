@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.PentagonalShore
-import GraphPuzzles.Reduction.Wheels.PentagonalPair
-import GraphPuzzles.Reduction.Parallel.SpanningSimpleIso
+module
+
+public import GraphPuzzles.Reduction.Wheels.PentagonalShore
+public import GraphPuzzles.Reduction.Wheels.PentagonalPair
+public import GraphPuzzles.Reduction.Parallel.SpanningSimpleIso
+
+@[expose] public section
 
 /-! Two five-vertex wheel shores joined by a matching form a labelled pentagonal pair. -/
 

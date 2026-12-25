@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.BarrierBicritical
-import GraphPuzzles.Matching.Barriers.BarrierPrecedence
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierBicritical
+public import GraphPuzzles.Matching.Barriers.BarrierPrecedence
+
+@[expose] public section
 
 /-! Barrier counting with an edge whose two ends lie in the barrier. -/
 
@@ -43,14 +47,14 @@ theorem sum_odd_cutWeight_add_internal_le {x : E → ℚ} (hx : ∀ e, 0 ≤ x e
       by_cases hfe : f = e
       · subst f
         simp [heC, heB]
-      · simp only [if_neg hfe, add_zero]
+      · simp only [ite_eq_right hfe, add_zero]
         by_cases hf : f ∈ C
-        · rw [if_pos hf]
+        · rw [ite_eq_left hf]
           have hh := endsIn_mod_two (K := H) B f
-          rw [if_pos (hCB hf)] at hh
+          rw [ite_eq_left (hCB hf)] at hh
           have hn : (1 : ℚ) ≤ H.endsIn B f := by exact_mod_cast (show 1 ≤ H.endsIn B f by omega)
           exact (one_mul (x f)).symm.trans_le (mul_le_mul_of_nonneg_right hn (hx f))
-        · rw [if_neg hf]
+        · rw [ite_eq_right hf]
           exact mul_nonneg (Nat.cast_nonneg _) (hx f))
 
 end ComponentFamily
@@ -84,7 +88,7 @@ theorem none_mem_of_internal_edge (hb : F.IsBarrier) (ho : Odd X.card)
       _ = ∑ _Q ∈ F.odd, (1 : ℚ) := by simp
       _ ≤ _ := Finset.sum_le_sum fun Q hQ ↦
         hM.isFractional.contract_odd_cut X ho Q (F.mem_odd.mp hQ).2
-  rw [hd, show matchingVector M e.1 = 1 from if_pos he] at hs
+  rw [hd, show matchingVector M e.1 = 1 from ite_eq_left he] at hs
   rw [show F.odd.card = B.card from hb] at hl
   linarith
 
@@ -151,7 +155,7 @@ theorem strictlyPrecedes_of_internal_edge (hb : F.IsBarrier) (hn : none ∈ B)
     H.CutStrictlyPrecedes (sourceShore X Q) X := by
   refine ⟨precedes_of_internal_edge F hb hn h0 h1 hQ, M, hM, ?_⟩
   have hh := crossing_add_internal_le F hb hn h0 h1 hQ hM
-  rw [show matchingVector M e.1 = 1 from if_pos he] at hh
+  rw [show matchingVector M e.1 = 1 from ite_eq_left he] at hh
   have hlt : ((M ∩ H.dangling (sourceShore X Q)).card : ℚ) <
       (M ∩ H.dangling X).card := by linarith
   exact_mod_cast hlt

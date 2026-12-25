@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.EarChordRerouting
+module
+
+public import GraphPuzzles.Ears.EarChordRerouting
+
+@[expose] public section
 
 /-! Crossing matching-tail chords cut the last nonmatching ear into even segments. -/
 

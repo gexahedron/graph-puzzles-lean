@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.TightCutDecomposition
+module
+
+public import GraphPuzzles.Cuts.TightCutDecomposition
+
+@[expose] public section
 
 /-!
 # Transport of matchings and cuts through contractions
@@ -61,7 +65,7 @@ theorem IsPerfectMatching.eq_of_subset {M N : Finset E} (hM : H.IsPerfectMatchin
   have hle (e : E) : matchingVector M e ≤ matchingVector N e := by
     by_cases he : e ∈ M
     · simp [matchingVector, he, hs he]
-    · simpa only [matchingVector, if_neg he] using hN.isFractional.nonneg e
+    · simpa only [matchingVector, ite_eq_right he] using hN.isFractional.nonneg e
   have hh := eq_of_le_of_weightedDegree_eq hle
     (fun v ↦ (hN.isFractional.degree v).trans (hM.isFractional.degree v).symm)
   ext e

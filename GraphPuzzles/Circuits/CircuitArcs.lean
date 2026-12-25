@@ -1,4 +1,8 @@
-import GraphPuzzles.Circuits.ParityColoring
+module
+
+public import GraphPuzzles.Circuits.ParityColoring
+
+@[expose] public section
 
 /-!
 # Arcs of a traversed circuit between marked vertices

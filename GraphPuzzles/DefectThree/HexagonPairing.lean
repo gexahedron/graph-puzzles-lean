@@ -1,4 +1,8 @@
-import GraphPuzzles.DefectThree.HexagonCore
+module
+
+public import GraphPuzzles.DefectThree.HexagonCore
+
+@[expose] public section
 
 /-! The alternating cycle formed by two matchings on six labelled vertices. -/
 

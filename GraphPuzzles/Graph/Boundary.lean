@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.TJoin
+module
+
+public import GraphPuzzles.CycleCovers.TJoin
+
+@[expose] public section
 
 /-! Binary boundary algebra for finite endpoint multigraphs. -/
 

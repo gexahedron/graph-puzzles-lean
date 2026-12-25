@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.TightPetersenMinor
-import GraphPuzzles.Cuts.TrivialCutCharacteristic
+module
+
+public import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+public import GraphPuzzles.Cuts.TrivialCutCharacteristic
+
+@[expose] public section
 
 /-! Original-vertex fibers and exact edge labels of a tight Petersen minor. -/
 
@@ -238,7 +242,7 @@ theorem HasTightPetersenMinor.exists_fiberModel {X : Finset V} (h : H.HasTightPe
       petersen := hp
       cut := _
       strict := hs
-      selected_eq := by ext v; simp [TightVertexQuotient.preimage, TightVertexQuotient.refl] }⟩
+      selected_eq := by ext v; rw [TightVertexQuotient.mem_preimage]; rfl }⟩
   | contract Y ht hY X hp _ ih =>
     obtain ⟨Q⟩ := ih
     let R := TightVertexQuotient.prependContract ht

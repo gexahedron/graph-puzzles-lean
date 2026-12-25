@@ -1,6 +1,10 @@
-import GraphPuzzles.Poles.PoleTheorem
-import GraphPuzzles.Poles.ThreePole
-import GraphPuzzles.Cuts.SeparatingCut
+module
+
+public import GraphPuzzles.Poles.PoleTheorem
+public import GraphPuzzles.Poles.ThreePole
+public import GraphPuzzles.Cuts.SeparatingCut
+
+@[expose] public section
 
 /-!
 # Theorem 3.1 of Karabáš–Máčajová in the ambient graph
@@ -64,20 +68,20 @@ theorem pos_of_val (q : C.tour.Pos) : pos C q.val = q := by
 omit [DecidableEq E] in
 theorem posOf_lt {v : V} (hv : v ∈ C.vertices) : posOf C v < N C := by
   unfold posOf
-  rw [dif_pos hv]
+  rw [dite_eq_left hv]
   exact (C.positionVertexEquiv.symm ⟨v, hv⟩).isLt
 
 omit [DecidableEq E] in
 theorem vertexAt_pos_posOf {v : V} (hv : v ∈ C.vertices) :
     C.tour.vertexAt (pos C (posOf C v)) = v := by
   unfold posOf
-  rw [dif_pos hv, pos_of_val]
+  rw [dite_eq_left hv, pos_of_val]
   exact congrArg Subtype.val (C.positionVertexEquiv.apply_symm_apply ⟨v, hv⟩)
 
 omit [DecidableEq E] in
 theorem posOf_vertexAt (q : C.tour.Pos) : posOf C (C.tour.vertexAt q) = q.val := by
   unfold posOf
-  rw [dif_pos (C.vertexAt_mem_vertices q)]
+  rw [dite_eq_left (C.vertexAt_mem_vertices q)]
   congr 1
   apply C.positionVertexEquiv.injective
   rw [Equiv.apply_symm_apply]
@@ -392,10 +396,10 @@ theorem pole_prev_val (q : C.tour.Pos) :
   change _ = if q.val = 0 then C.tour.n + 1 - 1 else q.val - 1
   by_cases h : q = 0
   · have h' : q.val = 0 := by rw [h]; rfl
-    rw [if_pos h, if_pos h']
+    rw [ite_eq_left h, ite_eq_left h']
     rfl
   · have h' : ¬ q.val = 0 := fun h' ↦ h (Fin.ext (by rw [h']; rfl))
-    rw [if_neg h, if_neg h']
+    rw [ite_eq_right h, ite_eq_right h']
 
 theorem pole_spoke_iff (q : C.tour.Pos) :
     (pole hCubic hloopless C h3 h0).Spoke q.val ↔ q ∈ spokes hCubic C := by
@@ -489,9 +493,8 @@ theorem count_one {P : Pole} (Cv : P.Cover) {p : ℕ} (hp : p < P.n) (i : Fin 3)
     exact Finset.mem_univ _
   rw [Finset.mem_union, Finset.mem_union] at hu
   by_cases ha : i ∈ Cv.lab p <;> by_cases hb : i ∈ Cv.lab (P.prev p) <;>
-    by_cases hc : i ∈ Cv.clab p <;> simp only [ha, hb, hc, if_true, if_false] <;>
+    by_cases hc : i ∈ Cv.clab p <;> simp only [ha, hb, hc, ite_true, ite_false] <;>
     first
-    | rfl
     | exact absurd ha (h1 hb)
     | exact absurd hc (h2 hb)
     | exact absurd hc (h3 ha)

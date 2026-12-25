@@ -1,8 +1,13 @@
-import GraphPuzzles
-import GraphPuzzles.Audit.StrongFiveCycleDoubleCover
-import GraphPuzzles.Audit.SnarkFactorisation
-import GraphPuzzles.Audit.TwoCircuitFourMatchings
-import GraphPuzzles.Audit.OrientedFiveCycleDoubleCover
+module
+
+public import GraphPuzzles
+public import GraphPuzzles.Audit.StrongFiveCycleDoubleCover
+public import GraphPuzzles.Audit.SnarkFactorisation
+public import GraphPuzzles.Audit.TwoCircuitFourMatchings
+public import GraphPuzzles.Audit.OrientedFiveCycleDoubleCover
+public import GraphPuzzles.HexagonMathAudit
+
+@[expose] public section
 
 /-! Exact axiom guards for all released proof families. Whitespace is ignored so
 namespace length and pretty-printer wrapping do not affect the axiom checks. -/

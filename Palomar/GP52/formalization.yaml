@@ -1,0 +1,72 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.2 — The complex flow number of the Petersen graph"
+  description: >-
+    On the Petersen graph the smallest possible ratio of the largest to the smallest
+    modulus of a nowhere-zero complex flow is √(7/3). The complex and two-dimensional flow
+    numbers are both 1 + √(7/3). Optimal flows form one orbit under graph automorphisms,
+    positive rescaling and orthogonal maps of the plane. Replacing vertices by triangles
+    preserves the complex flow number exactly when the unexpanded vertices contain an
+    independent set of four. In particular the flower snark J₃ attains the same value.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C21]
+
+sources:
+  - title: "Graph Puzzles V.2-preview: The complex flow number of the Petersen graph"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.01302v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorem 1.1, Theorem 6.1 and Corollary 6.2"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. The comparison selects the results described here.
+  - title: "On d-dimensional nowhere-zero r-flows on a graph"
+    authors: ["Davide Mattiolo", "Giuseppe Mazzuoccolo", "Jozef Rajník", "Gloria Tabarelli"]
+    id: https://doi.org/10.1007/s40879-023-00694-1
+    type: paper
+    relationship: background
+    note: >-
+      Proposition 15 and Conjecture 16 give the upper bound and the proposed exact value
+      for the Petersen graph.
+
+status:
+  scope: >-
+    The expansion theorem allows every attachment of the three old edges at each new
+    triangle. Expanding one specified vertex gives a graph isomorphic to J₃. Expanding all
+    vertices strictly raises the flow number.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The formalization uses explicit labelled graphs, rational bounds for trigonometric
+    estimates and kernel-checked finite cases. The triangle obstruction uses a
+    Cayley–Menger determinant. Tessellations and bounds for larger flower snarks lie
+    outside the comparison.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

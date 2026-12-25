@@ -1,5 +1,9 @@
-import GraphPuzzles.Graph.LoopMultigraph
-import GraphPuzzles.Core.CyclicWord
+module
+
+public import GraphPuzzles.Graph.LoopMultigraph
+public import GraphPuzzles.Core.CyclicWord
+
+@[expose] public section
 
 /-!
 # From a cyclic word back to a loop-capable endpoint multigraph
@@ -36,7 +40,7 @@ omit [DecidableEq V] [DecidableEq E] in
 theorem eulerWord_prev (i : T.Pos) : T.eulerWord.prev i = T.prev i := rfl
 
 /-- Reversal is an equivalence on the two transition sides. -/
-private def revFinTwoEquiv : Fin 2 ≃ Fin 2 :=
+def revFinTwoEquiv : Fin 2 ≃ Fin 2 :=
   Fin.rev_involutive.toPerm
 
 /-- Occurrence sides with the cyclic-word convention are exactly the incident half-edges. -/
@@ -59,7 +63,7 @@ theorem incidentColor_eq_halfEdgeColor
   · change x (T.prev o.1) = x (T.edge.symm (T.edge (T.prev o.1)))
     simp
   · change x o.1 = x (T.edge.symm (T.edge o.1))
-    simp
+    exact congrArg x (T.edge.symm_apply_apply o.1).symm
 
 /-- The coloured occurrence sides of the word and the correspondingly coloured half-edges at a
 vertex are equinumerous. -/

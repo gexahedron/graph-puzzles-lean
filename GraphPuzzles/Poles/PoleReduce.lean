@@ -1,4 +1,8 @@
-import GraphPuzzles.Poles.PoleSuppression
+module
+
+public import GraphPuzzles.Poles.PoleSuppression
+
+@[expose] public section
 
 /-!
 # Deleting two consecutive inner positions
@@ -48,19 +52,19 @@ theorem rr_injOn {p p' : ℕ} (hp : p ≠ q ∧ p ≠ q + 1) (hp' : p' ≠ q ∧
 
 theorem rr_of_lt {p : ℕ} (h : p < q) : rr q p = p := by
   unfold rr
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem rr_of_ge {p : ℕ} (h : q ≤ p) : rr q p = p - 2 := by
   unfold rr
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem rrinv_of_lt {p' : ℕ} (h : p' < q) : rrinv q p' = p' := by
   unfold rrinv
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem rrinv_of_ge {p' : ℕ} (h : q ≤ p') : rrinv q p' = p' + 2 := by
   unfold rrinv
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem rr_lt_iff {p p' : ℕ} (hp : p ≠ q ∧ p ≠ q + 1) (hp' : p' ≠ q ∧ p' ≠ q + 1) :
     rr q p < rr q p' ↔ p < p' := by
@@ -101,16 +105,16 @@ theorem Reducible.succ_lt : q + 1 < P.n := hq.inner_succ.2.1
 omit hq in
 theorem μred_of_ne {p : ℕ} (h1 : p ≠ P.μ q) (h2 : p ≠ P.μ (q + 1)) : P.μred q p = P.μ p := by
   unfold μred
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
 
 omit hq in
 theorem μred_μ : P.μred q (P.μ q) = P.μ (q + 1) := by
   unfold μred
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem μred_μ_succ : P.μred q (P.μ (q + 1)) = P.μ q := by
   unfold μred
-  rw [if_neg hq.μ_ne_μ_succ.symm, if_pos rfl]
+  rw [ite_eq_right hq.μ_ne_μ_succ.symm, ite_eq_left rfl]
 
 theorem μred_inner {p : ℕ} (hp : P.Inner p) : P.Inner (P.μred q p) := by
   by_cases h1 : p = P.μ q
@@ -463,9 +467,8 @@ theorem ext_le_reduce_of_mem {T : Finset ℕ} (hT : ∀ p ∈ T, P.Inner p)
     rw [Finset.mem_coe] at hp hp'
     rcases hcases p hp with ⟨rfl, e⟩ | ⟨rfl, e⟩ | ⟨n1, n2, e, m1, m2⟩ <;>
       rcases hcases p' hp' with ⟨rfl, e'⟩ | ⟨rfl, e'⟩ | ⟨n1', n2', e', m1', m2'⟩ <;>
-      (try rw [e] at hpp') <;> (try rw [e'] at hpp') <;>
+      rw [e] at hpp' <;> rw [e'] at hpp' <;>
       first
-      | rfl
       | exact hpp'
       | exact absurd hpp' hq.μ_ne_μ_succ.symm
       | exact absurd hpp' hq.μ_ne_μ_succ
@@ -520,25 +523,25 @@ theorem mem_liftF {p : ℕ} : p ∈ liftF hq A ↔ p < P.n ∧ liftPred hq A p :
 
 theorem liftPred_of_lt {p : ℕ} (h : p + 1 < q) : liftPred hq A p ↔ p ∈ A.F := by
   unfold liftPred
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem liftPred_q : liftPred hq A q ↔ rr q (P.μ q) ∈ A.D := by
   unfold liftPred
-  rw [if_neg (by omega), if_pos rfl]
+  rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem liftPred_of_ge {p : ℕ} (h : q + 2 ≤ p) : liftPred hq A p ↔ p - 2 ∈ A.F := by
   unfold liftPred
-  rw [if_neg (by omega), if_neg (by omega), if_pos h]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h]
 
 theorem liftPred_pred_q : ¬ liftPred hq A (q - 1) := by
   unfold liftPred
   have := hq.q_pos
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   exact id
 
 theorem liftPred_succ_q : ¬ liftPred hq A (q + 1) := by
   unfold liftPred
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   exact id
 
 include hq in
@@ -682,9 +685,9 @@ def AltCycle.unreduce (hgap : P.Spoke (q - 1) ∨ P.Spoke (q + 2) ∨ q + 2 = P.
       exact ⟨hq.inner, hq.inner_succ⟩
     have hge : q + 2 ≤ p := by
       unfold liftPred at hp
-      rw [if_neg hlt, if_neg hpq] at hp
+      rw [ite_eq_right hlt, ite_eq_right hpq] at hp
       by_contra h
-      rw [if_neg h] at hp
+      rw [ite_eq_right h] at hp
       exact hp
     rw [liftPred_of_ge hq A hge] at hp
     have hi := A.inner _ hp
@@ -716,9 +719,9 @@ def AltCycle.unreduce (hgap : P.Spoke (q - 1) ∨ P.Spoke (q + 2) ∨ q + 2 = P.
       exact liftPred_pred_q hq A hp
     have hge : q + 2 ≤ p := by
       unfold liftPred at hp
-      rw [if_neg hlt', if_neg hpq] at hp
+      rw [ite_eq_right hlt', ite_eq_right hpq] at hp
       by_contra h
-      rw [if_neg h] at hp
+      rw [ite_eq_right h] at hp
       exact hp
     rw [liftPred_of_ge hq A hge] at hp
     rw [liftPred_of_ge hq A (by omega), show p + 1 - 2 = p - 2 + 1 by omega] at hp1
@@ -776,9 +779,9 @@ def AltCycle.unreduce (hgap : P.Spoke (q - 1) ∨ P.Spoke (q + 2) ∨ q + 2 = P.
         exact ⟨hi.1, hi'⟩
       have hge : q + 2 ≤ p := by
         unfold liftPred at hp
-        rw [if_neg hlt, if_neg hpq] at hp
+        rw [ite_eq_right hlt, ite_eq_right hpq] at hp
         by_contra h
-        rw [if_neg h] at hp
+        rw [ite_eq_right h] at hp
         exact hp
       rw [liftPred_of_ge hq A hge] at hp
       have hi := A.inner _ hp

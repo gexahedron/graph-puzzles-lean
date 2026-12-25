@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Transport of partial matchings and factor-criticality through edge restrictions. -/
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.TightPetersenShore
-import GraphPuzzles.Matching.MatchingReachability
+module
+
+public import GraphPuzzles.Petersen.Minors.TightPetersenShore
+public import GraphPuzzles.Matching.MatchingReachability
+
+@[expose] public section
 
 /-! Unique shore neighbors and their transport under graph reductions. -/
 
@@ -63,7 +67,7 @@ theorem HasUniqueCrossNeighbor.of_contract {Y : Finset V} {S : Finset (Option Y)
     (he.contract hme) (hf.contract hmf)
   have haY := sourceShore_subset Y S ha
   have hbY := sourceShore_subset Y S hb
-  simp only [contractVertex, dif_pos haY, dif_pos hbY, Option.some.injEq, Subtype.mk.injEq] at hh
+  simp only [contractVertex, dite_eq_left haY, dite_eq_left hbY, Option.some.injEq, Subtype.mk.injEq] at hh
   exact hh
 
 end GraphPuzzles.LoopMultigraph

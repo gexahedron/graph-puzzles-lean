@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.PetersenExpansion
-import GraphPuzzles.Reduction.Induction.WitnessCrossingInduction
+module
+
+public import GraphPuzzles.Petersen.PetersenExpansion
+public import GraphPuzzles.Reduction.Induction.WitnessCrossingInduction
+
+@[expose] public section
 
 /-! Section 6, Case 3, and the complete elimination of cut witnesses. -/
 

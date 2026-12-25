@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.EdgeConnectivity
-import GraphPuzzles.Bricks.BrickCharacterization
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeConnectivity
+public import GraphPuzzles.Bricks.BrickCharacterization
+
+@[expose] public section
 
 /-! Bricks and their nondegenerate contractions are three-edge-connected. -/
 

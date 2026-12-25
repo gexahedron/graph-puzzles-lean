@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelCutReduction
-import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelCutReduction
+public import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
+
+@[expose] public section
 
 /-! The avoided-edge part of Proposition 6.8 and its final-case consequence. -/
 

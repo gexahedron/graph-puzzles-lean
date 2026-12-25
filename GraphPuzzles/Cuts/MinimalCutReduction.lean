@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Contraction.ContractionTwoSeparation
+module
+
+public import GraphPuzzles.Cuts.Contraction.ContractionTwoSeparation
+
+@[expose] public section
 
 /-!
 # Reducing a minimal separating cut
@@ -40,7 +44,7 @@ theorem IsSeparatingCut.exists_bicritical_reduction {X : Finset V}
       ((H.contract Y).IsNearBrick → (H.contract X).IsNearBrick) := by
   classical
   induction hn : X.card using Nat.strong_induction_on generalizing X with
-  | h n ih =>
+  | ind n ih =>
     by_cases hb : (H.contract X).IsBicritical
     · exact ⟨X, Finset.Subset.refl _, hs, MatchingEquivalentCuts.refl X, hb,
         hs.connectedAfterDeletingPairs_of_minimal_bicritical hg hb hM hcross hmin, id⟩

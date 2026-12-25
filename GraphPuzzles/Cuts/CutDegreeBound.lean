@@ -1,4 +1,8 @@
-import GraphPuzzles.Bricks.BrickSplicing
+module
+
+public import GraphPuzzles.Bricks.BrickSplicing
+
+@[expose] public section
 
 /-! A degree bound on surviving cut labels rules out a two-vertex separator. -/
 

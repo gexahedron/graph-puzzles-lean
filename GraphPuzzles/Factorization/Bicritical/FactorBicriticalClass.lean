@@ -1,6 +1,10 @@
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicritical
-import GraphPuzzles.Factorization.Bicritical.FactorJoinBicritical
-import GraphPuzzles.Factorization.FactorMain
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicritical
+public import GraphPuzzles.Factorization.Bicritical.FactorJoinBicritical
+public import GraphPuzzles.Factorization.FactorMain
+
+@[expose] public section
 
 /-!
 # Unique factorisation of bicritical snarks

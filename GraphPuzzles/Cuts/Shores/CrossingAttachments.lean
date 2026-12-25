@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.CrossingTightCut
-import GraphPuzzles.Bricks.BrickConnectivity
+module
+
+public import GraphPuzzles.Cuts.CrossingTightCut
+public import GraphPuzzles.Bricks.BrickConnectivity
+
+@[expose] public section
 
 /-! Opposite single attachments of a cohesive crossing pair give a two-vertex separation. -/
 

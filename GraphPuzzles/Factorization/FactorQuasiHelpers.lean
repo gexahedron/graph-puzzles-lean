@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorQuasiStructure
+module
+
+public import GraphPuzzles.Factorization.FactorQuasiStructure
+
+@[expose] public section
 
 /-!
 # Helpers for the quasiatomic case
@@ -71,7 +75,7 @@ theorem join_new_joins {e : ℕ} (he : e ∈ (Γ.pole W).dangling) :
     (join hP m).Joins (if e ∈ couple₁ hP m then freshE (Γ.pole W) else freshE (Γ.pole W) + 1)
       (innerEnd hP e) (innerEnd hP (partner hP m e)) := by
   by_cases h : e ∈ couple₁ hP m
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     rw [mem_couple₁_iff'] at h
     have e0 : (join hP m).ends (freshE (Γ.pole W)) 0 = innerEnd hP (bdEmb hP 0) := by
       rw [join_ends_new₁]; simp
@@ -80,7 +84,7 @@ theorem join_new_joins {e : ℕ} (he : e ∈ (Γ.pole W).dangling) :
     rcases h with h | h
     · left; rw [e0, e1, h]; exact ⟨rfl, rfl⟩
     · right; rw [e0, e1, ← h, partner_partner hP m he]; exact ⟨rfl, rfl⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     rw [← mem_couple₂_iff hP m he, mem_couple₂_iff'] at h
     have e0 : (join hP m).ends (freshE (Γ.pole W) + 1) 0 = innerEnd hP (bdEmb hP (other m)) := by
       rw [join_ends_new₂]; simp
@@ -112,16 +116,16 @@ theorem join_new_ends_cases (n : ℕ) (hn : n = freshE (Γ.pole W) ∨ n = fresh
       (join hP m).Joins n (innerEnd hP e) (innerEnd hP (partner hP m e)) := by
   rcases hn with rfl | rfl
   · refine ⟨bdEmb hP 0, bdEmb_mem hP 0, ?_, ?_⟩
-    · rw [if_pos (by rw [mem_couple₁_iff']; exact Or.inl rfl)]
+    · rw [ite_eq_left (by rw [mem_couple₁_iff']; exact Or.inl rfl)]
     · have := join_new_joins hP m (bdEmb_mem hP 0)
-      rw [if_pos (by rw [mem_couple₁_iff']; exact Or.inl rfl)] at this
+      rw [ite_eq_left (by rw [mem_couple₁_iff']; exact Or.inl rfl)] at this
       exact this
   · have hn : bdEmb hP (other m) ∉ couple₁ hP m := by
       rw [← mem_couple₂_iff hP m (bdEmb_mem hP (other m)), mem_couple₂_iff']; exact Or.inl rfl
     refine ⟨bdEmb hP (other m), bdEmb_mem hP (other m), ?_, ?_⟩
-    · rw [if_neg hn]
+    · rw [ite_eq_right hn]
     · have := join_new_joins hP m (bdEmb_mem hP (other m))
-      rw [if_neg hn] at this
+      rw [ite_eq_right hn] at this
       exact this
 
 end Helpers

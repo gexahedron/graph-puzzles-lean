@@ -1,6 +1,10 @@
-import GraphPuzzles.FinGraph.FinGraphCycles
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
-import GraphPuzzles.Factorization.Bicritical.FactorCutEdges
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycles
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+public import GraphPuzzles.Factorization.Bicritical.FactorCutEdges
+
+@[expose] public section
 
 /-!
 # Connected edge sets, cycles and paths in `FinGraph`
@@ -134,8 +138,8 @@ theorem degIn_singleton_of_ends {e : ℕ} (hloop : Γ.ends e 0 ≠ Γ.ends e 1) 
   rw [degIn_eq_sum, Finset.sum_singleton]
   have hi : i = 0 ∨ i = 1 := by omega
   rcases hi with rfl | rfl
-  · rw [if_pos rfl, if_neg (Ne.symm hloop)]
-  · rw [if_neg hloop, if_pos rfl]
+  · rw [ite_eq_left rfl, ite_eq_right (Ne.symm hloop)]
+  · rw [ite_eq_right hloop, ite_eq_left rfl]
 
 /-- The degree in `F.erase e` at an end of a non-loop edge `e` drops by one. -/
 theorem degIn_erase_of_ends {F : Finset ℕ} {e : ℕ} (he : e ∈ F) (hloop : Γ.ends e 0 ≠ Γ.ends e 1)
@@ -155,8 +159,8 @@ theorem degIn_erase_of_not_ends {F : Finset ℕ} {e : ℕ} (he : e ∈ F) {v : �
   have hdisj : Disjoint ({e} : Finset ℕ) (F.erase e) := by
     rw [Finset.disjoint_singleton_left]; exact Finset.notMem_erase e F
   conv_rhs => rw [hsplit]
-  rw [degIn_union_of_disjoint hdisj, degIn_eq_sum {e}, Finset.sum_singleton, if_neg (hv 0),
-    if_neg (hv 1)]
+  rw [degIn_union_of_disjoint hdisj, degIn_eq_sum {e}, Finset.sum_singleton, ite_eq_right (hv 0),
+    ite_eq_right (hv 1)]
   simp
 
 /-- A loop contributes two to the degree of its vertex. -/
@@ -217,7 +221,7 @@ section Cycle
 /-- Adjacency in a subset transfers from a superset when both edges lie in the subset. -/
 theorem reflTransGen_mono {F F' : Finset ℕ} (h : F ⊆ F') {e f : ℕ}
     (hef : Relation.ReflTransGen (Γ.AdjIn F) e f) : Relation.ReflTransGen (Γ.AdjIn F') e f :=
-  Relation.ReflTransGen.mono (fun _ _ hab ↦ hab.mono h) hef
+  Relation.ReflTransGen.mono (r := Γ.AdjIn F) (p := Γ.AdjIn F') (fun _ _ hab ↦ hab.mono h) e f hef
 
 /-- **Removing an edge from a cycle keeps it connected.** -/
 theorem isConnected_erase_of_cycle {S C : Finset ℕ} (hC : C ⊆ Γ.edgesIn S)
@@ -414,7 +418,7 @@ theorem exists_two_colouring {S : Finset ℕ} : ∀ (n : ℕ) (F : Finset ℕ), 
     · rw [hFe, Finset.card_singleton]
       simp
   · -- the remainder is a path from `w` to `b`
-    have hne' : F'.Nonempty := Finset.nonempty_iff_ne_empty.mpr hF'
+    have hne' : F'.Nonempty := Finset.ne_empty_iff_nonempty.mp hF'
     have hconn' : Γ.IsConnected F' := isConnected_erase_pendant hconn he (i := i) (hi ▸ hda)
     -- `w ≠ b`, since otherwise `F'` would have no edge at `w` while being connected to `e`
     have hdegw : Γ.degIn F' w = 1 := by
@@ -480,7 +484,7 @@ theorem exists_two_colouring {S : Finset ℕ} : ∀ (n : ℕ) (F : Finset ℕ), 
       by_cases h₁ : e₁ = e <;> by_cases h₂ : e₂ = e
       · exact absurd (h₁.trans h₂.symm) hne
       · subst h₁
-        simp only [if_true, h₂, if_false]
+        simp only [ite_true, h₂, ite_false]
         -- `e₂` shares `w` with `e`, so `e₂ = g`
         have hk₂ : Γ.ends e₂ k₂ = w := by
           rw [← hk₁₂]
@@ -495,7 +499,7 @@ theorem exists_two_colouring {S : Finset ℕ} : ∀ (n : ℕ) (F : Finset ℕ), 
         have : c' e₂ = 0 ∨ c' e₂ = 1 := by omega
         rcases this with h' | h' <;> rw [h'] at h <;> simp at h
       · subst h₂
-        simp only [if_true, h₁, if_false]
+        simp only [ite_true, h₁, ite_false]
         have hk₁ : Γ.ends e₁ k₁ = w := by
           rw [hk₁₂]
           by_cases hk : k₂ = Fin.rev i
@@ -508,7 +512,7 @@ theorem exists_two_colouring {S : Finset ℕ} : ∀ (n : ℕ) (F : Finset ℕ), 
         intro h
         have : c' e₁ = 0 ∨ c' e₁ = 1 := by omega
         rcases this with h' | h' <;> rw [h'] at h <;> simp at h
-      · simp only [h₁, h₂, if_false]
+      · simp only [h₁, h₂, ite_false]
         exact hc'prop e₁ (Finset.mem_erase.mpr ⟨h₁, he₁⟩) e₂ (Finset.mem_erase.mpr ⟨h₂, he₂⟩) hne
           ⟨Finset.mem_erase.mpr ⟨h₁, he₁⟩, Finset.mem_erase.mpr ⟨h₂, he₂⟩, k₁, k₂, hk₁₂⟩
     · intro e₁ he₁ f hf ⟨j₁, hj₁⟩ ⟨j₂, hj₂⟩
@@ -523,7 +527,7 @@ theorem exists_two_colouring {S : Finset ℕ} : ∀ (n : ℕ) (F : Finset ℕ), 
         · exact hwb (by rw [hwdef, Iso.rev_one']; exact hj₂)
         · exact hwb (by rw [hwdef, Iso.rev_zero']; exact hj₂)
         · exact hab (hi.symm.trans hj₂)
-      simp only [if_true, hfe, if_false]
+      simp only [ite_true, hfe, ite_false]
       have := hc'end g hg f (Finset.mem_erase.mpr ⟨hfe, hf⟩) ⟨k, hk⟩ ⟨j₂, hj₂⟩
       rw [← hcard', Nat.odd_add_one, ← this]
       exact fin2_sub_eq_iff _ _

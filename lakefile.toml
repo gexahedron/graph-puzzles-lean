@@ -1,16 +1,11 @@
 name = "graph_puzzles"
-version = "0.5.0"
+version = "0.6.0"
 defaultTargets = ["GraphPuzzles"]
 
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "9a9483a92959bc92bd6a60176dd1fe597298c1f8"
-
-[[require]]
-name = "cdc_lean"
-git = "https://github.com/openai/cdc-lean.git"
-rev = "577e9d9ea326d520f80672ee69b830bf1d513df5"
+rev = "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf"
 
 [[lean_lib]]
 name = "GraphPuzzles"
@@ -22,3 +17,12 @@ name = "SabidussiChallenge"
 [[lean_lib]]
 name = "SabidussiSolution"
 weakLeanArgs = ["-j1", "-M4096"]
+
+[[lean_lib]]
+name = "Palomar"
+weakLeanArgs = ["-j1", "-M4096"]
+
+[[require]]
+name = "cdc_lean"
+git = "https://github.com/gexahedron/cdc-lean.git"
+rev = "8d3633d799400c4a2e0c2ae4366e533f60966a15"

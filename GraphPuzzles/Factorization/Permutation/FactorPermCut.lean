@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermGirth
-import GraphPuzzles.Factorization.FactorCuts
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermGirth
+public import GraphPuzzles.Factorization.FactorCuts
+
+@[expose] public section
 
 /-!
 # Cuts in permutation snarks

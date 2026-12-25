@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.CircuitExtension
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtension
+
+@[expose] public section
 
 /-!
 # Consequences of the exact extension theorem
@@ -131,7 +135,7 @@ omit [DecidableEq E] in
 theorem extend_of_isInternal (hCubic : ∀ v : V, H.degree v = 3) {e : E}
     (he : C.IsInternal e) : g.extend hCubic e = g.color e := by
   unfold extend
-  rw [if_pos he]
+  rw [ite_eq_left he]
 
 omit [DecidableEq E] in
 theorem pendBij_congr (hCubic : ∀ v : V, H.degree v = 3) {w₁ w₂ : C.Hub} (hw : w₁ = w₂)
@@ -169,7 +173,7 @@ theorem extend_of_isPendant_at (hCubic : ∀ v : V, H.degree v = 3) (v : C.Hub)
     change (h.1.1, Fin.rev (C.circuitSide h.1.1)) = h.1
     rw [← hside, Fin.rev_rev]
   unfold extend
-  rw [if_neg (not_isInternal_of_isPendant hp), dif_pos hp, g.pendBij_congr hCubic hw]
+  rw [ite_eq_right (not_isInternal_of_isPendant hp), dite_eq_left hp, g.pendBij_congr hCubic hw]
   exact congrArg (fun y : PendHalf v ↦ (g.pendBij hCubic v y).1.1) hy
 
 omit [DecidableEq E] in

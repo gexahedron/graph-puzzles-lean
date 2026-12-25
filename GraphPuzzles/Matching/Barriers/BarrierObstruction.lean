@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.MatchingOn
-import GraphPuzzles.Matching.Barriers.MaximalBarrier
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+public import GraphPuzzles.Matching.Barriers.MaximalBarrier
+
+@[expose] public section
 
 /-! Barriers containing the ends of an inadmissible edge. -/
 

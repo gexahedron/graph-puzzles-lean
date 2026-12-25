@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Bicritical.FactorParity
-import GraphPuzzles.Factorization.FactorJoinCap
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorParity
+public import GraphPuzzles.Factorization.FactorJoinCap
+
+@[expose] public section
 
 /-!
 # The pole of a quadrilateral

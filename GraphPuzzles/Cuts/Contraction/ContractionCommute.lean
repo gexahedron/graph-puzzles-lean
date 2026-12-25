@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Contraction.ContractionIso
+module
+
+public import GraphPuzzles.Cuts.Contraction.ContractionIso
+
+@[expose] public section
 
 /-! Contractions of disjoint shores commute, with the two poles exchanged explicitly. -/
 

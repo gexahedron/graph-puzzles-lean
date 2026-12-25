@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoCapCycle
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoJoinCycle
+module
+
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoCapCycle
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoJoinCycle
+
+@[expose] public section
 
 /-!
 # The Hamilton-cycle descent lemma

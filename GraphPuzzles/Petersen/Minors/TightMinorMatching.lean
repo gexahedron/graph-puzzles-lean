@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.Minors.TightMinorFibers
+module
+
+public import GraphPuzzles.Petersen.Minors.TightMinorFibers
+
+@[expose] public section
 
 /-! Matching transport outside the nonsingleton fibers of a tight minor. -/
 

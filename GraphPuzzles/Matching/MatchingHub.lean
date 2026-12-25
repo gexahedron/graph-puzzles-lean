@@ -1,4 +1,9 @@
-import GraphPuzzles.Matching.TutteBridge
+module
+
+public import GraphPuzzles.Matching.TutteBridge
+public import Mathlib.Algebra.BigOperators.Ring.Nat
+
+@[expose] public section
 
 /-!
 # The hub lemma
@@ -167,14 +172,14 @@ theorem card_dangling_add_two_le {R : Finset V} (hdeg : ∀ w ∈ R, H.degree w 
     intro e _
     by_cases he : e = e₀
     · subst he
-      rw [if_pos rfl, if_neg (fun h ↦ (mem_dangling.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩)]
+      rw [ite_eq_left rfl, ite_eq_right (fun h ↦ (mem_dangling.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩)]
       unfold endsIn
-      rw [Finset.card_filter, Fin.sum_univ_two, if_pos h0, if_pos h1]
-    · rw [if_neg he]
+      rw [Finset.card_filter, Fin.sum_univ_two, ite_eq_left h0, ite_eq_left h1]
+    · rw [ite_eq_right he]
       have := endsIn_mod_two (K := H) R e
       split_ifs at this ⊢ <;> omega
   rw [Finset.sum_add_distrib, Finset.sum_boole, Finset.filter_mem_eq_inter, Finset.univ_inter,
-    Finset.sum_ite_eq' Finset.univ e₀, if_pos (Finset.mem_univ _), Nat.cast_id] at hle
+    Finset.sum_ite_eq' Finset.univ e₀, ite_eq_left (Finset.mem_univ _), Nat.cast_id] at hle
   omega
 
 end Counting
@@ -300,12 +305,12 @@ theorem hub_b_mem (hfc : H.IsFactorCritical (Finset.univ.erase b)) (hb0 : b ∈ 
   choose exit hexit using hexit
   let f : Finset V → V := fun Q ↦ if h : Q ∈ F.odd then exit Q h else u
   have hf : ∀ Q ∈ F.odd, f Q ∈ (X₀.erase b) ∪ {v} := fun Q hQ ↦ by
-    simp only [f, dif_pos hQ]
+    simp only [f, dite_eq_left hQ]
     exact (hexit Q hQ).1
   have hinj : Set.InjOn f F.odd := by
     intro Q hQ Q' hQ' heq
     simp only [Finset.mem_coe] at hQ hQ'
-    simp only [f, dif_pos hQ, dif_pos hQ'] at heq
+    simp only [f, dite_eq_left hQ, dite_eq_left hQ'] at heq
     obtain ⟨-, e, heP, k, hk, hke⟩ := hexit Q hQ
     obtain ⟨-, e', heP', k', hk', hke'⟩ := hexit Q' hQ'
     have hw' : H.endAt e' (Fin.rev k') = H.endAt e (Fin.rev k) := hke'.trans (heq.symm.trans hke.symm)
@@ -562,14 +567,14 @@ theorem exists_componentFamily_of_violator (hloop : ∀ e, H.endAt e 0 ≠ H.end
         by_cases huQ : u ∈ Q
         · obtain ⟨hvX, rfl⟩ := hnot_both Q hQp hodd huQ
           left
-          simp only [B1, if_pos hvX]
+          simp only [B1, ite_eq_left hvX]
           exact Finset.mem_singleton_self _
         · have hvQ : v ∈ Q := by
             by_contra hvQ
             exact hbad ⟨huQ, hvQ⟩
           obtain ⟨huX, rfl⟩ := hnot_both' Q hQp hodd hvQ
           right
-          simp only [B2, if_pos huX]
+          simp only [B2, ite_eq_left huX]
           exact Finset.mem_singleton_self _
       calc _ ≤ (B1 ∪ B2).card := Finset.card_le_card hsub
         _ ≤ B1.card + B2.card := Finset.card_union_le _ _

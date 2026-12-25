@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalA
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalA
+
+@[expose] public section
 
 /-!
 # Bicriticality of the cap factor, II: the non-adjacent case
@@ -226,7 +230,6 @@ theorem other_couple_ne_of_nonadjacent {d x : ℕ} (hd : d ∈ Δ.bd Y) (hx : x 
         rcases hg₁' with hg₁' | hg₁' <;> rcases hg₂' with hg₂' | hg₂' <;>
           rw [hg₁', hg₂'] at heq ⊢ <;>
           first
-          | rfl
           | exact absurd heq h12c
           | exact absurd heq.symm h12c
       obtain ⟨e₁, i₁'⟩ := h₁

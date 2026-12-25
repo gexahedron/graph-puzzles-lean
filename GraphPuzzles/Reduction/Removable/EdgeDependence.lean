@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+
+@[expose] public section
 
 /-! Mutual dependence and removable doubletons of labelled edges. -/
 

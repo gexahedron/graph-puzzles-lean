@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
+
+@[expose] public section
 
 /-! A simple spanning representative of every loopless endpoint multigraph.
 
@@ -32,9 +36,9 @@ theorem endpointPair_eq_iff (e g : E) :
     · simp only [endpointPair, h0, h1]
     · simp only [endpointPair, h0, h1, Finset.pair_comm]
 
-private def endpointClasses : Finset (Finset V) := Finset.univ.image H.endpointPair
+def endpointClasses : Finset (Finset V) := Finset.univ.image H.endpointPair
 
-private noncomputable def endpointRepresentative (p : H.endpointClasses) : E :=
+noncomputable def endpointRepresentative (p : H.endpointClasses) : E :=
   Classical.choose (Finset.mem_image.mp p.property)
 
 omit [DecidableEq E] in
@@ -42,18 +46,18 @@ private theorem endpointRepresentative_spec (p : H.endpointClasses) :
     H.endpointPair (H.endpointRepresentative p) = p.val :=
   (Classical.choose_spec (Finset.mem_image.mp p.property)).2
 
-private def endpointClass (e : E) : H.endpointClasses :=
+def endpointClass (e : E) : H.endpointClasses :=
   ⟨H.endpointPair e, Finset.mem_image.mpr ⟨e, Finset.mem_univ _, rfl⟩⟩
 
 omit [DecidableEq E] in
-private theorem endpointClass_representative (p : H.endpointClasses) :
+theorem endpointClass_representative (p : H.endpointClasses) :
     H.endpointClass (H.endpointRepresentative p) = p :=
   Subtype.ext (H.endpointRepresentative_spec p)
 
-private noncomputable def endpointClassGraph : LoopMultigraph V H.endpointClasses :=
+noncomputable def endpointClassGraph : LoopMultigraph V H.endpointClasses :=
   ⟨fun p i ↦ H.endAt (H.endpointRepresentative p) i⟩
 
-private noncomputable def endpointClassReduction : ParallelReduction H H.endpointClassGraph where
+noncomputable def endpointClassReduction : ParallelReduction H H.endpointClassGraph where
   vertexEquiv := Equiv.refl _
   edgeMap := H.endpointClass
   edge_surjective p := ⟨H.endpointRepresentative p, H.endpointClass_representative p⟩

@@ -1,4 +1,8 @@
-import GraphPuzzles.Graph.LoopMultigraph
+module
+
+public import GraphPuzzles.Graph.LoopMultigraph
+
+@[expose] public section
 
 /-! Bridgelessness in the endpoint-multigraph model, independent of matching theory. -/
 

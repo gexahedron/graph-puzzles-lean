@@ -1,5 +1,9 @@
-import GraphPuzzles.DefectThree.HexagonCore
-import GraphPuzzles.Graph.Boundary
+module
+
+public import GraphPuzzles.DefectThree.HexagonCore
+public import GraphPuzzles.Graph.Boundary
+
+@[expose] public section
 
 /-!
 # Circuits disjoint from a hexagonal core
@@ -45,12 +49,12 @@ theorem boundary_filter_eq (χ : E → F₂) (w : V) :
   apply Finset.sum_congr rfl
   intro e _
   by_cases h : χ e = 1
-  · rw [if_pos h, h, one_mul]
+  · rw [ite_eq_left h, h, one_mul]
   · have h0 : χ e = 0 := by
       rcases (show ∀ x : F₂, x = 0 ∨ x = 1 by decide) (χ e) with h0 | h1
       · exact h0
       · exact absurd h1 h
-    rw [if_neg h, h0, zero_mul]
+    rw [ite_eq_right h, h0, zero_mul]
 
 theorem sum_indicator_mul (S : Finset E) (f : E → F₂) :
     ∑ e, (if e ∈ S then (1 : F₂) else 0) * f e = ∑ e ∈ S, f e := by
@@ -116,12 +120,12 @@ noncomputable def CycleDoubleCover.merge {k : ℕ} (D : H.CycleDoubleCover (k + 
       intro i
       by_cases hia : i = a
       · subst hia
-        simp only [if_true, CycleDoubleCover.mergedSubgraph_edges, Finset.mem_union]
+        simp only [ite_true, CycleDoubleCover.mergedSubgraph_edges, Finset.mem_union]
         by_cases h1 : e ∈ (D.cycles (Fin.castSucc i)).edges <;>
           by_cases h2 : e ∈ (D.cycles (Fin.last k)).edges <;> simp [h1, h2]
         exact absurd h2 (Finset.disjoint_left.mp hdisj h1)
       · simp [hia]
-    simp only [hpt, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    simp only [hpt, Finset.sum_add_distrib, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     exact h
 
 /-- Padding a double cover by an empty member. -/
@@ -134,7 +138,7 @@ noncomputable def CycleDoubleCover.pad {k : ℕ} (D : H.CycleDoubleCover k) :
     have h := D.coveredTwice e
     rw [Finset.card_filter] at h
     rw [Finset.card_filter, Fin.sum_univ_castSucc]
-    simp only [Fin.lastCases_castSucc, Fin.lastCases_last, Finset.notMem_empty, if_false, add_zero]
+    simp only [Fin.lastCases_castSucc, Fin.lastCases_last, Finset.notMem_empty, ite_false, add_zero]
     exact h
 
 theorem CycleDoubleCover.pad_contains {k : ℕ} (D : H.CycleDoubleCover k) {F : Finset E}
@@ -224,7 +228,7 @@ theorem boundary_at_vertex (hCubic : ∀ v : V, H.degree v = 3) (J : Finset E) (
   have e2 : (X.spokeHalf i).1.1 = X.spoke i := rfl
   rw [e0, e1, e2]
   by_cases ha : X.h i ∈ J <;> by_cases hb : X.h (i - 1) ∈ J <;> by_cases hc : X.spoke i ∈ J <;>
-    simp only [ha, hb, hc, if_true, if_false] <;>
+    simp only [ha, hb, hc, ite_true, ite_false] <;>
     simp [Finset.card_insert_of_notMem, h01, h02, h12] <;> decide
 
 /-- Five even layers on the complement of the hexagon whose spoke labels have the restorable
@@ -330,11 +334,11 @@ theorem boundary_full_castSucc_vertex (hCubic : ∀ v : V, H.degree v = 3) (k : 
     rw [h1, h2]
     by_cases hk1 : k = P.t i <;> by_cases hk2 : k = P.s
     · exact absurd (hk2.symm.trans hk1) hst
-    · rw [if_pos hk1, if_neg hk2, if_pos (Or.inr hk1)]
+    · rw [ite_eq_left hk1, ite_eq_right hk2, ite_eq_left (Or.inr hk1)]
       decide
-    · rw [if_neg hk1, if_pos hk2, if_pos (Or.inl hk2)]
+    · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_left (Or.inl hk2)]
       decide
-    · rw [if_neg hk1, if_neg hk2, if_neg (not_or.mpr ⟨hk2, hk1⟩)]
+    · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right (not_or.mpr ⟨hk2, hk1⟩)]
       decide
   · have h1 : P.assign i = P.s := P.assign_parity_ne i hi
     have h2 : P.assign (i - 1) = P.t i := by
@@ -345,17 +349,17 @@ theorem boundary_full_castSucc_vertex (hCubic : ∀ v : V, H.degree v = 3) (k : 
     rw [h1, h2]
     by_cases hk1 : k = P.t i <;> by_cases hk2 : k = P.s
     · exact absurd (hk2.symm.trans hk1) hst
-    · rw [if_pos hk1, if_neg hk2, if_pos (Or.inr hk1)]
+    · rw [ite_eq_left hk1, ite_eq_right hk2, ite_eq_left (Or.inr hk1)]
       decide
-    · rw [if_neg hk1, if_pos hk2, if_pos (Or.inl hk2)]
+    · rw [ite_eq_right hk1, ite_eq_left hk2, ite_eq_left (Or.inl hk2)]
       decide
-    · rw [if_neg hk1, if_neg hk2, if_neg (not_or.mpr ⟨hk2, hk1⟩)]
+    · rw [ite_eq_right hk1, ite_eq_right hk2, ite_eq_right (not_or.mpr ⟨hk2, hk1⟩)]
       decide
 
 theorem boundary_full_last_vertex (hCubic : ∀ v : V, H.degree v = 3) (i : Fin 6) :
     H.boundary (P.full (Fin.last 5)) (X.v i) = 0 := by
-  rw [P.full_last, X.boundary_at_vertex hCubic, if_pos (X.h_mem_edgeSet i),
-    if_pos (X.h_mem_edgeSet (i - 1)), if_neg (X.spoke_notin_edgeSet i)]
+  rw [P.full_last, X.boundary_at_vertex hCubic, ite_eq_left (X.h_mem_edgeSet i),
+    ite_eq_left (X.h_mem_edgeSet (i - 1)), ite_eq_right (X.spoke_notin_edgeSet i)]
   decide
 
 theorem full_even (hCubic : ∀ v : V, H.degree v = 3) (k : Fin 6) : H.IsEvenEdgeSet (P.full k) := by
@@ -386,7 +390,7 @@ theorem full_twice (e : E) : (Finset.univ.filter fun k ↦ e ∈ P.full k).card 
       intro k
       rw [Finset.mem_union, P.h_mem_hexAssigned_iff]
       exact ⟨fun h ↦ (h.resolve_left (P.avoid k i)).symm, fun h ↦ Or.inr h.symm⟩
-    simp only [hh, Finset.sum_ite_eq, Finset.mem_univ, if_true, X.h_mem_edgeSet]
+    simp only [hh, Finset.sum_ite_eq, Finset.mem_univ, ite_true, X.h_mem_edgeSet]
   · push Not at he
     have he' : ∀ i, e ≠ X.h i := fun i h ↦ he i h.symm
     have hh : ∀ k, e ∈ P.layer k ∪ P.hexAssigned k ↔ e ∈ P.layer k := by
@@ -396,7 +400,7 @@ theorem full_twice (e : E) : (Finset.univ.filter fun k ↦ e ∈ P.full k).card 
     have hne : e ∉ X.edgeSet := fun h ↦ by
       obtain ⟨i, hi⟩ := X.mem_edgeSet.mp h
       exact he i hi
-    simp only [hh, hne, if_false, add_zero]
+    simp only [hh, hne, ite_false, add_zero]
     rw [← Finset.card_filter]
     exact P.twice e he'
 
@@ -470,7 +474,7 @@ omit [DecidableEq V] [DecidableEq E] in
 theorem c_idx {x : Color} (hx : x ≠ 0) : g.c (g.idx x) = x := by
   have h := g.exists_index hx
   unfold idx
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   exact h.choose_spec
 
 omit [DecidableEq V] [DecidableEq E] in
@@ -594,19 +598,21 @@ theorem mem_colourLayer_iff {a : Fin 3} {e : E} (he : ∀ i, e ≠ X.h i) :
     e ∈ colourLayer g C D₀ a ↔
       (if (e ∈ C.edges ∧ e ∉ D₀) ∨ (e ∉ C.edges ∧ e ∈ D₀) then g.idx (g.color e) = a
         else g.idx (g.color e) ≠ a) := by
-  simp only [colourLayer, Finset.mem_filter, Finset.mem_univ, true_and, toggleInd]
+  rw [colourLayer, Finset.mem_filter, and_iff_right (Finset.mem_univ _)]
+  unfold toggleInd
   by_cases hC : e ∈ C.edges <;> by_cases hD : e ∈ D₀ <;>
-    simp only [hC, hD, if_true, if_false, not_true, not_false_eq_true, and_self, and_false,
+    simp only [hC, hD, ite_true, ite_false, not_true, not_false_eq_true, and_self, and_false,
       or_false, false_or, and_true, or_self] <;>
-    by_cases hb : e ∈ g.bLayer a <;> simp only [hb, if_true, if_false] <;>
+    by_cases hb : e ∈ g.bLayer a <;> simp only [hb, ite_true, ite_false] <;>
     rw [g.mem_bLayer_iff he] at hb <;> simp only [ne_eq, not_not] at hb <;> simp [hb]
 
 theorem h_notin_colourLayer (a : Fin 3) (i : Fin 6) (hC : ∀ i, X.v i ∉ H.edgeSupport C.edges)
     (hD : ∀ i, X.h i ∉ D₀) : X.h i ∉ colourLayer g C D₀ a := by
-  simp only [colourLayer, Finset.mem_filter, Finset.mem_univ, true_and, toggleInd]
+  rw [colourLayer, Finset.mem_filter, and_iff_right (Finset.mem_univ _)]
+  unfold toggleInd
   have h1 : X.h i ∉ g.bLayer a := g.h_notin_bLayer a i
   have h2 : X.h i ∉ C.edges := fun h ↦ hC i (H.mem_edgeSupport_iff.mpr ⟨_, h, 0, X.h_end0 i⟩)
-  rw [if_neg h1, if_neg h2, if_neg (hD i)]
+  rw [ite_eq_right h1, ite_eq_right h2, ite_eq_right (hD i)]
   decide
 
 /-- The colour index `a` as a layer index. -/
@@ -662,12 +668,12 @@ theorem toggleLayer_twice (hCD : Disjoint C.edges D₀) (e : E) (he : ∀ i, e �
   by_cases hC' : e ∈ C.edges <;> by_cases hD' : e ∈ D₀
   · exact absurd hD' (Finset.disjoint_left.mp hCD hC')
   · simp only [hC', hD', not_false_eq_true, and_self, not_true_eq_false, or_false,
-      if_true, if_false]
+      ite_true, ite_false]
     fin_cases a <;> simp
   · simp only [hC', hD', not_false_eq_true, and_self, not_true_eq_false, false_or,
-      if_true, if_false]
+      ite_true, ite_false]
     fin_cases a <;> simp
-  · simp only [hC', hD', not_false_eq_true, and_false, false_and, or_self, if_false]
+  · simp only [hC', hD', not_false_eq_true, and_false, false_and, or_self, ite_false]
     fin_cases a <;> simp
 
 theorem spoke_mem_colourLayer (hC : ∀ i, X.v i ∉ H.edgeSupport C.edges) (i : Fin 6) (a : Fin 3) :
@@ -747,7 +753,7 @@ theorem exists_path {u w : V} (huw : X.FreeConn C u w) :
   apply H.exists_boundary_eq
   intro c hc
   simp only [mul_add, Finset.sum_add_distrib, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq,
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   rw [huw c hc]
   exact F₂_add_self _
 
@@ -843,11 +849,11 @@ theorem exists_sixCover_of_pair_conn (hCubic : ∀ v : V, H.degree v = 3)
     intro i a
     rw [spoke_mem_colourLayer g C D₀ hC, c5_injective.eq_iff]
     by_cases hi : i = j ∨ i = j + 1
-    · simp only [t, (hsD i).mpr hi, if_true, hi, hword i hi]
+    · simp only [t, (hsD i).mpr hi, ite_true, hi, hword i hi]
       rw [eq_comm]
       exact ⟨Or.inl, fun h ↦ h.resolve_right (c5_ne_four a)⟩
     · have hnot : X.spoke i ∉ D₀ := fun h ↦ hi ((hsD i).mp h)
-      simp only [t, hnot, if_false, hi, c5_injective.eq_iff]
+      simp only [t, hnot, ite_false, hi, c5_injective.eq_iff]
       exact fin3_third_iff _ _ _ (hword' i hi).symm
   let P' : X.PreCover :=
     { layer := toggleLayer g C D₀
@@ -893,7 +899,7 @@ theorem exists_sixCover_of_pair_conn (hCubic : ∀ v : V, H.degree v = 3)
         simp only [t, pair_shift i j hi]
         by_cases h : i = j ∨ i = j + 1
         · simp [h]
-        · simp only [h, if_false]
+        · simp only [h, ite_false]
           rw [hexWord_succ_of_parity g.r i j hj hi] }
   have hk : ∀ i, P'.assign i ≠ 3 := by
     intro i
@@ -927,18 +933,18 @@ theorem exists_sixCover_of_opposite_conn (hCubic : ∀ v : V, H.degree v = 3)
     intro i
     rw [hmemD₀]
     simp only [χ]
-    rw [if_neg (fun h ↦ X.spoke_notin_freeEdges C i (hP0 h)),
-      if_neg (fun h ↦ X.spoke_notin_freeEdges C i (hP1 h)),
-      if_neg (fun h ↦ X.spoke_notin_freeEdges C i (hP2 h)), if_pos ((hSmem _).mpr ⟨i, rfl⟩)]
+    rw [ite_eq_right (fun h ↦ X.spoke_notin_freeEdges C i (hP0 h)),
+      ite_eq_right (fun h ↦ X.spoke_notin_freeEdges C i (hP1 h)),
+      ite_eq_right (fun h ↦ X.spoke_notin_freeEdges C i (hP2 h)), ite_eq_left ((hSmem _).mpr ⟨i, rfl⟩)]
     decide
   have hD₀hex : ∀ i, X.h i ∉ D₀ := by
     intro i h
     rw [hmemD₀] at h
     simp only [χ] at h
-    rw [if_neg (fun h ↦ X.h_notin_freeEdges C i (hP0 h)),
-      if_neg (fun h ↦ X.h_notin_freeEdges C i (hP1 h)),
-      if_neg (fun h ↦ X.h_notin_freeEdges C i (hP2 h)),
-      if_neg (fun h ↦ by
+    rw [ite_eq_right (fun h ↦ X.h_notin_freeEdges C i (hP0 h)),
+      ite_eq_right (fun h ↦ X.h_notin_freeEdges C i (hP1 h)),
+      ite_eq_right (fun h ↦ X.h_notin_freeEdges C i (hP2 h)),
+      ite_eq_right (fun h ↦ by
         obtain ⟨i', hi'⟩ := (hSmem _).mp h
         exact X.spoke_ne_h i' i hi')] at h
     exact absurd h (by decide)
@@ -950,9 +956,9 @@ theorem exists_sixCover_of_opposite_conn (hCubic : ∀ v : V, H.degree v = 3)
     have hs : e ∉ S := fun h ↦ by
       obtain ⟨i, rfl⟩ := (hSmem _).mp h
       exact hC i (H.mem_edgeSupport_iff.mpr ⟨_, heC, X.side i, X.spoke_end i⟩)
-    rw [if_neg (fun h ↦ X.freeEdge_notin_C C (hP0 h) heC),
-      if_neg (fun h ↦ X.freeEdge_notin_C C (hP1 h) heC),
-      if_neg (fun h ↦ X.freeEdge_notin_C C (hP2 h) heC), if_neg hs] at heD
+    rw [ite_eq_right (fun h ↦ X.freeEdge_notin_C C (hP0 h) heC),
+      ite_eq_right (fun h ↦ X.freeEdge_notin_C C (hP1 h) heC),
+      ite_eq_right (fun h ↦ X.freeEdge_notin_C C (hP2 h) heC), ite_eq_right hs] at heD
     exact absurd heD (by decide)
   have hD₀off : ∀ w, (∀ i, w ≠ X.v i) → H.boundary D₀ w = 0 := by
     intro w hw
@@ -979,7 +985,7 @@ theorem exists_sixCover_of_opposite_conn (hCubic : ∀ v : V, H.degree v = 3)
   have hcol : ∀ i (a : Fin 3), X.spoke i ∈ colourLayer g C D₀ a ↔
       (c5 a = 4 ∨ c5 a = t i) := by
     intro i a
-    rw [spoke_mem_colourLayer g C D₀ hC, if_pos (hspokeD₀ i)]
+    rw [spoke_mem_colourLayer g C D₀ hC, ite_eq_left (hspokeD₀ i)]
     simp only [t, c5_injective.eq_iff]
     rw [eq_comm]
     exact ⟨Or.inr, fun h ↦ h.resolve_left (c5_ne_four a)⟩
@@ -1250,7 +1256,7 @@ theorem exists_blockPerm (B : Finset (Fin 6))
   have hf : ∀ i ∈ B, f (origWord g i) = targetWord g j k i := by
     intro i hi
     have h : ∃ i' ∈ B, origWord g i' = origWord g i := ⟨i, hi, rfl⟩
-    simp only [f, dif_pos h]
+    simp only [f, dite_eq_left h]
     exact (hB _ h.choose_spec.1 i hi).mp h.choose_spec.2
   have hinj : Set.InjOn f (B.image (origWord g)) := by
     intro a ha b hb hab
@@ -1277,7 +1283,7 @@ theorem blockPerm_spec (B : Finset (Fin 6))
     (hB : ∀ i ∈ B, ∀ i' ∈ B, origWord g i = origWord g i' ↔ targetWord g j k i = targetWord g j k i') :
     ∀ i ∈ B, blockPerm g j k B (origWord g i) = targetWord g j k i := by
   unfold blockPerm
-  rw [dif_pos hB]
+  rw [dite_eq_left hB]
   exact (exists_blockPerm g j k B hB).choose_spec
 
 /-- The colour permutation applied around a vertex. -/
@@ -1292,7 +1298,7 @@ theorem edgePerm_eq_vertexPerm {e : E} {w : V} (hw : X.IsFree C w) {kk : Fin 2}
     (hk : H.endAt e kk = w) : edgePerm C g j k e = vertexPerm C g j k w := by
   unfold edgePerm
   by_cases h0 : X.IsFree C (H.endAt e 0)
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     rcases fin2_cases kk with rfl | rfl
     · rw [hk]
     · have h1 : X.IsFree C (H.endAt e 1) := by
@@ -1301,13 +1307,13 @@ theorem edgePerm_eq_vertexPerm {e : E} {w : V} (hw : X.IsFree C w) {kk : Fin 2}
       have he : e ∈ X.freeEdges C := X.mem_freeEdges_of_isFree C h0 h1
       unfold vertexPerm
       rw [X.block_eq_of_freeConn C (X.freeConn_of_freeEdge C he), hk]
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     rcases fin2_cases kk with rfl | rfl
     · exact absurd (hk ▸ hw) h0
     · have h1 : X.IsFree C (H.endAt e 1) := by
         rw [hk]
         exact hw
-      rw [if_pos h1, hk]
+      rw [ite_eq_left h1, hk]
 
 /-- The recoloured non-hexagon edges. -/
 noncomputable def recolour (e : E) : Color :=
@@ -1320,14 +1326,14 @@ noncomputable def recolourFull (e : E) : Color :=
 theorem recolourFull_h (i : Fin 6) : recolourFull C g j k (X.h i) = g.c (edgeWord g j k i) := by
   have hi : ∃ i', X.h i = X.h i' := ⟨i, rfl⟩
   unfold recolourFull
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   congr 2
   exact X.h_injective hi.choose_spec.symm
 
 theorem recolourFull_of_not_h {e : E} (he : ∀ i, e ≠ X.h i) :
     recolourFull C g j k e = g.c (edgePerm C g j k e (g.idx (g.color e))) := by
   unfold recolourFull recolour
-  rw [dif_neg (fun ⟨i, hi⟩ ↦ he i hi), if_pos he]
+  rw [dite_eq_right (fun ⟨i, hi⟩ ↦ he i hi), ite_eq_left he]
 
 theorem recolourFull_ne_zero (e : E) : recolourFull C g j k e ≠ 0 := by
   by_cases he : ∃ i, e = X.h i
@@ -1615,8 +1621,8 @@ theorem edgeSet_even (hCubic : ∀ v, H.degree v = 3) : H.IsEvenEdgeSet X.edgeSe
   change H.boundary X.edgeSet w = 0
   by_cases hw : ∃ i, X.v i = w
   · obtain ⟨i, rfl⟩ := hw
-    rw [X.boundary_at_vertex hCubic, if_pos (X.h_mem_edgeSet i), if_pos (X.h_mem_edgeSet (i - 1)),
-      if_neg (X.spoke_notin_edgeSet i)]
+    rw [X.boundary_at_vertex hCubic, ite_eq_left (X.h_mem_edgeSet i), ite_eq_left (X.h_mem_edgeSet (i - 1)),
+      ite_eq_right (X.spoke_notin_edgeSet i)]
     decide
   · push Not at hw
     exact X.boundary_eq_zero_of_subset_edgeSet subset_rfl (fun i h ↦ hw i h.symm)

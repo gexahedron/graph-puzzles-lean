@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingIso
+module
+
+public import GraphPuzzles.Matching.MatchingIso
+
+@[expose] public section
 
 /-! Relabelling vertices and identifying parallel edge labels. -/
 

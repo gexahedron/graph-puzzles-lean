@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
-import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+module
+
+public import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
+public import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+
+@[expose] public section
 
 /-! Expansion shores after deleting a spoke between two odd wheels. -/
 

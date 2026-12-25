@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.RemovableContraction
+module
+
+public import GraphPuzzles.Reduction.Removable.RemovableContraction
+
+@[expose] public section
 
 /-! Basic removable-edge lifting across separating cuts. -/
 

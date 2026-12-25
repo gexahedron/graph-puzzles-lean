@@ -1,6 +1,11 @@
-import GraphPuzzles.Matching.Bipartite.Konig
-import GraphPuzzles.Graph.LoopMultigraphIso
-import GraphPuzzles.Matching.Fractional.MatchingPolytope
+module
+
+public import GraphPuzzles.Graph.Petersen
+public import GraphPuzzles.Matching.Bipartite.Konig
+public import GraphPuzzles.Graph.LoopMultigraphIso
+public import GraphPuzzles.Matching.Fractional.MatchingPolytope
+
+@[expose] public section
 
 /-!
 # Proper snarks are bricks
@@ -76,13 +81,6 @@ structure IsProperSnark : Prop where
 
 end Defs
 
-/-- The Petersen graph: the outer circuit `0 … 4`, the spokes `i — 5 + i`, and the inner pentagram
-`5 + i — 5 + (i + 2 mod 5)`. -/
-def petersen : LoopMultigraph (Fin 10) (Fin 15) :=
-  ⟨![![0, 1], ![1, 2], ![2, 3], ![3, 4], ![4, 0],
-     ![0, 5], ![1, 6], ![2, 7], ![3, 8], ![4, 9],
-     ![5, 7], ![6, 8], ![7, 9], ![8, 5], ![9, 6]]⟩
-
 /-- Being the Petersen graph, up to endpoint-multigraph isomorphism. -/
 def IsPetersen (H : LoopMultigraph V E) : Prop := Nonempty (EndpointIso H petersen)
 
@@ -123,7 +121,7 @@ theorem exists_circuit_of_even {J : Finset E} (hJ : H.IsEvenEdgeSet J) (hne : J.
   obtain ⟨L, hL⟩ := H.decompose_even_edge_set_ordinary J hJ
   obtain ⟨e, he⟩ := hne
   have h1 := hL e
-  rw [if_pos he] at h1
+  rw [ite_eq_left he] at h1
   obtain ⟨C, hCL, heC⟩ : ∃ C ∈ L, e ∈ C.edges := by
     by_contra hcon
     push Not at hcon
@@ -136,7 +134,7 @@ theorem exists_circuit_of_even {J : Finset E} (hJ : H.IsEvenEdgeSet J) (hne : J.
   refine ⟨C, fun f hf ↦ ?_⟩
   by_contra hfJ
   have h2 := hL f
-  rw [if_neg hfJ] at h2
+  rw [ite_eq_right hfJ] at h2
   have hmem : C ∈ L.filter fun C ↦ f ∈ C.edges := List.mem_filter.mpr ⟨hCL, by simpa using hf⟩
   have := List.length_pos_of_mem hmem
   omega
@@ -175,7 +173,7 @@ theorem sumMap_boundaryMap (X : Finset V) (x : H.edgesIn X → F₂) :
   have : ∑ v : X, H.edgeIncidence v.1 e.1 = 0 := by
     rw [Finset.sum_coe_sort X (fun v ↦ H.edgeIncidence v e.1)]
     simp only [edgeIncidence_eq, Finset.sum_add_distrib]
-    rw [Finset.sum_ite_eq, Finset.sum_ite_eq, if_pos (hmem 0), if_pos (hmem 1)]
+    rw [Finset.sum_ite_eq, Finset.sum_ite_eq, ite_eq_left (hmem 0), ite_eq_left (hmem 1)]
     decide
   rw [this, mul_zero]
 
@@ -202,8 +200,8 @@ theorem even_of_mem_ker (X : Finset V) {x : H.edgesIn X → F₂}
     apply Finset.sum_congr rfl
     intro e _
     rcases F₂_eq_zero_or_one (x e) with h | h
-    · rw [h, if_neg (by decide), zero_mul]
-    · rw [h, if_pos rfl, one_mul]
+    · rw [h, ite_eq_right (by decide), zero_mul]
+    · rw [h, ite_eq_left rfl, one_mul]
   rw [hsum]
   by_cases hv : v ∈ X
   · have h0 : H.boundaryMap X x = 0 := LinearMap.mem_ker.mp hx
@@ -213,7 +211,7 @@ theorem even_of_mem_ker (X : Finset V) {x : H.edgesIn X → F₂}
     have hmem := mem_edgesIn.mp e.2
     have h0 : H.endAt e.1 0 ≠ v := fun h ↦ hv (h ▸ hmem 0)
     have h1 : H.endAt e.1 1 ≠ v := fun h ↦ hv (h ▸ hmem 1)
-    rw [edgeIncidence_eq, if_neg h0, if_neg h1]
+    rw [edgeIncidence_eq, ite_eq_right h0, ite_eq_right h1]
     simp
 
 /-- A set of vertices spanning no circuit spans fewer edges than it has vertices. -/
@@ -274,16 +272,16 @@ theorem sum_degree_eq_two_mul_add (X : Finset V) :
     have hd := (mem_dangling (K := H) (X := X) (e := e))
     rcases Classical.em (H.endAt e 0 ∈ X) with h0 | h0 <;>
       rcases Classical.em (H.endAt e 1 ∈ X) with h1 | h1
-    · rw [if_pos h0, if_pos h1, if_pos (hi.mpr fun k ↦ by
+    · rw [ite_eq_left h0, ite_eq_left h1, ite_eq_left (hi.mpr fun k ↦ by
         rcases fin2_cases k with rfl | rfl
         · exact h0
-        · exact h1), if_neg (fun h ↦ (hd.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩)]
-    · rw [if_pos h0, if_neg h1, if_neg (fun h ↦ h1 (hi.mp h 1)),
-        if_pos (hd.mpr fun h ↦ h1 (h.mp h0))]
-    · rw [if_neg h0, if_pos h1, if_neg (fun h ↦ h0 (hi.mp h 0)),
-        if_pos (hd.mpr fun h ↦ h0 (h.mpr h1))]
-    · rw [if_neg h0, if_neg h1, if_neg (fun h ↦ h0 (hi.mp h 0)),
-        if_neg (fun h ↦ (hd.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩)]
+        · exact h1), ite_eq_right (fun h ↦ (hd.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩)]
+    · rw [ite_eq_left h0, ite_eq_right h1, ite_eq_right (fun h ↦ h1 (hi.mp h 1)),
+        ite_eq_left (hd.mpr fun h ↦ h1 (h.mp h0))]
+    · rw [ite_eq_right h0, ite_eq_left h1, ite_eq_right (fun h ↦ h0 (hi.mp h 0)),
+        ite_eq_left (hd.mpr fun h ↦ h0 (h.mpr h1))]
+    · rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right (fun h ↦ h0 (hi.mp h 0)),
+        ite_eq_right (fun h ↦ (hd.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩)]
   rw [Finset.sum_congr rfl (fun e _ ↦ h e), Finset.sum_add_distrib, Finset.sum_boole,
     Finset.filter_mem_eq_inter, Finset.univ_inter, Nat.cast_id]
   congr 1
@@ -343,16 +341,16 @@ theorem even_card_of_bipartite (hbip : H.IsBipartite) (C : H.TraversedCircuit) :
       (if Even m then c (C.tour.vertexAt 0) else !c (C.tour.vertexAt 0)) := by
     intro m
     induction m with
-    | zero => rw [C.posCast_zero, if_pos Even.zero]
+    | zero => rw [C.posCast_zero, ite_eq_left Even.zero]
     | succ m ih =>
       rw [C.posCast_add, C.posCast_one, hstep, ih]
       by_cases hm : Even m
-      · rw [if_pos hm, if_neg (Nat.even_add_one.not.mpr (not_not.mpr hm))]
-      · rw [if_neg hm, if_pos (Nat.even_add_one.mpr hm), Bool.not_not]
+      · rw [ite_eq_left hm, ite_eq_right (Nat.even_add_one.not.mpr (not_not.mpr hm))]
+      · rw [ite_eq_right hm, ite_eq_left (Nat.even_add_one.mpr hm), Bool.not_not]
   rw [C.card_edges_eq]
   by_contra hodd
   have h := key (C.tour.n + 1)
-  rw [Fin.natCast_self, if_neg hodd] at h
+  rw [Fin.natCast_self, ite_eq_right hodd] at h
   exact (Bool.eq_not_self _).mp h
 
 end Bipartite

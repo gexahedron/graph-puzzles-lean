@@ -1,6 +1,10 @@
-import GraphPuzzles.Factorization.FactorRecap
-import GraphPuzzles.Factorization.Diamond.FactorDblJJ
-import GraphPuzzles.Factorization.Diamond.FactorDiamond
+module
+
+public import GraphPuzzles.Factorization.FactorRecap
+public import GraphPuzzles.Factorization.Diamond.FactorDblJJ
+public import GraphPuzzles.Factorization.Diamond.FactorDiamond
+
+@[expose] public section
 
 /-!
 # The structure of a quasiatomic shore

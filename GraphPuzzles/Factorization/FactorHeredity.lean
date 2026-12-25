@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorAssoc
+module
+
+public import GraphPuzzles.Factorization.FactorAssoc
+
+@[expose] public section
 
 /-!
 # Heredity of the atom in the factor containing it (Chladný–Škoviera, Proposition 9.3)
@@ -302,7 +306,7 @@ theorem card_inter_le_two {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep 
     rw [Finset.inter_eq_left.mpr hsub, hA.1.2.1] at hcard0
     have hK0 : (Δ.bd (Y \ A)).card = 0 := by omega
     have hKne : (Y \ A).Nonempty := by
-      rw [Finset.nonempty_iff_ne_empty]
+      rw [Finset.ne_empty_iff_nonempty.symm]
       intro h
       exact hne (Finset.Subset.antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hAY)
     have hKV : Y \ A ⊆ Δ.Vs := Finset.sdiff_subset.trans hY.1
@@ -353,7 +357,7 @@ theorem cycSep_in_factor {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep Y
   have hc3 := IsAtom.card_inter_ne_three hcl hcub hg hc4 hA hY
   have hcle2 := card_inter_le_two hG hΔ hA hY hAY hne
   have hKne : (Y \ A).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty.symm]
     intro h
     exact hne (Finset.Subset.antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hAY)
   have hcycA := hA.1.2.2.1
@@ -506,8 +510,8 @@ theorem cycSep_in_factor {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep Y
           by_cases a0 : bdEmb hPY 0 ∈ Δ.bd A <;> by_cases a1 : bdEmb hPY (pairing m 0) ∈ Δ.bd A <;>
             by_cases a2 : bdEmb hPY (other m) ∈ Δ.bd A <;>
             by_cases a3 : bdEmb hPY (pairing m (other m)) ∈ Δ.bd A <;>
-            simp only [a0, a1, a2, a3, or_true, or_false, c₁, c₂, if_true, if_false] <;>
-            first | rfl | exact absurd a1 (n₁ a0) | exact absurd a3 (n₂ a2)
+            simp only [a0, a1, a2, a3, or_true, or_false, c₁, c₂, ite_true, ite_false] <;>
+            first | exact absurd a1 (n₁ a0) | exact absurd a3 (n₂ a2)
         omega
       · rw [Finset.disjoint_left]
         intro e h1 h2

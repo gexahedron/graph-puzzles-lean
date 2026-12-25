@@ -1,7 +1,11 @@
-import GraphPuzzles.Cuts.Shores.PeripheralVertex
-import GraphPuzzles.Cuts.Shores.TerminalConnectivity
-import GraphPuzzles.Cuts.Contraction.ContractionConnectivity
-import GraphPuzzles.Bricks.NearBrick
+module
+
+public import GraphPuzzles.Cuts.Shores.PeripheralVertex
+public import GraphPuzzles.Cuts.Shores.TerminalConnectivity
+public import GraphPuzzles.Cuts.Contraction.ContractionConnectivity
+public import GraphPuzzles.Bricks.NearBrick
+
+@[expose] public section
 
 /-!
 # Minimal shores of nontrivial tight cuts

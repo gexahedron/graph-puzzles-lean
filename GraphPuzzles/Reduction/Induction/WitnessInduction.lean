@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Induction.WitnessContraction
+module
+
+public import GraphPuzzles.Reduction.Induction.WitnessContraction
+
+@[expose] public section
 
 /-! The induction step across a maximal noncrossing witness. -/
 

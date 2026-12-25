@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
-import GraphPuzzles.Matching.Bipartite.FactorCriticalContraction
-import GraphPuzzles.Bricks.BrickCharacterization
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
+public import GraphPuzzles.Matching.Bipartite.FactorCriticalContraction
+public import GraphPuzzles.Bricks.BrickCharacterization
+
+@[expose] public section
 
 /-! Bicriticality and the brick property of labelled odd wheels. -/
 
@@ -208,7 +212,7 @@ private theorem chain_constant (l : List V)
         | nil => simp at ha
         | cons y l =>
           exact (ht a ha y (by simp)).trans
-            (hc x (by simp) y (by simp) hl.rel_head).symm
+            (hc x (by simp) y (by simp) hl.rel).symm
     exact fun a ha b hb ↦ (hx a ha).trans (hx b hb).symm
 
 /-- Removing one rim vertex leaves its remaining rim path connected. -/

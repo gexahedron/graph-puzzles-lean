@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorSystem
+module
+
+public import GraphPuzzles.Factorization.FactorSystem
+
+@[expose] public section
 
 /-!
 # Steps transport along isomorphisms

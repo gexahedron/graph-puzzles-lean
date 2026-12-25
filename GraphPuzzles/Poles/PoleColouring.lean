@@ -1,5 +1,9 @@
-import GraphPuzzles.Poles.Pole
-import GraphPuzzles.Poles.PoleKempe
+module
+
+public import GraphPuzzles.Poles.Pole
+public import GraphPuzzles.Poles.PoleKempe
+
+@[expose] public section
 
 /-!
 # Poles with a segment having a unique exterior chord
@@ -59,16 +63,16 @@ theorem s₂_add_two_lt : P.s₂ + 2 < P.n := by
 
 theorem ce₀_s₂ : P.ce₀ P.s₂ = 1 := by
   unfold ce₀
-  rw [if_pos (Or.inl rfl)]
+  rw [ite_eq_left (Or.inl rfl)]
 
 theorem ce₀_last : P.ce₀ (P.n - 1) = 1 := by
   unfold ce₀
-  rw [if_pos (Or.inr rfl)]
+  rw [ite_eq_left (Or.inr rfl)]
 
 theorem ce₀_mid {p : ℕ} (h1 : P.s₂ < p) (h2 : p < P.n - 1) :
     P.ce₀ p = if (p - P.s₂ - 1) % 2 = 0 then 0 else 1 := by
   unfold ce₀
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem ce₀_ne_two {p : ℕ} : P.ce₀ p ≠ 2 := by
   unfold ce₀
@@ -81,19 +85,19 @@ theorem ce₀_pred_ne {q : ℕ} (hq : q ∈ P.region) : P.ce₀ (q - 1) ≠ P.ce
   by_cases h1 : q = P.s₂ + 1
   · subst h1
     rw [Nat.add_sub_cancel, ce₀_s₂, ce₀_mid (by omega) (by omega), Nat.add_sub_cancel_left,
-      Nat.sub_self, if_pos rfl]
+      Nat.sub_self, ite_eq_left rfl]
     decide
   by_cases h2 : q = P.n - 1
   · subst h2
     obtain ⟨m, hm⟩ := @n_odd P
     obtain ⟨k, hk⟩ := hs₂
-    rw [ce₀_last, ce₀_mid (by omega) (by omega), if_pos (by omega)]
+    rw [ce₀_last, ce₀_mid (by omega) (by omega), ite_eq_left (by omega)]
     decide
   rw [ce₀_mid (by omega) (by omega), ce₀_mid (by omega) (by omega)]
   by_cases h : (q - 1 - P.s₂ - 1) % 2 = 0
-  · rw [if_pos h, if_neg (by omega)]
+  · rw [ite_eq_left h, ite_eq_right (by omega)]
     decide
-  · rw [if_neg h, if_pos (by omega)]
+  · rw [ite_eq_right h, ite_eq_left (by omega)]
     decide
 
 private theorem fin3_other {x y : Fin 3} (hx : x ≠ 2) (hy : y ≠ 2) (hxy : x ≠ y) (h : x ≠ 1) :
@@ -103,19 +107,19 @@ private theorem fin3_other {x y : Fin 3} (hx : x ≠ 2) (hy : y ≠ 2) (hxy : x 
 
 theorem fK_of_one {q : ℕ} (h : P.ce₀ (q - 1) = 1) : P.fK q = q - 1 := by
   unfold fK
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem fK_of_ne_one {q : ℕ} (h : P.ce₀ (q - 1) ≠ 1) : P.fK q = q + 1 := by
   unfold fK
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem gK_of_ne {q : ℕ} (h : q ≠ P.s₁) : P.gK q = P.μ q := by
   unfold gK
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 theorem gK_s₁ : P.gK P.s₁ = P.n := by
   unfold gK
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 include hs₂ in
 theorem last_mem_region : P.n - 1 ∈ P.region := by
@@ -130,7 +134,7 @@ theorem fK_last : P.fK (P.n - 1) = P.n := by
   obtain ⟨k, hk⟩ := hs₂
   rw [fK_of_ne_one]
   · omega
-  rw [ce₀_mid (by omega) (by omega), if_pos (by omega)]
+  rw [ce₀_mid (by omega) (by omega), ite_eq_left (by omega)]
   decide
 
 theorem fK_s₂_succ : P.fK (P.s₂ + 1) = P.s₂ := by
@@ -212,30 +216,30 @@ noncomputable def cc₁ (q : ℕ) : Fin 3 := if q ∈ chain hs₂ then 1 else 2
 theorem ce₁_of_mem {p : ℕ} (h1 : P.ce₀ p = 1) (h : p ∈ chain hs₂ ∨ p + 1 ∈ chain hs₂) :
     ce₁ hs₂ p = 2 := by
   unfold ce₁
-  rw [if_pos ⟨h1, h⟩]
+  rw [ite_eq_left ⟨h1, h⟩]
 
 theorem ce₁_of_ne_one {p : ℕ} (h1 : P.ce₀ p ≠ 1) : ce₁ hs₂ p = P.ce₀ p := by
   unfold ce₁
-  rw [if_neg (fun h ↦ h1 h.1)]
+  rw [ite_eq_right (fun h ↦ h1 h.1)]
 
 theorem ce₁_of_notMem {p : ℕ} (h : p ∉ chain hs₂) (h' : p + 1 ∉ chain hs₂) :
     ce₁ hs₂ p = P.ce₀ p := by
   unfold ce₁
-  rw [if_neg (fun h'' ↦ h''.2.elim h h')]
+  rw [ite_eq_right (fun h'' ↦ h''.2.elim h h')]
 
 theorem cc₁_of_mem {q : ℕ} (h : q ∈ chain hs₂) : cc₁ hs₂ q = 1 := by
   unfold cc₁
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem cc₁_of_notMem {q : ℕ} (h : q ∉ chain hs₂) : cc₁ hs₂ q = 2 := by
   unfold cc₁
-  rw [if_neg h]
+  rw [ite_eq_right h]
 
 /-- Colours at a region vertex outside the chain are unchanged. -/
 theorem ce₁_pred_of_notMem {q : ℕ} (hq : q ∈ P.region) (h : q ∉ chain hs₂) :
     ce₁ hs₂ (q - 1) = P.ce₀ (q - 1) := by
   unfold ce₁
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨h1, h2 | h2⟩
   · have hmem : q - 1 ∈ P.region := chain_subset hs₂ h2
     have hne := ce₀_pred_ne hs₂ hmem
@@ -252,7 +256,7 @@ theorem ce₁_pred_of_notMem {q : ℕ} (hq : q ∈ P.region) (h : q ∉ chain hs
 theorem ce₁_of_notMem' {q : ℕ} (hq : q ∈ P.region) (h : q ∉ chain hs₂) :
     ce₁ hs₂ q = P.ce₀ q := by
   unfold ce₁
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨h1, h2 | h2⟩
   · exact h h2
   · have hmem : q + 1 ∈ P.region := chain_subset hs₂ h2
@@ -290,9 +294,9 @@ theorem s₂_notMem_chain : P.s₂ ∉ chain hs₂ := by
 
 theorem ce₁_s₂ : ce₁ hs₂ P.s₂ = if P.s₂ + 1 ∈ chain hs₂ then 2 else 1 := by
   by_cases h : P.s₂ + 1 ∈ chain hs₂
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ce₁_of_mem hs₂ ce₀_s₂ (Or.inr h)
-  · rw [if_neg h, ce₁_of_notMem hs₂ (s₂_notMem_chain hs₂) h]
+  · rw [ite_eq_right h, ce₁_of_notMem hs₂ (s₂_notMem_chain hs₂) h]
     exact ce₀_s₂
 
 /-- The exit pattern after the swap: the edge `n - 1` has colour `2`; if the edge `s₂` also has
@@ -302,7 +306,7 @@ theorem good_pattern {u : ℕ} (hu1 : u ≠ P.s₁) (hμu : P.μ u ∉ P.region)
       (ce₁ hs₂ (P.n - 1) = ce₁ hs₂ P.s₂ ∧ ce₁ hs₂ P.s₂ = cc₁ hs₂ u) := by
   rw [ce₁_last hs₂, ce₁_s₂ hs₂]
   by_cases h : P.s₂ + 1 ∈ chain hs₂
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     right
     refine ⟨rfl, ?_⟩
     rw [cc₁_of_notMem hs₂]
@@ -317,7 +321,7 @@ theorem good_pattern {u : ℕ} (hu1 : u ≠ P.s₁) (hμu : P.μ u ∉ P.region)
       rw [fK_s₂_succ, mem_region]
       omega) (by change P.s₂ + 1 ≠ P.n - 1; omega)
     exact hf.2 hg.2
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     left
     decide
 
@@ -391,32 +395,32 @@ noncomputable def chordcol (q : ℕ) : Fin 3 :=
 
 theorem col_of_ge {p : ℕ} (h : P.s₂ ≤ p) : col hs₂ ha hau p = ce₁ hs₂ p := by
   unfold col
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem col_of_lt {p : ℕ} (h : p < P.s₂) :
     col hs₂ ha hau p = if p % 2 = 0 then (αβ hs₂ ha hau).1 else (αβ hs₂ ha hau).2 := by
   unfold col
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem chordcol_zero :
     chordcol hs₂ ha hau 0 = third (ce₁ hs₂ (P.n - 1)) (αβ hs₂ ha hau).1 := by
   unfold chordcol
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem chordcol_s₂ : chordcol hs₂ ha hau P.s₂ = third (αβ hs₂ ha hau).2 (ce₁ hs₂ P.s₂) := by
   unfold chordcol
   have := P.s₂_pos
-  rw [if_neg (by omega), if_pos rfl]
+  rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem chordcol_of_T₀ {q : ℕ} (hq : q ∈ P.T₀) : chordcol hs₂ ha hau q = cc₁ hs₂ (P.μ a) := by
   unfold chordcol
   rw [mem_T₀] at hq
-  rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left (by omega)]
 
 theorem chordcol_of_region {q : ℕ} (hq : q ∈ P.region) : chordcol hs₂ ha hau q = cc₁ hs₂ q := by
   unfold chordcol
   rw [mem_region] at hq
-  rw [if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
 
 include huniq in
 /-- The chord colouring agrees at both ends of every chord. -/
@@ -467,7 +471,7 @@ theorem proper {p : ℕ} (hp : p < P.n) :
   have hs₂0 := P.s₂_pos
   by_cases h0 : p = 0
   · subst h0
-    rw [prev_zero, col_of_ge hs₂ ha hau (by omega), col_of_lt hs₂ ha hau hs₂0, if_pos rfl,
+    rw [prev_zero, col_of_ge hs₂ ha hau (by omega), col_of_lt hs₂ ha hau hs₂0, ite_eq_left rfl,
       chordcol_zero]
     obtain ⟨t1, t2⟩ := third_ne (Ne.symm hα0)
     exact ⟨Ne.symm hα0, Ne.symm t1, Ne.symm t2⟩
@@ -476,14 +480,14 @@ theorem proper {p : ℕ} (hp : p < P.n) :
   · rw [col_of_lt hs₂ ha hau (by omega), col_of_lt hs₂ ha hau hlt,
       chordcol_of_T₀ hs₂ ha hau (mem_T₀.mpr ⟨by omega, hlt⟩)]
     by_cases he : p % 2 = 0
-    · rw [if_pos he, if_neg (by omega)]
+    · rw [ite_eq_left he, ite_eq_right (by omega)]
       exact ⟨Ne.symm hαβ, hβ, hα⟩
-    · rw [if_neg he, if_pos (by omega)]
+    · rw [ite_eq_right he, ite_eq_left (by omega)]
       exact ⟨hαβ, hα, hβ⟩
   by_cases heq : p = P.s₂
   · subst heq
     obtain ⟨k, hk⟩ := id hs₂
-    rw [col_of_lt hs₂ ha hau (by omega), if_neg (by omega), col_of_ge hs₂ ha hau le_rfl,
+    rw [col_of_lt hs₂ ha hau (by omega), ite_eq_right (by omega), col_of_ge hs₂ ha hau le_rfl,
       chordcol_s₂]
     obtain ⟨t1, t2⟩ := third_ne hβ2
     exact ⟨hβ2, Ne.symm t1, Ne.symm t2⟩

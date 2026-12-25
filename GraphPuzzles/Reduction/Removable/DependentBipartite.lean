@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.DependentBarrier
-import GraphPuzzles.Reduction.Removable.DoubletonBipartite
+module
+
+public import GraphPuzzles.Reduction.Removable.DependentBarrier
+public import GraphPuzzles.Reduction.Removable.DoubletonBipartite
+
+@[expose] public section
 
 /-! Mutually dependent edges of a near-brick expose a bipartition when their
 deletion remains connected. This includes every three-edge-connected near-brick. -/

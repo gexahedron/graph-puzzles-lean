@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.MinimalCutRobust
+module
+
+public import GraphPuzzles.Cuts.MinimalCutRobust
+
+@[expose] public section
 
 /-!
 # Witnesses and solid contractions

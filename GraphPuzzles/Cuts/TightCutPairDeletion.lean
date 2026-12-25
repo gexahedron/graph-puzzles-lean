@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.RestrictedBarrier
+module
+
+public import GraphPuzzles.Matching.Barriers.RestrictedBarrier
+
+@[expose] public section
 
 /-! The pair-deletion case of the ELP tight-cut argument. -/
 

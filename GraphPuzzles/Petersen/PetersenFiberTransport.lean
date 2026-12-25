@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.Minors.TightMinorMatching
-import GraphPuzzles.Petersen.Minors.TightQuotientIso
-import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
-import GraphPuzzles.Petersen.PetersenNeighborhood
+module
+
+public import GraphPuzzles.Petersen.Minors.TightMinorMatching
+public import GraphPuzzles.Petersen.Minors.TightQuotientIso
+public import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
+public import GraphPuzzles.Petersen.PetersenNeighborhood
+
+@[expose] public section
 
 /-! Canonical Petersen vertex names for a labelled expansion model. -/
 

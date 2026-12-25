@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+module
+
+public import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+
+@[expose] public section
 
 /-! A matching-covered graph carrying a tight Petersen certificate is nonbipartite. -/
 

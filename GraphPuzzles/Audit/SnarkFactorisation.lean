@@ -1,4 +1,8 @@
-import GraphPuzzles.Claims.SnarkFactorisation
+module
+
+public import GraphPuzzles.Claims.SnarkFactorisation
+
+@[expose] public section
 
 /-! Exact axiom guards for the factorisation paper and its principal constructions. -/
 

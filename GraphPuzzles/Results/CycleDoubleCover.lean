@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.General.Theorem
+module
+
+public import GraphPuzzles.CycleCovers.General.Theorem
+
+@[expose] public section
 
 /-!
 # Cycle double covers of finite bridgeless multigraphs

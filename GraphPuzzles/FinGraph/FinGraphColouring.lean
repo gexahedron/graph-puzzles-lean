@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCycles
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycles
+
+@[expose] public section
 
 /-!
 # Poles, colourings, and the parity lemma
@@ -222,9 +226,9 @@ theorem IsColouring.card_dangling_color (hP : Γ.IsPole4) (hc : Γ.IsColouring c
     have hi0 : i = 0 ∨ i = 1 := by omega
     rcases hi0 with rfl | rfl
     · have hi'' : Γ.ends e 1 ∉ Γ.Vs := hi'
-      rw [if_pos hi, if_neg hi'']
+      rw [ite_eq_left hi, ite_eq_right hi'']
     · have hi'' : Γ.ends e 0 ∉ Γ.Vs := hi'
-      rw [if_neg hi'', if_pos hi]
+      rw [ite_eq_right hi'', ite_eq_left hi]
   have hB : ∑ e ∈ F.filter (fun e ↦ e ∉ Γ.dangling), Γ.endsIn Γ.Vs e =
       2 * (F.filter fun e ↦ e ∉ Γ.dangling).card := by
     rw [Finset.card_eq_sum_ones, Finset.mul_sum]
@@ -238,7 +242,7 @@ theorem IsColouring.card_dangling_color (hP : Γ.IsPole4) (hc : Γ.IsColouring c
     have h1 : Γ.ends e 1 ∈ Γ.Vs := by
       by_contra h
       exact he.2 ⟨he.1.1, 1, h⟩
-    rw [if_pos h0, if_pos h1]
+    rw [ite_eq_left h0, ite_eq_left h1]
     rfl
   rw [hA, hB] at h1
   omega

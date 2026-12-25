@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenTwoRestoredFibers
-import GraphPuzzles.Petersen.Minors.DeletedPetersenSingleFiber
-import GraphPuzzles.Reduction.Induction.DeletedSeparatingCut
+module
+
+public import GraphPuzzles.Petersen.PetersenTwoRestoredFibers
+public import GraphPuzzles.Petersen.Minors.DeletedPetersenSingleFiber
+public import GraphPuzzles.Reduction.Induction.DeletedSeparatingCut
+
+@[expose] public section
 
 /-! Completing the internal removable-edge case of Section 6. -/
 

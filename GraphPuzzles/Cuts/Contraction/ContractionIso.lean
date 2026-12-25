@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingIso
+module
+
+public import GraphPuzzles.Matching.MatchingIso
+
+@[expose] public section
 
 /-! Explicit graph isomorphisms for iterated shore contractions. -/
 
@@ -82,11 +86,11 @@ noncomputable def contractNestedIso {X Z : Finset V} (hs : Z ⊆ X) :
     classical
     by_cases hz : H.endAt e.1.1 k ∈ Z
     · have hx := hs hz
-      simp only [contract_endAt, dif_pos hx, some_mem_contractShore, dif_pos hz,
+      simp only [contract_endAt, dite_eq_left hx, some_mem_contractShore, dite_eq_left hz,
         Equiv.refl_apply, Equiv.optionCongr, Equiv.coe_fn_mk, Option.map_some,
         contractShoreEquiv, contractNestedEdgeEquiv]
     · by_cases hx : H.endAt e.1.1 k ∈ X
-      · simp only [contract_endAt, dif_pos hx, some_mem_contractShore, dif_neg hz,
+      · simp only [contract_endAt, dite_eq_left hx, some_mem_contractShore, dite_eq_right hz,
           Equiv.refl_apply, Equiv.optionCongr, Equiv.coe_fn_mk, Option.map_none,
           contractNestedEdgeEquiv]
       · simp [contract_endAt, hx, hz, Equiv.optionCongr, contractNestedEdgeEquiv]

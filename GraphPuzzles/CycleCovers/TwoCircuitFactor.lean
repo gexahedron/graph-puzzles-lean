@@ -1,4 +1,8 @@
-import GraphPuzzles.Circuits.ParityColoring
+module
+
+public import GraphPuzzles.Circuits.ParityColoring
+
+@[expose] public section
 
 /-!
 # Strong five-cycle double covers of cubic permutation graphs
@@ -88,13 +92,13 @@ theorem exists_fiveCycleDoubleCover_of_meets (C : H.OrdinaryCircuit)
   have hgA : ∀ p : A'.tour.Pos, g (A'.tour.edge p).1 = parityColor p := by
     intro p
     have hmem : (A'.tour.edge p).1 ∈ F.A.edges := (A'.tour.edge p).2
-    simp only [g, if_pos hmem]
+    simp only [g, ite_eq_left hmem]
     exact A'.parityColoring_edge p
   have hgB : ∀ p : B'.tour.Pos, g (B'.tour.edge p).1 = parityColor p := by
     intro p
     have hmemB : (B'.tour.edge p).1 ∈ F.B.edges := (B'.tour.edge p).2
     have hnotA : (B'.tour.edge p).1 ∉ F.A.edges := F.not_mem_A_of_mem_B hmemB
-    simp only [g, if_neg hnotA, if_pos hmemB]
+    simp only [g, ite_eq_right hnotA, ite_eq_left hmemB]
     exact B'.parityColoring_edge p
   have hnz : ∀ e, g e ≠ 0 := by
     intro e
@@ -123,7 +127,7 @@ theorem exists_fiveCycleDoubleCover_of_meets (C : H.OrdinaryCircuit)
       apply F.not_mem_B_of_endAt_mem_A (i := (A'.boundaryHalfEdge hCubic p).2)
       rw [A'.boundaryHalfEdge_endpoint]
       exact A'.vertexAt_mem_vertices p
-    simp only [g, if_neg hbA, if_neg hbB]
+    simp only [g, ite_eq_right hbA, ite_eq_right hbB]
   · obtain ⟨p, hp⟩ : ∃ p, B'.tour.vertexAt p = v :=
       ⟨B'.positionVertexEquiv.symm ⟨v, hvB⟩,
         congrArg Subtype.val (B'.positionVertexEquiv.apply_symm_apply ⟨v, hvB⟩)⟩
@@ -140,7 +144,7 @@ theorem exists_fiveCycleDoubleCover_of_meets (C : H.OrdinaryCircuit)
       apply F.not_mem_A_of_endAt_mem_B (i := (B'.boundaryHalfEdge hCubic p).2)
       rw [B'.boundaryHalfEdge_endpoint]
       exact B'.vertexAt_mem_vertices p
-    simp only [g, if_neg hbA, if_neg hbB]
+    simp only [g, ite_eq_right hbA, ite_eq_right hbB]
 
 include hCubic in
 /-- When a circuit avoids the first factor circuit, it is the second one, and the tail colouring

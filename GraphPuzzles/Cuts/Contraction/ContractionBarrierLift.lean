@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.BarrierBicritical
-import GraphPuzzles.Cuts.TightCutTransport
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierBicritical
+public import GraphPuzzles.Cuts.TightCutTransport
+
+@[expose] public section
 
 /-! Lifting component families and barriers through an odd-shore contraction. -/
 
@@ -51,7 +55,8 @@ theorem expandedContractShore_eq_union (X : Finset V) (Q : Finset (Option X))
     · rintro ⟨w, ⟨_, hw⟩, he⟩
       have hwv : w = ⟨v, h⟩ := Subtype.ext he
       simpa [hwv] using hw
-  · simp [expandedContractShore, contractVertex, h, hn]
+  · rw [mem_expandedContractShore]
+    simp [contractVertex, h, hn]
 
 /-- Replacing a pole by an odd number of original vertices preserves parity. -/
 theorem expandedContractShore_odd_iff (X : Finset V) (Q : Finset (Option X))
@@ -96,7 +101,7 @@ def of_contract (hX : (Finset.univ \ X).Nonempty) :
     by_cases he : e ∈ H.meets X
     · exact F.closed R hR ⟨e, he⟩ k hk hn
     · have hout (i) : H.endAt e i ∉ X := fun hi ↦ he (mem_meets.mpr ⟨i, hi⟩)
-      simpa only [contractVertex, dif_neg (hout k), dif_neg (hout (Fin.rev k))] using hk
+      simpa only [contractVertex, dite_eq_right (hout k), dite_eq_right (hout (Fin.rev k))] using hk
   pairwise := by
     intro Q hQ R hR hne
     obtain ⟨Q', hQ', rfl⟩ := Finset.mem_image.mp hQ

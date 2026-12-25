@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.NearBrickCuts
-import GraphPuzzles.Cuts.CohesiveCrossingTransport
+module
+
+public import GraphPuzzles.Bricks.NearBrickCuts
+public import GraphPuzzles.Cuts.CohesiveCrossingTransport
+
+@[expose] public section
 
 /-! A matching-covered graph with a robust cut is a near-brick. -/
 
@@ -35,7 +39,7 @@ theorem IsBipartiteOn.glue_contract_region {X Y : Finset V}
   intro e hy0 hy1
   by_cases h0 : H.endAt e 0 ∈ I <;> by_cases h1 : H.endAt e 1 ∈ I
   · have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-    simpa only [contract_endAt, dif_pos h0, dif_pos h1, g] using hh
+    simpa only [contract_endAt, dite_eq_left h0, dite_eq_left h1, g] using hh
   · have h0' : H.endAt e 0 ∉ R := by
       simpa only [R, Finset.mem_sdiff, Finset.mem_univ, true_and, not_not] using
         (Finset.mem_inter.mp h0).1
@@ -44,10 +48,10 @@ theorem IsBipartiteOn.glue_contract_region {X Y : Finset V}
       exact fun hx ↦ h1 (Finset.mem_inter.mpr ⟨hx, hy1⟩)
     have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
     have hh' := he ⟨e, mem_meets.mpr ⟨1, h1'⟩⟩ hy0 hy1
-    simp only [contract_endAt, dif_pos h0, dif_neg h1] at hh
-    simp only [contract_endAt, dif_neg h0', dif_pos h1'] at hh'
-    simpa only [g, dif_pos h0, dif_neg h1, contractVertex, dif_pos h1', f,
-      if_neg (Ne.symm hh')] using hh
+    simp only [contract_endAt, dite_eq_left h0, dite_eq_right h1] at hh
+    simp only [contract_endAt, dite_eq_right h0', dite_eq_left h1'] at hh'
+    simpa only [g, dite_eq_left h0, dite_eq_right h1, contractVertex, dite_eq_left h1', f,
+      ite_eq_right (Ne.symm hh')] using hh
   · have h0' : H.endAt e 0 ∈ R := by
       simp only [R, Finset.mem_sdiff, Finset.mem_univ, true_and]
       exact fun hx ↦ h0 (Finset.mem_inter.mpr ⟨hx, hy0⟩)
@@ -56,10 +60,10 @@ theorem IsBipartiteOn.glue_contract_region {X Y : Finset V}
         (Finset.mem_inter.mp h1).1
     have hh := hc ⟨e, mem_meets.mpr ⟨1, h1⟩⟩
     have hh' := he ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩ hy0 hy1
-    simp only [contract_endAt, dif_neg h0, dif_pos h1] at hh
-    simp only [contract_endAt, dif_pos h0', dif_neg h1'] at hh'
-    simpa only [g, dif_neg h0, dif_pos h1, contractVertex, dif_pos h0', f,
-      if_neg hh'] using hh
+    simp only [contract_endAt, dite_eq_right h0, dite_eq_left h1] at hh
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_right h1'] at hh'
+    simpa only [g, dite_eq_right h0, dite_eq_left h1, contractVertex, dite_eq_left h0', f,
+      ite_eq_right hh'] using hh
   · have h0' : H.endAt e 0 ∈ R := by
       simp only [R, Finset.mem_sdiff, Finset.mem_univ, true_and]
       exact fun hx ↦ h0 (Finset.mem_inter.mpr ⟨hx, hy0⟩)
@@ -67,8 +71,8 @@ theorem IsBipartiteOn.glue_contract_region {X Y : Finset V}
       simp only [R, Finset.mem_sdiff, Finset.mem_univ, true_and]
       exact fun hx ↦ h1 (Finset.mem_inter.mpr ⟨hx, hy1⟩)
     have hh := he ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩ hy0 hy1
-    simp only [contract_endAt, dif_pos h0', dif_pos h1'] at hh
-    simpa only [g, dif_neg h0, dif_neg h1, contractVertex, dif_pos h0', dif_pos h1'] using
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_left h1'] at hh
+    simpa only [g, dite_eq_right h0, dite_eq_right h1, contractVertex, dite_eq_left h0', dite_eq_left h1'] using
       hinj _ _ hh
 
 omit [DecidableEq E] in

@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Fractional.FractionalContraction
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalContraction
+
+@[expose] public section
 
 /-! Linear identities and finite bounds used in the matching-polytope induction. -/
 

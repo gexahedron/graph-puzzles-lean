@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Fractional.FractionalMatching
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalMatching
+
+@[expose] public section
 
 /-! A finite rational coupling of positive distributions with a common marginal. -/
 
@@ -43,9 +47,9 @@ def ofCommonMarginal (a : I → ℚ) (b : J → ℚ) (f : I → K) (g : J → K)
         apply Finset.sum_congr rfl
         intro j _
         by_cases h : f i = g j
-        · rw [if_pos h, if_pos h.symm]
+        · rw [ite_eq_left h, ite_eq_left h.symm]
           ring
-        · rw [if_neg h, if_neg (Ne.symm h)]
+        · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
           ring
       _ = a i := by rw [hgb]; exact div_mul_cancel₀ _ (ne_of_gt (positive_marginal a f m ha hfa i))
   column j := by
@@ -55,9 +59,9 @@ def ofCommonMarginal (a : I → ℚ) (b : J → ℚ) (f : I → K) (g : J → K)
         apply Finset.sum_congr rfl
         intro i _
         by_cases h : f i = g j
-        · rw [if_pos h, if_pos h, h]
+        · rw [ite_eq_left h, ite_eq_left h, h]
           ring
-        · rw [if_neg h, if_neg h]
+        · rw [ite_eq_right h, ite_eq_right h]
           ring
       _ = b j := by rw [hfa]; exact div_mul_cancel₀ _ (ne_of_gt (positive_marginal b g m hb hgb j))
 
@@ -65,7 +69,7 @@ omit [Fintype K] in
 theorem ofCommonMarginal_zero_of_ne (a : I → ℚ) (b : J → ℚ)
     (f : I → K) (g : J → K) (m : K → ℚ) (ha hb hfa hgb)
     {i : I} {j : J} (h : f i ≠ g j) :
-    (ofCommonMarginal a b f g m ha hb hfa hgb).mass i j = 0 := if_neg h
+    (ofCommonMarginal a b f g m ha hb hfa hgb).mass i j = 0 := ite_eq_right h
 
 end FiniteCoupling
 end GraphPuzzles

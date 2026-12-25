@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.ComponentRetention
-import GraphPuzzles.Matching.Barriers.BarrierBicritical
+module
+
+public import GraphPuzzles.Matching.Barriers.ComponentRetention
+public import GraphPuzzles.Matching.Barriers.BarrierBicritical
+
+@[expose] public section
 
 /-! Complete a disjoint collection of closed vertex sets to a component family. -/
 

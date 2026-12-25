@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphHypo
+module
+
+public import GraphPuzzles.FinGraph.FinGraphHypo
+
+@[expose] public section
 
 /-!
 # Cycles across a cut
@@ -36,7 +40,7 @@ theorem endsIn_eq_zero_of_not {Y : Finset ℕ} {e : ℕ} (he : e ∈ Γ.Es) (h1 
     rcases mem_edgesIn_or_bd he h with h' | h'
     · exact h1 h'
     · exact h2 h'
-  rw [if_neg h0, if_neg h1']
+  rw [ite_eq_right h0, ite_eq_right h1']
 
 /-- **Parity across a cut.** -/
 theorem even_card_inter_bd {C Y : Finset ℕ} (hC : C ⊆ Γ.Es)
@@ -225,7 +229,7 @@ theorem exists_two_colouring_cut {S C Y : Finset ℕ} (hC : Γ.IsHamCycle S C) (
     subst hiiy
     have hf'g : f' = g := hatY f' hf'C hf'e j (hj.trans hi.symm)
     subst hf'g
-    simp only [if_true, hf'e, if_false]
+    simp only [ite_true, hf'e, ite_false]
     intro h
     exact (fin2_sub_eq_iff _ _).mp h rfl
   · subst hf'e
@@ -233,10 +237,10 @@ theorem exists_two_colouring_cut {S C Y : Finset ℕ} (hC : Γ.IsHamCycle S C) (
     subst hjiy
     have hfg : f = g := hatY f hfC hfe i (hi.trans hj.symm)
     subst hfg
-    simp only [if_true, hfe, if_false]
+    simp only [ite_true, hfe, ite_false]
     intro h
     exact (fin2_sub_eq_iff _ _).mp h.symm rfl
-  · simp only [hfe, hf'e, if_false]
+  · simp only [hfe, hf'e, ite_false]
     exact hprop f (Finset.mem_erase.mpr ⟨hfe, hfC⟩) f' (Finset.mem_erase.mpr ⟨hf'e, hf'C⟩) hne
       ⟨Finset.mem_erase.mpr ⟨hfe, hfC⟩, Finset.mem_erase.mpr ⟨hf'e, hf'C⟩, i, j, hi.trans hj.symm⟩
 

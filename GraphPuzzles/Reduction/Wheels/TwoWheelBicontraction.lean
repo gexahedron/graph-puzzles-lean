@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.Contraction.DoubleBicontraction
-import GraphPuzzles.Reduction.Wheels.OddWheelShoreBicontraction
+module
+
+public import GraphPuzzles.Cuts.Contraction.DoubleBicontraction
+public import GraphPuzzles.Reduction.Wheels.OddWheelShoreBicontraction
+
+@[expose] public section
 
 /-! A matching cut with two wheel shores has a b-removable spoke when it has
 at least six labels. Consequently the final non-removable case has five labels. -/

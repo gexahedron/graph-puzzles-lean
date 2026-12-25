@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
-import GraphPuzzles.Petersen.Minors.TightQuotientIso
-import GraphPuzzles.Petersen.PetersenMatching
+module
+
+public import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
+public import GraphPuzzles.Petersen.Minors.TightQuotientIso
+public import GraphPuzzles.Petersen.PetersenMatching
+
+@[expose] public section
 
 /-! The internal or adjacent restored-edge branch of Proposition 6.4. -/
 
@@ -54,8 +58,8 @@ theorem singleFiberVertexEquiv_contractVertex (Q : H.TightVertexQuotient K) (p :
     Q.singleFiberVertexEquiv p hs (contractVertex (Finset.univ \ Q.fiber p) z) =
       Q.vertexMap z := by
   by_cases hz : Q.vertexMap z = p
-  · simp [singleFiberVertexEquiv, contractVertex, hz]
-  · simp [singleFiberVertexEquiv, contractVertex, hz]
+  · simp [contractVertex, hz]; rfl
+  · simp [contractVertex, hz]; rfl
 
 end TightVertexQuotient
 

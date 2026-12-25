@@ -1,6 +1,10 @@
-import GraphPuzzles.Ears.LabeledEar
-import GraphPuzzles.Ears.OddEarExistence
-import GraphPuzzles.Matching.MatchingOnRestriction
+module
+
+public import GraphPuzzles.Ears.LabeledEar
+public import GraphPuzzles.Ears.OddEarExistence
+public import GraphPuzzles.Matching.MatchingOnRestriction
+
+@[expose] public section
 
 /-! Odd-ear decompositions covering every original vertex and labelled edge. -/
 

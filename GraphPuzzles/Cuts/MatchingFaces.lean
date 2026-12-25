@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CutUncrossing
+module
+
+public import GraphPuzzles.Cuts.CutUncrossing
+
+@[expose] public section
 
 /-! Fractional matching faces and the matchings supporting them. -/
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.IndexedOddEar
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
+module
+
+public import GraphPuzzles.Ears.IndexedOddEar
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+
+@[expose] public section
 
 /-! The last nonmatching ear and the single-edge tail of an odd-ear decomposition. -/
 

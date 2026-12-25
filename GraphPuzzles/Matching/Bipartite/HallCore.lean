@@ -1,5 +1,9 @@
-import Mathlib.Combinatorics.Hall.Basic
-import Mathlib.Data.Finset.Max
+module
+
+public import Mathlib.Combinatorics.Hall.Basic
+public import Mathlib.Data.Finset.Max
+
+@[expose] public section
 
 /-! The finite Hall argument for the bipartite core in Dulmage--Mendelsohn decomposition. -/
 
@@ -54,17 +58,17 @@ theorem exists_bijective_through (t : A → Finset B) (ht : StrictHall t)
     intro x y he
     by_cases hx : x = a <;> by_cases hy : y = a
     · exact hx.trans hy.symm
-    · simp only [f, dif_pos hx, dif_neg hy] at he
+    · simp only [f, dite_eq_left hx, dite_eq_right hy] at he
       exact (hg_ne ⟨y, hy⟩ he.symm).elim
-    · simp only [f, dif_neg hx, dif_pos hy] at he
+    · simp only [f, dite_eq_right hx, dite_eq_left hy] at he
       exact (hg_ne ⟨x, hx⟩ he).elim
-    · simp only [f, dif_neg hx, dif_neg hy] at he
+    · simp only [f, dite_eq_right hx, dite_eq_right hy] at he
       exact congrArg Subtype.val (hginj he)
   refine ⟨f, (Fintype.bijective_iff_injective_and_card f).mpr ⟨hfinj, hcard⟩, ?_, ?_⟩
   · intro x
     by_cases hx : x = a
     · simpa [f, hx] using hab
-    · simpa only [f, dif_neg hx] using (Finset.mem_erase.mp (hg ⟨x, hx⟩)).2
+    · simpa only [f, dite_eq_right hx] using (Finset.mem_erase.mp (hg ⟨x, hx⟩)).2
   · simp [f]
 
 omit [Fintype B] [DecidableEq A] in

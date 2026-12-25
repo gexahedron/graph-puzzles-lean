@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Palomar.GP54.Challenge",
+  "solution_module": "Palomar.GP54.Solution",
+  "theorem_names": [
+    "GraphPuzzles.GP54.flow_polynomial",
+    "GraphPuzzles.GP54.theorem_golden",
+    "GraphPuzzles.GP54.strict_of_tait",
+    "GraphPuzzles.GP54.corollary_conjugate_eq",
+    "GraphPuzzles.GP54.theorem_240",
+    "GraphPuzzles.GP54.corollary_1680",
+    "GraphPuzzles.GP54.optimal_divisors",
+    "GraphPuzzles.GP54.covering_subspaces"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

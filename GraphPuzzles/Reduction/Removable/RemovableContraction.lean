@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.RemovableNearBrick
+module
+
+public import GraphPuzzles.Reduction.Removable.RemovableNearBrick
+
+@[expose] public section
 
 /-! Lifting an internal removable edge from a solid robust-cut contraction. -/
 
@@ -17,7 +21,7 @@ theorem IsSeparatingCut.isMatchingCovered {X : Finset V} (hs : H.IsSeparatingCut
     have hd (a : V) : d (contractVertex X a) = c a := by
       by_cases ha : a ∈ X
       · simp [d, contractVertex, ha]
-      · simpa only [contractVertex, dif_neg ha, d, Option.elim_none] using
+      · simpa only [contractVertex, dite_eq_right ha, d, Option.elim_none] using
           hs.compl.connectedOn c (fun e _ _ ↦ he e) w hw a (by simp [ha])
     have hdc (e : H.meets X) : d ((H.contract X).endAt e 0) =
         d ((H.contract X).endAt e 1) := by

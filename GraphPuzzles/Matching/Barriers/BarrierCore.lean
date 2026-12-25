@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.MatchingOn
-import GraphPuzzles.Matching.Barriers.MaximalBarrier
-import GraphPuzzles.Matching.Bipartite.HallCore
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+public import GraphPuzzles.Matching.Barriers.MaximalBarrier
+public import GraphPuzzles.Matching.Bipartite.HallCore
+
+@[expose] public section
 
 /-!
 # The bipartite core of a barrier
@@ -94,7 +98,7 @@ theorem IsBarrier.exists_principal_core (hb : F.IsBarrier) {M : Finset E}
     change F.odd.card = Z.card at hb
     rw [hb]
     exact Finset.card_pos.mpr hZ)
-  haveI : Nonempty F.odd := hodd.to_subtype
+  have : Nonempty F.odd := hodd.to_subtype
   apply HallCore.exists_matchingCovered_core F.coreNeighbors (hb.core_hall F hM)
   rw [hb.core_neighbors_univ F hM, Finset.card_univ, Fintype.card_coe, Fintype.card_coe]
   exact hb.symm

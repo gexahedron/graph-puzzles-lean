@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.TJoin
+module
+
+public import GraphPuzzles.CycleCovers.TJoin
+
+@[expose] public section
 
 /-! Prescribed orientation parity, constructed with the binary T-join theorem. -/
 
@@ -48,7 +52,7 @@ theorem outParity_flip (F J : Finset E) (hJF : J ⊆ F) (v : V) :
       apply Finset.sum_congr rfl
       intro e _
       by_cases he : e ∈ J
-      · simp only [he, if_true, edgeIncidence]
+      · simp only [he, ite_true, edgeIncidence]
         rw [← add_assoc, F₂_add_self, zero_add]
       · simp [he]
     _ = _ := by

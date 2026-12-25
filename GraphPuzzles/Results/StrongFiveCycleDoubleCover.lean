@@ -1,6 +1,10 @@
-import GraphPuzzles.CycleCovers.CircuitExtensionExact
-import GraphPuzzles.CycleCovers.StrongFive
-import GraphPuzzles.DefectThree.StrongFive
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtensionExact
+public import GraphPuzzles.CycleCovers.StrongFive
+public import GraphPuzzles.DefectThree.StrongFive
+
+@[expose] public section
 
 /-!
 # Strong five-cycle double covers

@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.GP23.Challenge",
+  "solution_module": "Palomar.GP23.Solution",
+  "theorem_names": [
+    "GraphPuzzles.Palomar.GP23.card_P",
+    "GraphPuzzles.Palomar.GP23.P_centrallySymmetric",
+    "GraphPuzzles.Palomar.GP23.norm_of_mem_P",
+    "GraphPuzzles.Palomar.GP23.coord_of_mem_P",
+    "GraphPuzzles.Palomar.GP23.theorem_1_1",
+    "GraphPuzzles.Palomar.GP23.seymour_six_flow",
+    "GraphPuzzles.Palomar.GP23.proposition_5_1_root_system",
+    "GraphPuzzles.Palomar.GP23.proposition_5_1_type_E6",
+    "GraphPuzzles.Palomar.GP23.proposition_5_1_sqrt3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

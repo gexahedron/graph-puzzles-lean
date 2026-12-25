@@ -1,6 +1,10 @@
-import GraphPuzzles.Cuts.Shores.DeletedAdjacentShoreMatching
-import GraphPuzzles.Bricks.BrickConnectivity
-import GraphPuzzles.Matching.MatchingReachability
+module
+
+public import GraphPuzzles.Cuts.Shores.DeletedAdjacentShoreMatching
+public import GraphPuzzles.Bricks.BrickConnectivity
+public import GraphPuzzles.Matching.MatchingReachability
+
+@[expose] public section
 
 /-! Selecting the two distinct large-side attachments in Proposition 6.6. -/
 

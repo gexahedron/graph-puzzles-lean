@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Bicritical.FactorGirthCombinatorics
-import GraphPuzzles.Factorization.Bicritical.FactorFourCycle
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorGirthCombinatorics
+public import GraphPuzzles.Factorization.Bicritical.FactorFourCycle
+
+@[expose] public section
 
 /-!
 # Bicritical snarks have girth at least `5`

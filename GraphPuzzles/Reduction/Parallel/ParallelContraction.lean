@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
-import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelStructureTransport
+public import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+
+@[expose] public section
 
 /-! Parallel reduction commutes with retaining and contracting corresponding shores. -/
 
@@ -44,10 +48,10 @@ theorem contractVertex_map (X : Finset V₁) (v : V₁) :
       contractVertex (f.mapVertices X) (f.vertexEquiv v) := by
   by_cases hv : v ∈ X
   · have hf := (f.mem_mapVertices X v).mpr hv
-    simp only [contractVertex, dif_pos hv, dif_pos hf, contractVertexEquiv_some]
+    simp only [contractVertex, dite_eq_left hv, dite_eq_left hf, contractVertexEquiv_some]
     rfl
   · have hf : f.vertexEquiv v ∉ f.mapVertices X := fun h ↦ hv ((f.mem_mapVertices X v).mp h)
-    simp only [contractVertex, dif_neg hv, dif_neg hf, contractVertexEquiv_none]
+    simp only [contractVertex, dite_eq_right hv, dite_eq_right hf, contractVertexEquiv_none]
 
 omit [DecidableEq E₁] [DecidableEq E₂] in
 theorem mem_meets_mapVertices (X : Finset V₁) (e : E₁) :

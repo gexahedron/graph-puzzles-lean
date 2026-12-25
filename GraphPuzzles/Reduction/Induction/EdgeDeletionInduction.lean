@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Induction.NearBrickInduction
-import GraphPuzzles.Cuts.Shores.DeletedTightShore
+module
+
+public import GraphPuzzles.Reduction.Induction.NearBrickInduction
+public import GraphPuzzles.Cuts.Shores.DeletedTightShore
+
+@[expose] public section
 
 /-! The decreasing edge-deletion step of the near-brick induction. -/
 

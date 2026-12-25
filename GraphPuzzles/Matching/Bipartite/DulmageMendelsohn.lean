@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.PrincipalBarrier
-import GraphPuzzles.Matching.Barriers.BarrierMatching
+module
+
+public import GraphPuzzles.Matching.Barriers.PrincipalBarrier
+public import GraphPuzzles.Matching.Barriers.BarrierMatching
+
+@[expose] public section
 
 /-!
 # Dulmage--Mendelsohn barriers

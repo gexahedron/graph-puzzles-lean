@@ -1,7 +1,11 @@
-import GraphPuzzles.Reduction.Removable.RemovableContractionBasics
-import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
-import GraphPuzzles.Cuts.CutCharacteristic
-import GraphPuzzles.Reduction.Removable.EdgeDependence
+module
+
+public import GraphPuzzles.Reduction.Removable.RemovableContractionBasics
+public import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+public import GraphPuzzles.Cuts.CutCharacteristic
+public import GraphPuzzles.Reduction.Removable.EdgeDependence
+
+@[expose] public section
 
 /-! Tight shores created by deleting one edge of a brick, as used in
 Campos–Lucchesi Proposition 6.3. -/
@@ -39,7 +43,7 @@ private theorem vertexMatching_exceptional_edge_balance {v : V} {M : Finset E}
     · simp
   have hh := sum_vertexWeight_degree (H := H) p (matchingVector M)
   rw [hsum, Finset.sum_eq_single e] at hh
-  · simpa only [matchingVector, if_pos he, one_mul] using hh
+  · simpa only [matchingVector, ite_eq_left he, one_mul] using hh
   · intro f _ hfe
     have hfc := hc ⟨f, Finset.mem_erase.mpr ⟨hfe, Finset.mem_univ _⟩⟩
     have hp : p (H.endAt f 0) + p (H.endAt f 1) = 0 := by

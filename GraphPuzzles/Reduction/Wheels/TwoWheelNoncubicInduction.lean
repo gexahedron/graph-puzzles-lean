@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.DeletedPetersenSingleFiber
-import GraphPuzzles.Reduction.Wheels.TwoWheelDeletionInduction
+module
+
+public import GraphPuzzles.Petersen.Minors.DeletedPetersenSingleFiber
+public import GraphPuzzles.Reduction.Wheels.TwoWheelDeletionInduction
+
+@[expose] public section
 
 /-! The noncubic two-wheel case using an avoided spoke and one expansion fiber. -/
 

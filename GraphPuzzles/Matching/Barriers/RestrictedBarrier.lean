@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.Barriers.ClosedParts
-import GraphPuzzles.Matching.Bipartite.DMBarrierShore
-import GraphPuzzles.Bricks.BrickConnectivity
+module
+
+public import GraphPuzzles.Matching.Barriers.ClosedParts
+public import GraphPuzzles.Matching.Bipartite.DMBarrierShore
+public import GraphPuzzles.Bricks.BrickConnectivity
+
+@[expose] public section
 
 /-! Barriers after removing edges incident with one vertex, as used in the ELP proof. -/
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Induction.WitnessUncrossing
-import GraphPuzzles.Cuts.Shores.CrossingAttachments
+module
+
+public import GraphPuzzles.Reduction.Induction.WitnessUncrossing
+public import GraphPuzzles.Cuts.Shores.CrossingAttachments
+
+@[expose] public section
 
 /-! Section 6, Case 4: every witness crosses the selected cut. -/
 

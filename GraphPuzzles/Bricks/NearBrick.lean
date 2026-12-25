@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Contraction.ContractionCommute
+module
+
+public import GraphPuzzles.Cuts.Contraction.ContractionCommute
+
+@[expose] public section
 
 /-!
 # Near-bricks and strictly separating tight cuts
@@ -131,7 +135,7 @@ theorem TightCutDecomposition.brickCount_one_of_noStrictTightCut (D : TightCutDe
   | leaf hm ht =>
     intro hN hb
     classical
-    simp only [TightCutDecomposition.brickCount, if_neg hb]
+    simp only [TightCutDecomposition.brickCount, ite_eq_right hb]
   | split hm X ht hX L R ihL ihR =>
     intro hN hb
     have hNL := hN.contract hm ht hX

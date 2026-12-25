@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.FourCover
+module
+
+public import GraphPuzzles.Matching.FourCover
+
+@[expose] public section
 
 /-!
 # Gluing proper four-covers of two Hamiltonian `3`-poles
@@ -107,11 +111,11 @@ theorem endsIn_mod_two (X : Finset V) (e : E) :
   have hc := (mem_dangling (K := K) (X := X) (e := e))
   rcases Classical.em (K.endAt e 0 ∈ X) with h0 | h0 <;>
     rcases Classical.em (K.endAt e 1 ∈ X) with h1 | h1
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), if_pos h0, if_pos h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h1 (h.mp h0)), if_pos h0, if_neg h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h0 (h.mpr h1)), if_neg h0, if_pos h1]; rfl
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), if_neg h0,
-      if_neg h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), ite_eq_left h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h1 (h.mp h0)), ite_eq_left h0, ite_eq_right h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h0 (h.mpr h1)), ite_eq_right h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), ite_eq_right h0,
+      ite_eq_right h1]; rfl
 
 omit [DecidableEq E] in
 /-- Handshake: the degrees of an edge set at the vertices of `X` add up to the number of ends of
@@ -182,9 +186,9 @@ theorem sum_card_inter : ∑ i, (P.L i ∩ K.dangling X).card = (K.dangling X).c
   intro d hd
   obtain ⟨i, hi, huniq⟩ := P.dangling_once d hd
   rw [Finset.sum_eq_single i]
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
   · intro j _ hji
-    exact if_neg (fun h ↦ hji (huniq j h))
+    exact ite_eq_right (fun h ↦ hji (huniq j h))
   · intro h
     exact absurd (Finset.mem_univ i) h
 

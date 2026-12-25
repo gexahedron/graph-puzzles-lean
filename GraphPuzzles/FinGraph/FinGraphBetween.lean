@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCompletionIso
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCompletionIso
+
+@[expose] public section
 
 /-!
 # Edges between two vertex sets
@@ -198,9 +202,9 @@ theorem Girth5.no_loop (hg : Γ.Girth5) {e : ℕ} (he : e ∈ Γ.Es) (_hv : Γ.e
   · intro v _
     rw [degIn_eq_sum, Finset.sum_singleton, ← heq]
     by_cases h : Γ.ends e 0 = v
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       exact ⟨1, rfl⟩
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact ⟨0, rfl⟩
 
 /-- The internal degree of a vertex added to a set is the number of edges between them. -/

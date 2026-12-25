@@ -1,0 +1,87 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles IV.1 — Factorisations of hypohamiltonian and permutation snarks"
+  description: >-
+    Splitting a hypohamiltonian snark along cycle-separating four-edge cuts gives a
+    multiset of hypohamiltonian snarks admitting no further such cut. The multiset of
+    terminal factors is unique up to graph isomorphism, including multiplicities. The same
+    conclusions hold for permutation snarks and for snarks with both properties.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C70, 05C45, 05C40]
+
+sources:
+  - title: "Graph Puzzles IV.1-preview: Factorisations of hypohamiltonian and permutation snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: papers/factorisations/unique_factorisation_snarks.pdf
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.2 and Corollary 1.3"
+    note: >-
+      The paper dated 6 October 2026 accompanies the original Lean proofs.
+      Its byline credits “Nikolay Ulyanov + AI-Slop”.
+  - title: "Graph Puzzles IV.1-preview: Factorisations of hypohamiltonian and permutation snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2610.00370v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: background
+    location: "Theorems 1.1 and 1.2 and Corollary 1.3"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. The later paper discusses the intermediate factors as well as the
+      terminal ones.
+  - title: "Factorisation of snarks"
+    authors: ["Miroslav Chladný", "Martin Škoviera"]
+    id: https://doi.org/10.37236/304
+    type: paper
+    relationship: background
+    note: >-
+      The corresponding theorem for bicritical snarks provides the factorisation
+      framework.
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/v0.3.0
+    relationship: builds-on
+    note: >-
+      The current solution ports the factorisation development from version 0.3.0 of this
+      project and supplies a separate comparison for the three classes.
+
+status:
+  scope: >-
+    The graphs are finite, cubic and have no proper three-edge-colouring. A
+    hypohamiltonian graph has no Hamiltonian cycle but acquires one after deleting any
+    vertex. A permutation snark admits a spanning pair of disjoint induced circuits. Each
+    split uses the canonical completions of the two sides of the cut.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The hypohamiltonian hypothesis includes at least six vertices. The permutation case
+    does not assume bicriticality. This comparison checks the terminal factors and their
+    multiplicities. It leaves stepwise closure in the proof development and excludes the
+    numerical observations in Section 6.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

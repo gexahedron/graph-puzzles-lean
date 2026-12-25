@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Bicritical.FactorGirth
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorGirth
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+
+@[expose] public section
 
 /-!
 # Local structure at the edges of an independent cut

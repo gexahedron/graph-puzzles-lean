@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+
+@[expose] public section
 
 /-!
 # Rotated traversals and parity colourings of circuits
@@ -86,21 +90,21 @@ theorem tailColor_ne_zero {n : ℕ} (p : Fin (n + 1)) : tailColor p ≠ 0 := by
 theorem parityColor_sub_one {n : ℕ} (p : Fin (n + 1)) (hp : p ≠ 0) :
     parityColor (p - 1) ≠ parityColor p := by
   have hval : (p - 1).val = p.val - 1 := by
-    rw [Fin.coe_sub_one, if_neg hp]
+    rw [Fin.coe_sub_one, ite_eq_right hp]
   have hpos : 0 < p.val := Fin.pos_iff_ne_zero.mpr hp
   unfold parityColor
   rw [hval]
   by_cases h : p.val % 2 = 0
   · have h' : ¬ (p.val - 1) % 2 = 0 := by omega
-    simp only [h, h', if_true, if_false]
+    simp only [h, h', ite_true, ite_false]
     decide
   · have h' : (p.val - 1) % 2 = 0 := by omega
-    simp only [h, h', if_true, if_false]
+    simp only [h, h', ite_true, ite_false]
     decide
 
 private theorem zero_sub_one_eq_last (n : ℕ) : (0 : Fin (n + 1)) - 1 = Fin.last n := by
   apply Fin.ext
-  rw [Fin.coe_sub_one, if_pos rfl, Fin.val_last]
+  rw [Fin.coe_sub_one, ite_eq_left rfl, Fin.val_last]
 
 private theorem last_ne_zero_of_le {n : ℕ} (hn : 1 ≤ n) : (Fin.last n : Fin (n + 1)) ≠ 0 := by
   intro h
@@ -113,23 +117,23 @@ theorem tailColor_sub_one {n : ℕ} (hn : 1 ≤ n) (p : Fin (n + 1)) :
   by_cases hp : p = 0
   · subst hp
     unfold tailColor
-    rw [zero_sub_one_eq_last, if_pos rfl, if_neg (last_ne_zero_of_le hn).symm]
+    rw [zero_sub_one_eq_last, ite_eq_left rfl, ite_eq_right (last_ne_zero_of_le hn).symm]
     exact (parityColor_ne_third 0).symm
   · have hne : p - 1 ≠ Fin.last n := by
       intro h
       apply hp
       have := congrArg Fin.val h
-      rw [Fin.coe_sub_one, if_neg hp, Fin.val_last] at this
+      rw [Fin.coe_sub_one, ite_eq_right hp, Fin.val_last] at this
       apply Fin.ext
       rw [Fin.val_zero]
       have hlt := p.2
       omega
     unfold tailColor
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     by_cases hl : p = Fin.last n
-    · rw [if_pos hl]
+    · rw [ite_eq_left hl]
       exact parityColor_ne_third _
-    · rw [if_neg hl]
+    · rw [ite_eq_right hl]
       exact parityColor_sub_one p hp
 
 end Colors
@@ -186,7 +190,7 @@ theorem one_le_n_of_loopless (hloopless : ∀ e, H.endAt e 0 ≠ H.endAt e 1) :
     1 ≤ C.tour.n := by
   by_contra hn
   have hzero : C.tour.n = 0 := by omega
-  haveI : Subsingleton (Fin (C.tour.n + 1)) :=
+  have : Subsingleton (Fin (C.tour.n + 1)) :=
     ⟨fun a b ↦ Fin.ext (by have ha := a.2; have hb := b.2; omega)⟩
   have hcont := C.tour.continuous 0
   have hrot : finRotate (C.tour.n + 1) 0 = 0 := Subsingleton.elim _ _
@@ -368,7 +372,7 @@ theorem edges_eq_of_subset (C D : H.OrdinaryCircuit) (hCD : C.edges ⊆ D.edges)
     have h := hreach e₀ (hCD he₀)
     have hrev : Relation.ReflTransGen R e₀ root :=
       Relation.ReflTransGen.mono (r := Function.swap R) (p := R)
-        (fun x y hxy ↦ hRsymm y x hxy) h.swap
+        (fun x y hxy ↦ hRsymm y x hxy) _ _ h.swap
     exact hclosed hrev he₀
   apply Finset.Subset.antisymm hCD
   intro f hf

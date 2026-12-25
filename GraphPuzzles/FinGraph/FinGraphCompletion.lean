@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphIsoColour
+module
+
+public import GraphPuzzles.FinGraph.FinGraphIsoColour
+
+@[expose] public section
 
 /-!
 # Completions of `4`-poles
@@ -32,21 +36,21 @@ noncomputable def outerIdx (d : ℕ) : Fin 2 :=
 
 theorem innerEnd_mem {d : ℕ} (hd : d ∈ P.dangling) : innerEnd hP d ∈ P.Vs := by
   unfold innerEnd
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   exact (innerIdx_spec hP hd).1
 
 theorem ends_innerIdx {d : ℕ} (hd : d ∈ P.dangling) : P.ends d (innerIdx hP hd) = innerEnd hP d := by
   unfold innerEnd
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
 
 theorem ends_outerIdx_notMem {d : ℕ} (hd : d ∈ P.dangling) : P.ends d (outerIdx hP d) ∉ P.Vs := by
   unfold outerIdx
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   exact (innerIdx_spec hP hd).2
 
 theorem outerIdx_ne_innerIdx {d : ℕ} (hd : d ∈ P.dangling) : outerIdx hP d ≠ innerIdx hP hd := by
   unfold outerIdx
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   generalize innerIdx hP hd = j
   revert j
   decide
@@ -55,7 +59,7 @@ theorem outerIdx_ne_innerIdx {d : ℕ} (hd : d ∈ P.dangling) : outerIdx hP d �
 theorem idx_eq_inner_or_outer {d : ℕ} (hd : d ∈ P.dangling) (i : Fin 2) :
     i = innerIdx hP hd ∨ i = outerIdx hP d := by
   unfold outerIdx
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   by_cases h : i = innerIdx hP hd
   · exact Or.inl h
   · exact Or.inr (fin2_eq_rev_of_ne h)
@@ -161,7 +165,7 @@ theorem cap_Es : (cap hP m).Es = insert (freshE P) P.Es := rfl
 theorem cap_ends_old {e : ℕ} (he : e ∈ P.Es) {i : Fin 2} (hi : P.ends e i ∈ P.Vs) :
     (cap hP m).ends e i = P.ends e i := by
   show (if e = freshE P then _ else if e ∈ P.dangling ∧ P.ends e i ∉ P.Vs then _ else _) = _
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ h.2 hi)]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ h.2 hi)]
 
 theorem cap_ends_inner {e : ℕ} (he : e ∈ P.Es) {i : Fin 2} (hi : ∀ j, P.ends e j ∈ P.Vs) :
     (cap hP m).ends e i = P.ends e i := cap_ends_old hP m he (hi i)
@@ -169,13 +173,13 @@ theorem cap_ends_inner {e : ℕ} (he : e ∈ P.Es) {i : Fin 2} (hi : ∀ j, P.en
 theorem cap_ends_outer {d : ℕ} (hd : d ∈ P.dangling) :
     (cap hP m).ends d (outerIdx hP d) = if d ∈ couple₁ hP m then freshV P else freshV P + 1 := by
   show (if d = freshE P then _ else if d ∈ P.dangling ∧ _ then _ else _) = _
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ (mem_dangling.mp hd).1)),
-    if_pos ⟨hd, ends_outerIdx_notMem hP hd⟩]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ (mem_dangling.mp hd).1)),
+    ite_eq_left ⟨hd, ends_outerIdx_notMem hP hd⟩]
 
 theorem cap_ends_new (i : Fin 2) :
     (cap hP m).ends (freshE P) i = if i = 0 then freshV P else freshV P + 1 := by
   show (if freshE P = freshE P then _ else _) = _
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem cap_isClosed : (cap hP m).IsClosed := by
   intro e he i
@@ -205,7 +209,7 @@ theorem cap_edgesIn {Y : Finset ℕ} (hY : Y ⊆ P.Vs) : (cap hP m).edgesIn Y = 
     · exfalso
       have := hY (hend 0)
       rw [cap_ends_new] at this
-      simp only [if_true] at this
+      simp only [ite_true] at this
       exact freshV_notMem this
     · refine ⟨he, fun i ↦ ?_⟩
       by_cases hi : P.ends e i ∈ P.Vs
@@ -271,18 +275,18 @@ theorem join_Es : (join hP m).Es = insert (freshE P) (insert (freshE P + 1) (P.E
 
 theorem join_ends_old {e : ℕ} (he : e ∈ P.Es) (i : Fin 2) : (join hP m).ends e i = P.ends e i := by
   show (if e = freshE P then _ else if e = freshE P + 1 then _ else _) = _
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ freshE_succ_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ freshE_succ_notMem (h ▸ he))]
 
 theorem join_ends_new₁ (i : Fin 2) : (join hP m).ends (freshE P) i =
     if i = 0 then innerEnd hP (bdEmb hP 0) else innerEnd hP (bdEmb hP (pairing m 0)) := by
   show (if freshE P = freshE P then _ else _) = _
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem join_ends_new₂ (i : Fin 2) : (join hP m).ends (freshE P + 1) i =
     if i = 0 then innerEnd hP (bdEmb hP (other m))
       else innerEnd hP (bdEmb hP (pairing m (other m))) := by
   show (if freshE P + 1 = freshE P then _ else if freshE P + 1 = freshE P + 1 then _ else _) = _
-  rw [if_neg (by omega), if_pos rfl]
+  rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem join_isClosed : (join hP m).IsClosed := by
   intro e he i
@@ -313,13 +317,13 @@ theorem join_edgesIn {Y : Finset ℕ} (hY : Y ⊆ P.Vs)
       have h0 := hend 0
       have h1 := hend 1
       rw [join_ends_new₁] at h0 h1
-      simp only [if_true, one_ne_zero, if_false] at h0 h1
+      simp only [ite_true, one_ne_zero, ite_false] at h0 h1
       exact h₁ ⟨h0, h1⟩
     · exfalso
       have h0 := hend 0
       have h1 := hend 1
       rw [join_ends_new₂] at h0 h1
-      simp only [if_true, one_ne_zero, if_false] at h0 h1
+      simp only [ite_true, one_ne_zero, ite_false] at h0 h1
       exact h₂ ⟨h0, h1⟩
     · refine ⟨he, fun i ↦ ?_⟩
       have := hend i

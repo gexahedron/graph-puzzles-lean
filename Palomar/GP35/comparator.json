@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.GP35.Challenge",
+  "solution_module": "Palomar.GP35.Solution",
+  "theorem_names": [
+    "GraphPuzzles.CompatibleDecompositions.GP35.theorem_1_1",
+    "GraphPuzzles.CompatibleDecompositions.GP35.corollary_1_2",
+    "GraphPuzzles.CompatibleDecompositions.GP35.corollary_1_2_edgeConnected",
+    "GraphPuzzles.CompatibleDecompositions.GP35.corollary_1_2_eleven_iff_twelve",
+    "GraphPuzzles.CompatibleDecompositions.GP35.corollary_1_3",
+    "GraphPuzzles.CompatibleDecompositions.GP35.corollary_1_3_edgeConnected"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

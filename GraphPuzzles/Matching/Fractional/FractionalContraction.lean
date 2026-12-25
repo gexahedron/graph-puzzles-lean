@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Fractional.FractionalTutte
-import GraphPuzzles.Matching.MatchingContraction
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalTutte
+public import GraphPuzzles.Matching.MatchingContraction
+
+@[expose] public section
 
 /-! Fractional perfect matchings descend through cuts of weight one. -/
 
@@ -21,7 +25,7 @@ theorem contract_weightedDegree_some (X : Finset V) (x : E → ℚ) (v : X) :
   intro e _ he
   apply Finset.sum_eq_zero
   intro k _
-  apply if_neg
+  apply ite_eq_right
   intro hk
   exact he (mem_meets.mpr ⟨k, hk ▸ v.2⟩)
 

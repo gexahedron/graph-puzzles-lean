@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.EdgeDependence
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeDependence
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Removing one of two parallel labelled edges preserves matching-coveredness. -/
 

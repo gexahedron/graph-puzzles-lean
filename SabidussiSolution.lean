@@ -1,10 +1,14 @@
-import GraphPuzzles
+module
+
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+
+@[expose] public section
 
 /-!
 # Comparator solution wrapper for Sabidussi compatibility
 
-This repeats the trusted challenge statement and delegates its proof to the formalization's public
-endpoint.
+This repeats the trusted challenge statement and delegates its proof to the theorem on ordinary circuit
+decompositions.
 -/
 
 theorem sabidussi_compatibility_ordinary

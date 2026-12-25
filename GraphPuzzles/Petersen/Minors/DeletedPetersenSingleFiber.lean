@@ -1,8 +1,12 @@
-import GraphPuzzles.Petersen.Minors.OneFiberPetersenContraction
-import GraphPuzzles.Petersen.PetersenOneExpansionMatching
-import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixOpposite
-import GraphPuzzles.Petersen.PetersenExpansion
-import GraphPuzzles.Petersen.PetersenAddedEdge
+module
+
+public import GraphPuzzles.Petersen.Minors.OneFiberPetersenContraction
+public import GraphPuzzles.Petersen.PetersenOneExpansionMatching
+public import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixOpposite
+public import GraphPuzzles.Petersen.PetersenExpansion
+public import GraphPuzzles.Petersen.PetersenAddedEdge
+
+@[expose] public section
 
 /-! The zero- and one-expansion branches of Sections 6.4 and 6.5. -/
 
@@ -103,15 +107,15 @@ theorem exists_three_crossing_one_fiber_internal_or_adjacent
     ext r
     obtain ⟨z, rfl⟩ := R.canonicalVertex_surjective r
     conv_lhs => rw [← hmap z]
-    rw [f.mem_mapVertices]
+    refine (f.mem_mapVertices Z (contractVertex S z)).trans ?_
     by_cases hz : z ∈ S
-    · simp only [Z, contractVertex, dif_pos hz,
+    · simp only [Z, contractVertex, dite_eq_left hz,
         Finset.mem_sdiff, Finset.mem_univ, true_and, R.mem_canonicalCut]
       exact (some_mem_contractShore S (Finset.univ \ X) ⟨z, hz⟩).trans (by simp)
     · have hzX : z ∈ X := by
         by_contra hzX
         exact hz (hXS (by simp [hzX]))
-      simp only [Z, contractVertex, dif_neg hz,
+      simp only [Z, contractVertex, dite_eq_right hz,
         Finset.mem_sdiff, Finset.mem_univ, true_and, R.mem_canonicalCut, hzX, not_true_eq_false]
       exact iff_false_intro (none_not_mem_contractShore S (Finset.univ \ X))
   have hsZ : (H.contract S).IsSeparatingCut Z := by

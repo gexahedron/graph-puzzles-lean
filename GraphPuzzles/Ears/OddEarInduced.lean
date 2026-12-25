@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.OddEarDecomposition
-import GraphPuzzles.Matching.Barriers.MatchingBarrier
+module
+
+public import GraphPuzzles.Ears.OddEarDecomposition
+public import GraphPuzzles.Matching.Barriers.MatchingBarrier
+
+@[expose] public section
 
 /-! Odd-ear decompositions on a specified shore, retaining original edge labels. -/
 

@@ -1,6 +1,10 @@
-import GraphPuzzles.Cuts.Shores.ShoreConnectivity
-import GraphPuzzles.Matching.Barriers.BarrierPrecedence
-import GraphPuzzles.Bricks.BrickConnectivity
+module
+
+public import GraphPuzzles.Cuts.Shores.ShoreConnectivity
+public import GraphPuzzles.Matching.Barriers.BarrierPrecedence
+public import GraphPuzzles.Bricks.BrickConnectivity
+
+@[expose] public section
 
 /-! Connectivity after one vertex deletion and a finite non-cut-vertex selection argument. -/
 
@@ -56,17 +60,17 @@ theorem IsConnected.connectedOn_compl_of_closed_except (hg : H.IsConnected)
     · have h1w : H.endAt e 1 = w := by
         by_contra hn
         exact h1 (hclosed e 0 h0 hn)
-      simp only [d, if_pos h0, if_neg h1]
+      simp only [d, ite_eq_left h0, ite_eq_right h1]
       exact congrArg c h1w.symm
     · have h0w : H.endAt e 0 = w := by
         by_contra hn
         exact h0 (hclosed e 1 h1 hn)
-      simp only [d, if_neg h0, if_pos h1]
+      simp only [d, ite_eq_right h0, ite_eq_left h1]
       exact congrArg c h0w
-    · simpa only [d, if_neg h0, if_neg h1] using
+    · simpa only [d, ite_eq_right h0, ite_eq_right h1] using
         hc e (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, h0⟩)
           (Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, h1⟩)
-  simpa only [d, if_neg (Finset.mem_sdiff.mp ha).2, if_neg (Finset.mem_sdiff.mp hb).2]
+  simpa only [d, ite_eq_right (Finset.mem_sdiff.mp ha).2, ite_eq_right (Finset.mem_sdiff.mp hb).2]
     using hg d hd a b
 
 omit [DecidableEq E] in

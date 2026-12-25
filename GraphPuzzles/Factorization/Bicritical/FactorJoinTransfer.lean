@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
-import GraphPuzzles.Factorization.Diamond.FactorCanon
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+public import GraphPuzzles.Factorization.Diamond.FactorCanon
+
+@[expose] public section
 
 /-!
 # Factors are snarks; the join-side colouring transfer
@@ -26,7 +30,7 @@ noncomputable def bdIdx (d : ℕ) : Fin 4 :=
 
 theorem bdEmb_bdIdx {d : ℕ} (hd : d ∈ P.dangling) : bdEmb hP (bdIdx hP d) = d := by
   unfold bdIdx
-  rw [dif_pos hd]
+  rw [dite_eq_left hd]
   exact (exists_bdEmb_eq hP hd).choose_spec
 
 theorem bdIdx_bdEmb (k : Fin 4) : bdIdx hP (bdEmb hP k) = k :=
@@ -75,14 +79,14 @@ theorem not_colourable_join_of_hetWith (hhet : HetWith hP m) : ¬ (join hP m).Co
       obtain ⟨he, hend⟩ := hh
       by_cases hd : h.1 ∈ P.dangling
       · refine ⟨?_, by simp [φ, c', hd]⟩
-        simp only [φ, hd, if_true]
+        simp only [φ, hd, ite_true]
         rw [mem_halfEdgesIn]
         refine ⟨hnew _, ?_⟩
         rw [join_ends_newHalf, bdEmb_bdIdx hP hd, ← hend]
         have : h.2 = innerIdx hP hd := (ends_mem_iff_inner hP hd h.2).mp (hend ▸ hv)
         rw [this, ends_innerIdx]
       · refine ⟨?_, by simp [φ, c', hd]⟩
-        simp only [φ, hd, if_false]
+        simp only [φ, hd, ite_false]
         rw [mem_halfEdgesIn]
         refine ⟨?_, ?_⟩
         · rw [join_Es]
@@ -91,7 +95,7 @@ theorem not_colourable_join_of_hetWith (hhet : HetWith hP m) : ¬ (join hP m).Co
     · rintro v hv _ ⟨e₁, i₁⟩ h₁m ⟨e₂, i₂⟩ h₂m heq
       rw [mem_halfEdgesIn] at h₁m h₂m
       by_cases hd₁ : e₁ ∈ P.dangling <;> by_cases hd₂ : e₂ ∈ P.dangling
-      · simp only [φ, hd₁, hd₂, if_true] at heq
+      · simp only [φ, hd₁, hd₂, ite_true] at heq
         have hk := newHalf_injective m heq
         have he : e₁ = e₂ := by rw [← bdEmb_bdIdx hP hd₁, ← bdEmb_bdIdx hP hd₂, hk]
         subst he
@@ -99,14 +103,14 @@ theorem not_colourable_join_of_hetWith (hhet : HetWith hP m) : ¬ (join hP m).Co
         have hi₂ : i₂ = innerIdx hP hd₁ := (ends_mem_iff_inner hP hd₁ i₂).mp (h₂m.2 ▸ hv)
         rw [hi₁, hi₂]
       · exfalso
-        simp only [φ, hd₁, hd₂, if_true, if_false] at heq
+        simp only [φ, hd₁, hd₂, ite_true, ite_false] at heq
         have := newHalf_fst_mem (P := P) m (bdIdx hP e₁)
         rw [heq] at this
         rcases this with h | h
         · exact freshE_notMem (h ▸ h₂m.1)
         · exact freshE_succ_notMem (h ▸ h₂m.1)
       · exfalso
-        simp only [φ, hd₁, hd₂, if_true, if_false] at heq
+        simp only [φ, hd₁, hd₂, ite_true, ite_false] at heq
         have := newHalf_fst_mem (P := P) m (bdIdx hP e₂)
         rw [← heq] at this
         rcases this with h | h
@@ -125,7 +129,7 @@ theorem not_colourable_join_of_hetWith (hhet : HetWith hP m) : ¬ (join hP m).Co
   have hcP' : P.IsColouring c' := hP.isColouring_iff.mpr hcP
   apply hhet (tvec hP c') ⟨c', hcP', rfl⟩ 0
   show c' (bdEmb hP 0) = c' (bdEmb hP (pairing m 0))
-  simp only [c', bdEmb_mem, if_true, bdIdx_bdEmb, newHalf_zero, newHalf_pairing_zero]
+  simp only [c', bdEmb_mem, ite_true, bdIdx_bdEmb, newHalf_zero, newHalf_pairing_zero]
 
 end Factors
 
@@ -187,7 +191,7 @@ theorem join_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
     rw [mem_halfEdgesIn, join_Es, Finset.mem_insert, Finset.mem_insert] at hh
     obtain ⟨he, hend⟩ := hh
     by_cases hnew : h.1 = freshE P ∨ h.1 = freshE P + 1
-    · simp only [φ, hnew, if_true]
+    · simp only [φ, hnew, ite_true]
       have hjoin : (join hPXc mX).ends h.1 h.2 = innerEnd hPXc (bdEmb hPXc (newPos P mX h)) := by
         conv_lhs => rw [← newHalf_newPos mX h hnew]
         exact join_ends_newHalf hPXc mX _
@@ -205,7 +209,7 @@ theorem join_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
         · simp [c', newPos, hisoc]
         · simp [c', newPos]
         · simp [c', newPos, hisoc]
-    · simp only [φ, hnew, if_false]
+    · simp only [φ, hnew, ite_false]
       push Not at hnew
       have heP : h.1 ∈ P.Es \ P.dangling := by
         rcases he with h1 | h1 | h1
@@ -217,7 +221,7 @@ theorem join_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
         refine ⟨hPE _ (Finset.mem_sdiff.mp heP).1, ?_⟩
         rw [← hend, join_ends_old hPXc mX (Finset.mem_sdiff.mp heP).1]
         rfl
-      · simp only [c', hnew.1, hnew.2, if_false]
+      · simp only [c', hnew.1, hnew.2, ite_false]
   · rintro v hv hvW ⟨e₁, i₁⟩ h₁m ⟨e₂, i₂⟩ h₂m heq
     rw [mem_halfEdgesIn] at h₁m h₂m
     have hold : ∀ e ∈ (join hPXc mX).Es, ¬ (e = freshE P ∨ e = freshE P + 1) →
@@ -230,18 +234,18 @@ theorem join_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
       · exact h1
     by_cases hn₁ : e₁ = freshE P ∨ e₁ = freshE P + 1 <;>
       by_cases hn₂ : e₂ = freshE P ∨ e₂ = freshE P + 1
-    · simp only [φ, hn₁, hn₂, if_true, Prod.mk.injEq] at heq
+    · simp only [φ, hn₁, hn₂, ite_true, Prod.mk.injEq] at heq
       have hk := bdEmb_injective hPXc heq.1
       have h1 := newHalf_newPos (P := P) mX (e₁, i₁) hn₁
       have h2 := newHalf_newPos (P := P) mX (e₂, i₂) hn₂
       rw [← h1, ← h2, hk]
     · exfalso
-      simp only [φ, hn₁, hn₂, if_true, if_false, Prod.mk.injEq] at heq
+      simp only [φ, hn₁, hn₂, ite_true, ite_false, Prod.mk.injEq] at heq
       have := (Finset.mem_sdiff.mp (hold e₂ h₂m.1 hn₂)).2
       rw [← heq.1] at this
       exact this (bdEmb_mem hPXc _)
     · exfalso
-      simp only [φ, hn₁, hn₂, if_true, if_false, Prod.mk.injEq] at heq
+      simp only [φ, hn₁, hn₂, ite_true, ite_false, Prod.mk.injEq] at heq
       have := (Finset.mem_sdiff.mp (hold e₁ h₁m.1 hn₁)).2
       rw [heq.1] at this
       exact this (bdEmb_mem hPXc _)
@@ -261,7 +265,7 @@ theorem join_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
   · have hdP : d ∈ P.Es := hbdW hd
     have h1 : d ≠ freshE P := fun h ↦ freshE_notMem (h ▸ hdP)
     have h2 : d ≠ freshE P + 1 := fun h ↦ freshE_succ_notMem (h ▸ hdP)
-    simp only [c', h1, h2, if_false]
+    simp only [c', h1, h2, ite_false]
 
 end JoinTransfer
 

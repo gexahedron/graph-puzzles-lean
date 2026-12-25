@@ -1,4 +1,8 @@
-import GraphPuzzles.DefectThree.HexagonDisjointFive
+module
+
+public import GraphPuzzles.DefectThree.HexagonDisjointFive
+
+@[expose] public section
 
 /-! Degree counting at a cubic vertex. -/
 

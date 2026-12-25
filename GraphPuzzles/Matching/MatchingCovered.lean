@@ -1,6 +1,10 @@
-import GraphPuzzles.Poles.ThreePole
-import GraphPuzzles.Graph.Bridgeless
-import GraphPuzzles.Graph.Connectivity
+module
+
+public import GraphPuzzles.Poles.ThreePole
+public import GraphPuzzles.Graph.Bridgeless
+public import GraphPuzzles.Graph.Connectivity
+
+@[expose] public section
 
 /-!
 # Matching-covered graphs, contractions, and separating cuts
@@ -139,12 +143,12 @@ theorem contract_degree_none : (H.contract X).degree none = (H.dangling X).card 
     obtain ⟨k, hk⟩ := mem_meets.mp e.2
     rcases Classical.em (H.endAt e.1 0 ∈ X) with h0 | h0 <;>
       rcases Classical.em (H.endAt e.1 1 ∈ X) with h1 | h1
-    · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), if_neg (fun h ↦ (hn0.mp h) h0),
-        if_neg (fun h ↦ (hn1.mp h) h1)]
-    · rw [if_pos (hc.mpr fun h ↦ h1 (h.mp h0)), if_neg (fun h ↦ (hn0.mp h) h0),
-        if_pos (hn1.mpr h1)]
-    · rw [if_pos (hc.mpr fun h ↦ h0 (h.mpr h1)), if_pos (hn0.mpr h0),
-        if_neg (fun h ↦ (hn1.mp h) h1)]
+    · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), ite_eq_right (fun h ↦ (hn0.mp h) h0),
+        ite_eq_right (fun h ↦ (hn1.mp h) h1)]
+    · rw [ite_eq_left (hc.mpr fun h ↦ h1 (h.mp h0)), ite_eq_right (fun h ↦ (hn0.mp h) h0),
+        ite_eq_left (hn1.mpr h1)]
+    · rw [ite_eq_left (hc.mpr fun h ↦ h0 (h.mpr h1)), ite_eq_left (hn0.mpr h0),
+        ite_eq_right (fun h ↦ (hn1.mp h) h1)]
     · exfalso
       rcases fin2_cases k with rfl | rfl
       · exact h0 hk

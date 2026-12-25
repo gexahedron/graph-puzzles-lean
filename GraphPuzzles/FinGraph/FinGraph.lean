@@ -1,4 +1,8 @@
-import GraphPuzzles.Core.Color
+module
+
+public import GraphPuzzles.Core.Color
+
+@[expose] public section
 
 /-!
 # Finite labelled multigraphs on natural-number labels
@@ -160,18 +164,18 @@ theorem sum_degIn_eq (F X : Finset ℕ) : ∑ v ∈ X, Γ.degIn F v = ∑ e ∈ 
 
 theorem endsIn_of_mem_edgesIn {X : Finset ℕ} {e : ℕ} (h : e ∈ Γ.edgesIn X) : Γ.endsIn X e = 2 := by
   rw [mem_edgesIn] at h
-  rw [endsIn_eq, if_pos (h.2 0), if_pos (h.2 1)]
+  rw [endsIn_eq, ite_eq_left (h.2 0), ite_eq_left (h.2 1)]
 
 theorem endsIn_of_mem_bd {X : Finset ℕ} {e : ℕ} (h : e ∈ Γ.bd X) : Γ.endsIn X e = 1 := by
   rw [mem_bd] at h
   rw [endsIn_eq]
   by_cases h0 : Γ.ends e 0 ∈ X
   · have h1 : Γ.ends e 1 ∉ X := fun h1 ↦ h.2 ⟨fun _ ↦ h1, fun _ ↦ h0⟩
-    rw [if_pos h0, if_neg h1]
+    rw [ite_eq_left h0, ite_eq_right h1]
   · have h1 : Γ.ends e 1 ∈ X := by
       by_contra h1
       exact h.2 ⟨fun h ↦ (h0 h).elim, fun h ↦ (h1 h).elim⟩
-    rw [if_neg h0, if_pos h1]
+    rw [ite_eq_right h0, ite_eq_left h1]
 
 theorem endsIn_of_not_mem {X : Finset ℕ} {e : ℕ} (he : e ∈ Γ.Es) (h1 : e ∉ Γ.edgesIn X)
     (h2 : e ∉ Γ.bd X) : Γ.endsIn X e = 0 := by
@@ -185,7 +189,7 @@ theorem endsIn_of_not_mem {X : Finset ℕ} {e : ℕ} (he : e ∈ Γ.Es) (h1 : e 
     · exact h2 ⟨he, fun h ↦ hh (h.mp h0)⟩
   · by_cases hh : Γ.ends e 1 ∈ X
     · exact absurd ⟨he, fun h ↦ h0 (h.mpr hh)⟩ h2
-    · rw [if_neg h0, if_neg hh]
+    · rw [ite_eq_right h0, ite_eq_right hh]
 
 /-- The handshake identity for a vertex set. -/
 theorem sum_deg_eq (X : Finset ℕ) :

@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.BrickCharacterization
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Bricks.BrickCharacterization
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Bicriticality is preserved when two separating-cut contractions are spliced. -/
 

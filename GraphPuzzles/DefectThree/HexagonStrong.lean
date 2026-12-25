@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.StrongProperties
-import GraphPuzzles.DefectThree.HexagonMatching
+module
+
+public import GraphPuzzles.CycleCovers.StrongProperties
+public import GraphPuzzles.DefectThree.HexagonMatching
+
+@[expose] public section
 
 /-!
 # Strong five-cycle double covers from a single hexagonal core
@@ -64,7 +68,7 @@ theorem exists_fiveCover_of_alternating (hCubic : ∀ v, H.degree v = 3)
     by_cases he : ∃ i, X.h i = e
     · obtain ⟨i, rfl⟩ := he
       simp only [strongLayer, Finset.mem_filter, Finset.mem_univ, true_and,
-        Finset.mem_sdiff, g.h_mem_matchingSet, hcore, X.h_mem_edgeSet, if_true]
+        Finset.mem_sdiff, g.h_mem_matchingSet, hcore, X.h_mem_edgeSet, ite_true]
       have tab : ∀ (b : Bool) (a : Fin 3),
           (if (if !b then (1 : F₂) else 0) + (if ¬ (b = true ∧ 0 ≠ a) then 1 else 0) = 1 then 1 else 0) +
           ((if (if !b then (1 : F₂) else 0) + (if ¬ (b = true ∧ 1 ≠ a) then 1 else 0) = 1 then 1 else 0) +
@@ -74,7 +78,7 @@ theorem exists_fiveCover_of_alternating (hCubic : ∀ v, H.degree v = 3)
     · have hn : ∀ i, e ≠ X.h i := fun i h ↦ he ⟨i, h.symm⟩
       have hne : e ∉ X.edgeSet := fun h ↦ he (X.mem_edgeSet.mp h)
       simp only [strongLayer, Finset.mem_filter, Finset.mem_univ, true_and,
-        Finset.mem_sdiff, g.mem_matchingSet_of_not_h _ hn, hne, if_false, add_zero]
+        Finset.mem_sdiff, g.mem_matchingSet_of_not_h _ hn, hne, ite_false, add_zero]
       generalize g.idx (g.color e) = a
       by_cases h : e ∈ F <;> fin_cases a <;> simp [h]
   exact ⟨⟨layers, twice⟩, ⟨3, rfl⟩, ⟨4, rfl⟩⟩
@@ -197,7 +201,7 @@ theorem exists_even_companion (hCubic : ∀ v, H.degree v = 3) (C : H.OrdinaryCi
       intro c hc
       simp only [Finset.mul_sum]
       rw [Finset.sum_comm]
-      simpa only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+      simpa only [mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
         using hpar c hc)
   have hd : Disjoint R (X.companionFrame j) := by
     apply Finset.disjoint_left.mpr
@@ -246,16 +250,16 @@ theorem freeEdgePerm_at
   unfold freeEdgePerm
   have hcases : k = 0 ∨ k = 1 := (show ∀ k : Fin 2, k = 0 ∨ k = 1 by decide) k
   by_cases h0 : X.IsFree C (H.endAt e 0)
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     rcases hcases with rfl | rfl
     · rw [hk]
     · have h1 : X.IsFree C (H.endAt e 1) := by rw [hk]; exact hw
       rw [hπ e (X.mem_freeEdges_of_isFree C h0 h1), hk]
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     rcases hcases with rfl | rfl
     · exact absurd (by rw [hk]; exact hw) h0
     · have h1 : X.IsFree C (H.endAt e 1) := by rw [hk]; exact hw
-      rw [if_pos h1, hk]
+      rw [ite_eq_left h1, hk]
 
 /-- Recolour the exterior by component permutations and prescribe new hexagon colours. -/
 noncomputable def patchColor (f : Fin 6 → Fin 3) (e : E) : Color :=
@@ -266,14 +270,14 @@ theorem patchColor_h (f : Fin 6 → Fin 3) (i : Fin 6) :
     patchColor C g π f (X.h i) = g.c (f i) := by
   have hi : ∃ k, X.h i = X.h k := ⟨i, rfl⟩
   unfold patchColor
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   congr 2
   exact X.h_injective hi.choose_spec.symm
 
 theorem patchColor_off (f : Fin 6 → Fin 3) {e : E} (he : ∀ i, e ≠ X.h i) :
     patchColor C g π f e = g.c (freeEdgePerm (X := X) C π e (g.idx (g.color e))) := by
   unfold patchColor
-  rw [dif_neg (fun ⟨i, hi⟩ ↦ he i hi)]
+  rw [dite_eq_right (fun ⟨i, hi⟩ ↦ he i hi)]
 
 theorem patchColor_properOff (hCubic : ∀ v, H.degree v = 3)
     (hπ : ∀ e ∈ X.freeEdges C, π (H.endAt e 0) = π (H.endAt e 1))
@@ -407,7 +411,7 @@ theorem exists_fiveCover_of_missing_terminal (hCubic : ∀ v, H.degree v = 3)
   intro s hs
   have hst : s ≠ t := by intro h; subst s; exact hs ht
   have hq : terminal 0 s ≠ terminal 0 t := fun h ↦ hst (terminal_injective 0 h)
-  simp only [Equiv.Perm.one_apply, repairSpoke, if_neg hq]
+  simp only [Equiv.Perm.one_apply, repairSpoke, ite_eq_right hq]
   simpa only [pc, terminal_sub] using unequal_hexWord g.r j (terminal j s) hj
 
 /-- A binary separation isolating one terminal incidence allows its colour to be swapped.
@@ -432,7 +436,7 @@ theorem exists_fiveCover_of_separated_terminal (hCubic : ∀ v, H.degree v = 3)
     simp [π, repairSpoke, Equiv.swap_apply_left]
   · have hn := (ht s).not.mpr hst
     have hq : terminal 0 s ≠ terminal 0 t := fun h ↦ hst (terminal_injective 0 h)
-    simp only [π, if_neg hn, Equiv.Perm.one_apply, repairSpoke, if_neg hq]
+    simp only [π, ite_eq_right hn, Equiv.Perm.one_apply, repairSpoke, ite_eq_right hq]
     simpa only [pc, terminal_sub] using unequal_hexWord g.r j (terminal j s) hj
 
 end Repair

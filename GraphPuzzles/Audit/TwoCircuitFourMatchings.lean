@@ -1,4 +1,8 @@
-import GraphPuzzles.Claims.TwoCircuitFourMatchings
+module
+
+public import GraphPuzzles.Claims.TwoCircuitFourMatchings
+
+@[expose] public section
 
 /-! Exact axiom guards for the paper statements and principal matching-theory ingredients. -/
 

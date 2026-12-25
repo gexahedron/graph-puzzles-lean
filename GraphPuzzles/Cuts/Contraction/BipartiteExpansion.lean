@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.NearBrick
-import GraphPuzzles.Cuts.CohesiveUncrossing
+module
+
+public import GraphPuzzles.Bricks.NearBrick
+public import GraphPuzzles.Cuts.CohesiveUncrossing
+
+@[expose] public section
 
 /-! Expanding the bipartite side of a tight cut preserves the near-brick property. -/
 
@@ -64,28 +68,28 @@ theorem IsBipartiteOn.union_of_disjoint_contracts {X Z : Finset V} (hXZ : Disjoi
   intro e he0 he1
   by_cases h0 : H.endAt e 0 ∈ X <;> by_cases h1 : H.endAt e 1 ∈ X
   · have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-    simpa only [contract_endAt, dif_pos h0, dif_pos h1, g] using hh
+    simpa only [contract_endAt, dite_eq_left h0, dite_eq_left h1, g] using hh
   · have h0' : H.endAt e 0 ∉ Z := fun h ↦ Finset.disjoint_left.mp hXZ h0 h
     have h1' : H.endAt e 1 ∈ Z := (Finset.mem_union.mp he1).resolve_left h1
     have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
     have hh' := hd ⟨e, mem_meets.mpr ⟨1, h1'⟩⟩
-    simp only [contract_endAt, dif_pos h0, dif_neg h1] at hh
-    simp only [contract_endAt, dif_neg h0', dif_pos h1'] at hh'
-    simpa only [g, dif_pos h0, dif_neg h1, contractVertex, dif_pos h1', f,
-      if_neg (Ne.symm hh')] using hh
+    simp only [contract_endAt, dite_eq_left h0, dite_eq_right h1] at hh
+    simp only [contract_endAt, dite_eq_right h0', dite_eq_left h1'] at hh'
+    simpa only [g, dite_eq_left h0, dite_eq_right h1, contractVertex, dite_eq_left h1', f,
+      ite_eq_right (Ne.symm hh')] using hh
   · have h0' : H.endAt e 0 ∈ Z := (Finset.mem_union.mp he0).resolve_left h0
     have h1' : H.endAt e 1 ∉ Z := fun h ↦ Finset.disjoint_left.mp hXZ h1 h
     have hh := hc ⟨e, mem_meets.mpr ⟨1, h1⟩⟩
     have hh' := hd ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩
-    simp only [contract_endAt, dif_neg h0, dif_pos h1] at hh
-    simp only [contract_endAt, dif_pos h0', dif_neg h1'] at hh'
-    simpa only [g, dif_neg h0, dif_pos h1, contractVertex, dif_pos h0', f,
-      if_neg hh'] using hh
+    simp only [contract_endAt, dite_eq_right h0, dite_eq_left h1] at hh
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_right h1'] at hh'
+    simpa only [g, dite_eq_right h0, dite_eq_left h1, contractVertex, dite_eq_left h0', f,
+      ite_eq_right hh'] using hh
   · have h0' : H.endAt e 0 ∈ Z := (Finset.mem_union.mp he0).resolve_left h0
     have h1' : H.endAt e 1 ∈ Z := (Finset.mem_union.mp he1).resolve_left h1
     have hh := hd ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩
-    simp only [contract_endAt, dif_pos h0', dif_pos h1'] at hh
-    simpa only [g, dif_neg h0, dif_neg h1, contractVertex, dif_pos h0', dif_pos h1'] using
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_left h1'] at hh
+    simpa only [g, dite_eq_right h0, dite_eq_right h1, contractVertex, dite_eq_left h0', dite_eq_left h1'] using
       hinj _ _ hh
 
 private theorem bipartite_side_of_odd_inter (hm : H.IsMatchingCovered)

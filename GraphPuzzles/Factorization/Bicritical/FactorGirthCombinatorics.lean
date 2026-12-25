@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorJoinCap
+module
+
+public import GraphPuzzles.Factorization.FactorJoinCap
+
+@[expose] public section
 
 /-!
 # Girth `5` from the absence of short cycles

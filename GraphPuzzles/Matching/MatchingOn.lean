@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingInduced
+module
+
+public import GraphPuzzles.Matching.MatchingInduced
+
+@[expose] public section
 
 /-! Restriction, disjoint gluing and single-edge extension of matchings on vertex sets. -/
 

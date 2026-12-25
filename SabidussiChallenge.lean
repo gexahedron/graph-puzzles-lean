@@ -1,9 +1,13 @@
-import Mathlib.Data.Fin.Rev
-import Mathlib.Data.Finset.Prod
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Sets
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Logic.Relation
+module
+
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Data.Finset.Prod
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Sets
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Logic.Relation
+
+@[expose] public section
 
 /-!
 # Trusted Comparator challenge for Sabidussi compatibility

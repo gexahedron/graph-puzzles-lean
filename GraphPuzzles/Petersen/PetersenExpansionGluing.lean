@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenFiberTransport
-import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
-import GraphPuzzles.Matching.MatchingBoundarySaturation
+module
+
+public import GraphPuzzles.Petersen.PetersenFiberTransport
+public import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
+public import GraphPuzzles.Matching.MatchingBoundarySaturation
+
+@[expose] public section
 
 /-! Local patches and final complement gluing for Petersen expansions. -/
 

@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Contraction.BipartiteContraction
+module
+
+public import GraphPuzzles.Cuts.Contraction.BipartiteContraction
+
+@[expose] public section
 
 /-!
 # Tight-cut decompositions
@@ -31,7 +35,7 @@ private theorem exists_tightCutDecomposition_aux (n : ℕ) :
       (H : LoopMultigraph V E), Fintype.card V = n → H.IsMatchingCovered →
       Nonempty (TightCutDecomposition H) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V E _ _ _ _ H hn hm
     by_cases ht : ∃ X : Finset V, H.IsTightCut X ∧ IsNontrivialCut X
     · obtain ⟨X, ht, hX⟩ := ht
@@ -74,7 +78,7 @@ theorem brick_or_brace_of_terminal (hm : H.IsMatchingCovered)
 
 namespace TightCutDecomposition
 
-def matchingCovered (D : TightCutDecomposition H) : H.IsMatchingCovered :=
+theorem matchingCovered (D : TightCutDecomposition H) : H.IsMatchingCovered :=
   match D with
   | .leaf hm _ => hm
   | .split hm _ _ _ _ _ => hm

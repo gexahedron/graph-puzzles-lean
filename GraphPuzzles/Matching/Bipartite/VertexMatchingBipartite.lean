@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.VertexMatching
-import GraphPuzzles.Matching.Bipartite.TwoPoleBipartite
+module
+
+public import GraphPuzzles.Matching.VertexMatching
+public import GraphPuzzles.Matching.Bipartite.TwoPoleBipartite
+
+@[expose] public section
 
 /-! Bipartite degree balance for the hub matchings in the odd-wheel theorem. -/
 

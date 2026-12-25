@@ -1,4 +1,8 @@
-import GraphPuzzles.Core.Color
+module
+
+public import GraphPuzzles.Core.Color
+
+@[expose] public section
 
 /-!
 # Local difference patterns

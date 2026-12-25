@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.PetersenNeighborhood
+module
+
+public import GraphPuzzles.Petersen.PetersenNeighborhood
+
+@[expose] public section
 
 /-! The twelve orientations of the nontrivial separating Petersen cuts. -/
 

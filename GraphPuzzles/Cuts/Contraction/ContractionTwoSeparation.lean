@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.Contraction.ContractionBarrierStructure
-import GraphPuzzles.Bricks.BrickConnectivity
+module
+
+public import GraphPuzzles.Cuts.Contraction.ContractionBarrierStructure
+public import GraphPuzzles.Bricks.BrickConnectivity
+
+@[expose] public section
 
 /-! Two-vertex separations in contractions of minimal separating cuts. -/
 
@@ -82,7 +86,7 @@ theorem source_closed {Q : Finset (Option X)} (hQ : Q ∈ F.parts) (e : E) (k : 
   have hk' : (H.contract X).endAt f k ∈ Q :=
     (contract_mem_sourceShore X Q (none_not_mem v F hQ) f k).mp hk
   have hn : (H.contract X).endAt f (Fin.rev k) ∉ ({none, some v} : Finset (Option X)) := by
-    rw [contract_endAt, dif_pos hx]
+    rw [contract_endAt, dite_eq_left hx]
     simp only [Finset.mem_insert, Finset.mem_singleton, Option.some_ne_none, false_or,
       Option.some.injEq]
     intro hh

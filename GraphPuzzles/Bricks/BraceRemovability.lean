@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelEdges
-import GraphPuzzles.Cuts.TightCutDecomposition
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelEdges
+public import GraphPuzzles.Cuts.TightCutDecomposition
+
+@[expose] public section
 
 /-! The four-vertex brace case of Campos–Lucchesi Lemma 2.12. -/
 

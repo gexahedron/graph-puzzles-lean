@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphColouring
-import GraphPuzzles.Poles.PoleKempe
+module
+
+public import GraphPuzzles.FinGraph.FinGraphColouring
+public import GraphPuzzles.Poles.PoleKempe
+
+@[expose] public section
 
 /-!
 # Kempe chains in a cubic pole
@@ -52,7 +56,7 @@ noncomputable def colorHalf (v : ℕ) (κ : Color) : ℕ × Fin 2 :=
 theorem colorHalf_spec {v : ℕ} (hv : v ∈ Γ.Vs) {κ : Color} (hκ : κ ≠ 0) :
     colorHalf hcub hc v κ ∈ Γ.halfEdgesIn Γ.Es v ∧ c (colorHalf hcub hc v κ).1 = κ := by
   unfold colorHalf
-  rw [dif_pos ⟨hv, hκ⟩]
+  rw [dite_eq_left ⟨hv, hκ⟩]
   exact Classical.choose_spec (hc.exists_halfEdge hcub hv hκ)
 
 theorem colorHalf_eq {v : ℕ} (hv : v ∈ Γ.Vs) {κ : Color} (hκ : κ ≠ 0) {h : ℕ × Fin 2}
@@ -67,7 +71,7 @@ noncomputable def step (v : ℕ) (κ : Color) : ℕ :=
 theorem step_eq {v : ℕ} (hv : v ∈ Γ.Vs) (κ : Color) :
     step hcub hc v κ = Γ.otherEnd (colorHalf hcub hc v κ) := by
   unfold step
-  rw [if_pos hv]
+  rw [ite_eq_left hv]
 
 omit hcub in
 /-- No loops at vertices. -/
@@ -202,16 +206,16 @@ theorem kempeSwap_of_visited {e : ℕ} (_he : e ∈ Γ.Es) {i : Fin 2}
     kempeSwap hP hc ha hβ e = swapC (c a) β (c e) := by
   unfold kempeSwap
   by_cases hcol : c e = c a ∨ c e = β
-  · rw [if_pos ⟨hcol, i, hv⟩]
-  · rw [if_neg (fun h ↦ hcol h.1)]
+  · rw [ite_eq_left ⟨hcol, i, hv⟩]
+  · rw [ite_eq_right (fun h ↦ hcol h.1)]
     unfold swapC
     rw [not_or] at hcol
-    rw [if_neg hcol.1, if_neg hcol.2]
+    rw [ite_eq_right hcol.1, ite_eq_right hcol.2]
 
 theorem kempeSwap_of_not_visited {e : ℕ} (he : e ∈ Γ.Es) {i : Fin 2} (hvV : Γ.ends e i ∈ Γ.Vs)
     (hv : Γ.ends e i ∉ visited hP hc ha hβ) : kempeSwap hP hc ha hβ e = c e := by
   unfold kempeSwap
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro ⟨hcol, hj⟩
   exact hv ((swap_iff hP hc ha hβ he hvV hcol).mp hj)
 
@@ -257,7 +261,7 @@ theorem kempeSwap_dangling_changed {d : ℕ} (hd : d ∈ Γ.dangling) (hda : d �
     by_contra h
     apply hch
     unfold kempeSwap
-    rw [if_neg (fun h' ↦ h h'.1)]
+    rw [ite_eq_right (fun h' ↦ h h'.1)]
   -- the outer end of `d`
   obtain ⟨j, hj, hj'⟩ := hP.exists_unique_inner hd
   have hij : j = i := by

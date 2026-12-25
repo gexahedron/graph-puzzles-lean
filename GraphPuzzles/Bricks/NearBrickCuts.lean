@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Bipartite.TwoPoleBipartite
-import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+module
+
+public import GraphPuzzles.Matching.Bipartite.TwoPoleBipartite
+public import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+
+@[expose] public section
 
 /-! Tight cuts inside near-brick contractions and the nested robust-cut reduction. -/
 

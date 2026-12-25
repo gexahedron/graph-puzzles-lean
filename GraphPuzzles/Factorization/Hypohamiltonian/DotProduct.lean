@@ -1,6 +1,10 @@
-import GraphPuzzles.CycleCovers.TJoin
-import GraphPuzzles.Graph.Boundary
-import GraphPuzzles.Circuits.OrdinaryCircuit
+module
+
+public import GraphPuzzles.CycleCovers.TJoin
+public import GraphPuzzles.Graph.Boundary
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+
+@[expose] public section
 
 /-!
 # Hamilton cycles and dot products
@@ -592,10 +596,10 @@ theorem boundary_inter_ER_of_pair {f₁ f₂ : E} {p q p' q' : V}
   · have hpw : ¬ p = w := fun h ↦ P.notin_R_of_mem_L hp (h ▸ hw)
     have hqw : ¬ q = w := fun h ↦ P.notin_R_of_mem_L hq (h ▸ hw)
     rw [P.boundary_inter_ER_of_mem_R hC hmin.2.1 hw, hpat, G.boundary_pair hne, h₁.1, h₁.2, h₂.1,
-      h₂.2, if_neg hpw, if_neg hqw, zero_add, zero_add]
+      h₂.2, ite_eq_right hpw, ite_eq_right hqw, zero_add, zero_add]
   · have hp'w : ¬ p' = w := fun h ↦ hw (h ▸ hp')
     have hq'w : ¬ q' = w := fun h ↦ hw (h ▸ hq')
-    rw [P.boundary_inter_ER_eq_zero hw, if_neg hp'w, if_neg hq'w, add_zero]
+    rw [P.boundary_inter_ER_eq_zero hw, ite_eq_right hp'w, ite_eq_right hq'w, add_zero]
 
 /-- The left part of an even set of product edges with bond pair `{f₁, f₂}` has boundary
 exactly at the left ends of the pair. -/
@@ -612,10 +616,10 @@ theorem boundary_inter_EL_of_pair {f₁ f₂ : E} {p q p' q' : V}
   · have hp'w : ¬ p' = w := fun h ↦ P.notin_L_of_mem_R hp' (h ▸ hw)
     have hq'w : ¬ q' = w := fun h ↦ P.notin_L_of_mem_R hq' (h ▸ hw)
     rw [P.boundary_inter_EL_of_mem_L hC hmin.2.1 hw, hpat, G.boundary_pair hne, h₁.1, h₁.2,
-      h₂.1, h₂.2, if_neg hp'w, if_neg hq'w, add_zero, add_zero]
+      h₂.1, h₂.2, ite_eq_right hp'w, ite_eq_right hq'w, add_zero, add_zero]
   · have hpw : ¬ p = w := fun h ↦ hw (h ▸ hp)
     have hqw : ¬ q = w := fun h ↦ hw (h ▸ hq)
-    rw [P.boundary_inter_EL_eq_zero hw, if_neg hpw, if_neg hqw, add_zero]
+    rw [P.boundary_inter_EL_eq_zero hw, ite_eq_right hpw, ite_eq_right hqw, add_zero]
 
 /-- Replacing a bond pair by the corresponding left virtual edge. -/
 theorem left_replace {f₁ f₂ e₀ : E} {p q p' q' : V}
@@ -711,15 +715,15 @@ theorem right_replace_two {f₁ f₂ g₁ g₂ : E} {p q p' q' : V}
           have hne2 : e ≠ P.exy := fun h ↦ P.exy_notin_ER (h ▸ (Finset.mem_inter.mp hER).2)
           have hx0 : ¬ G.endAt e 0 = P.x := fun h ↦ P.x_notin_R (h ▸ hends 0)
           have hx1 : ¬ G.endAt e 1 = P.x := fun h ↦ P.x_notin_R (h ▸ hends 1)
-          rw [if_neg hx0, if_neg hx1, if_neg hne1, if_neg hne2]
+          rw [ite_eq_right hx0, ite_eq_right hx1, ite_eq_right hne1, ite_eq_right hne2]
         · simp only [Finset.mem_insert, Finset.mem_singleton] at hQ'
           rcases hQ' with rfl | rfl | rfl
-          · rw [hg₁.1, hg₁.2, if_pos rfl, if_neg hxp'.symm, if_pos rfl, if_neg hg₁xy]
-          · rw [P.exy_ends.1, P.exy_ends.2, if_pos rfl, if_neg P.x_ne_y.symm,
-              if_neg hg₁xy.symm, if_pos rfl]
+          · rw [hg₁.1, hg₁.2, ite_eq_left rfl, ite_eq_right hxp'.symm, ite_eq_left rfl, ite_eq_right hg₁xy]
+          · rw [P.exy_ends.1, P.exy_ends.2, ite_eq_left rfl, ite_eq_right P.x_ne_y.symm,
+              ite_eq_right hg₁xy.symm, ite_eq_left rfl]
             decide
-          · rw [hg₂.1, hg₂.2, if_neg P.x_ne_y.symm, if_neg hxq'.symm, if_neg hg₁g₂.symm,
-              if_neg hg₂xy]
+          · rw [hg₂.1, hg₂.2, ite_eq_right P.x_ne_y.symm, ite_eq_right hxq'.symm, ite_eq_right hg₁g₂.symm,
+              ite_eq_right hg₂xy]
       have hincy : ∀ e ∈ D₀, G.edgeIncidence P.y e =
           (if e = P.exy then 1 else 0) + (if e = g₂ then 1 else 0) := by
         intro e he
@@ -730,15 +734,15 @@ theorem right_replace_two {f₁ f₂ g₁ g₂ : E} {p q p' q' : V}
           have hne2 : e ≠ g₂ := fun h ↦ hg₂ER (h ▸ (Finset.mem_inter.mp hER).2)
           have hy0 : ¬ G.endAt e 0 = P.y := fun h ↦ P.y_notin_R (h ▸ hends 0)
           have hy1 : ¬ G.endAt e 1 = P.y := fun h ↦ P.y_notin_R (h ▸ hends 1)
-          rw [if_neg hy0, if_neg hy1, if_neg hne1, if_neg hne2]
+          rw [ite_eq_right hy0, ite_eq_right hy1, ite_eq_right hne1, ite_eq_right hne2]
         · simp only [Finset.mem_insert, Finset.mem_singleton] at hQ'
           rcases hQ' with rfl | rfl | rfl
-          · rw [hg₁.1, hg₁.2, if_neg P.x_ne_y, if_neg hyp'.symm, if_neg hg₁xy,
-              if_neg hg₁g₂]
-          · rw [P.exy_ends.1, P.exy_ends.2, if_neg P.x_ne_y, if_pos rfl, if_pos rfl,
-              if_neg hg₂xy.symm]
+          · rw [hg₁.1, hg₁.2, ite_eq_right P.x_ne_y, ite_eq_right hyp'.symm, ite_eq_right hg₁xy,
+              ite_eq_right hg₁g₂]
+          · rw [P.exy_ends.1, P.exy_ends.2, ite_eq_right P.x_ne_y, ite_eq_left rfl, ite_eq_left rfl,
+              ite_eq_right hg₂xy.symm]
             decide
-          · rw [hg₂.1, hg₂.2, if_pos rfl, if_neg hyq'.symm, if_neg hg₂xy, if_pos rfl]
+          · rw [hg₂.1, hg₂.2, ite_eq_left rfl, ite_eq_right hyq'.symm, ite_eq_right hg₂xy, ite_eq_left rfl]
             decide
       have hx : G.boundary D₀ P.x = 0 := heven P.x
       have hy : G.boundary D₀ P.y = 0 := heven P.y
@@ -839,11 +843,11 @@ theorem right_replace_pair {f₁ f₂ g₁ g₂ : E} {p q p' q' z : V}
           have hne2 : e ≠ g₂ := fun h ↦ hg₂ER (h ▸ (Finset.mem_inter.mp hER).2)
           have hz0 : ¬ G.endAt e 0 = z := fun h ↦ hz (h ▸ hends 0)
           have hz1 : ¬ G.endAt e 1 = z := fun h ↦ hz (h ▸ hends 1)
-          rw [if_neg hz0, if_neg hz1, if_neg hne1, if_neg hne2]
+          rw [ite_eq_right hz0, ite_eq_right hz1, ite_eq_right hne1, ite_eq_right hne2]
         · simp only [Finset.mem_insert, Finset.mem_singleton] at hQ'
           rcases hQ' with rfl | rfl
-          · rw [hg₁.1, hg₁.2, if_pos rfl, if_neg hzp'.symm, if_pos rfl, if_neg hg₁g₂]
-          · rw [hg₂.1, hg₂.2, if_pos rfl, if_neg hzq'.symm, if_neg hg₁g₂.symm, if_pos rfl]
+          · rw [hg₁.1, hg₁.2, ite_eq_left rfl, ite_eq_right hzp'.symm, ite_eq_left rfl, ite_eq_right hg₁g₂]
+          · rw [hg₂.1, hg₂.2, ite_eq_left rfl, ite_eq_right hzq'.symm, ite_eq_right hg₁g₂.symm, ite_eq_left rfl]
             decide
       have hzz : G.boundary D₀ z = 0 := heven z
       rw [G.boundary_eq_sum_of _ hincz, sum_two_indicators] at hzz
@@ -904,13 +908,13 @@ theorem boundary_inter_EL_of_all (hpat : C ∩ P.bond = P.bond) (w : V) :
       G.boundary_insert_singleton (by simp [P.fbb_ne_fcc, P.fbb_ne_fdd]),
       G.boundary_pair P.fcc_ne_fdd, G.boundary_singleton, G.boundary_singleton,
       P.faa_ends.1, P.faa_ends.2, P.fbb_ends.1, P.fbb_ends.2, P.fcc_ends.1, P.fcc_ends.2,
-      P.fdd_ends.1, P.fdd_ends.2, if_neg ha', if_neg hb', if_neg hc', if_neg hd', add_zero,
+      P.fdd_ends.1, P.fdd_ends.2, ite_eq_right ha', ite_eq_right hb', ite_eq_right hc', ite_eq_right hd', add_zero,
       add_zero, add_zero, add_zero]
   · have ha : ¬ P.a = w := fun h ↦ hw (h ▸ P.a_mem)
     have hb : ¬ P.b = w := fun h ↦ hw (h ▸ P.b_mem)
     have hc : ¬ P.c = w := fun h ↦ hw (h ▸ P.c_mem)
     have hd : ¬ P.d = w := fun h ↦ hw (h ▸ P.d_mem)
-    rw [P.boundary_inter_EL_eq_zero hw, if_neg ha, if_neg hb, if_neg hc, if_neg hd, add_zero,
+    rw [P.boundary_inter_EL_eq_zero hw, ite_eq_right ha, ite_eq_right hb, ite_eq_right hc, ite_eq_right hd, add_zero,
       add_zero, add_zero]
 
 /-- The boundary of the right part when all four bond edges are present. -/
@@ -928,13 +932,13 @@ theorem boundary_inter_ER_of_all (hpat : C ∩ P.bond = P.bond) (w : V) :
       G.boundary_insert_singleton (by simp [P.fbb_ne_fcc, P.fbb_ne_fdd]),
       G.boundary_pair P.fcc_ne_fdd, G.boundary_singleton, G.boundary_singleton,
       P.faa_ends.1, P.faa_ends.2, P.fbb_ends.1, P.fbb_ends.2, P.fcc_ends.1, P.fcc_ends.2,
-      P.fdd_ends.1, P.fdd_ends.2, if_neg ha, if_neg hb, if_neg hc, if_neg hd, zero_add,
+      P.fdd_ends.1, P.fdd_ends.2, ite_eq_right ha, ite_eq_right hb, ite_eq_right hc, ite_eq_right hd, zero_add,
       zero_add, zero_add, zero_add]
   · have ha' : ¬ P.a' = w := fun h ↦ hw (h ▸ P.a'_mem)
     have hb' : ¬ P.b' = w := fun h ↦ hw (h ▸ P.b'_mem)
     have hc' : ¬ P.c' = w := fun h ↦ hw (h ▸ P.c'_mem)
     have hd' : ¬ P.d' = w := fun h ↦ hw (h ▸ P.d'_mem)
-    rw [P.boundary_inter_ER_eq_zero hw, if_neg ha', if_neg hb', if_neg hc', if_neg hd', add_zero,
+    rw [P.boundary_inter_ER_eq_zero hw, ite_eq_right ha', ite_eq_right hb', ite_eq_right hc', ite_eq_right hd', add_zero,
       add_zero, add_zero]
 
 omit hC hmin in
@@ -1251,17 +1255,17 @@ theorem four_bond (hpat : C ∩ P.bond = P.bond) :
           have hne2 : e ≠ P.exb := fun h ↦ P.exb_notin_ER (h ▸ (Finset.mem_inter.mp hER).2)
           have hx0 : ¬ G.endAt e 0 = P.x := fun h ↦ P.x_notin_R (h ▸ hends 0)
           have hx1 : ¬ G.endAt e 1 = P.x := fun h ↦ P.x_notin_R (h ▸ hends 1)
-          rw [if_neg hx0, if_neg hx1, if_neg hne1, if_neg hne2]
+          rw [ite_eq_right hx0, ite_eq_right hx1, ite_eq_right hne1, ite_eq_right hne2]
         · simp only [Finset.mem_insert, Finset.mem_singleton] at hQ'
           rcases hQ' with rfl | rfl | rfl | rfl
-          · rw [P.exa_ends.1, P.exa_ends.2, if_pos rfl, if_neg hxa', if_pos rfl, if_neg hexaexb]
-          · rw [P.exb_ends.1, P.exb_ends.2, if_pos rfl, if_neg hxb', if_neg hexaexb.symm,
-              if_pos rfl]
+          · rw [P.exa_ends.1, P.exa_ends.2, ite_eq_left rfl, ite_eq_right hxa', ite_eq_left rfl, ite_eq_right hexaexb]
+          · rw [P.exb_ends.1, P.exb_ends.2, ite_eq_left rfl, ite_eq_right hxb', ite_eq_right hexaexb.symm,
+              ite_eq_left rfl]
             decide
-          · rw [P.eyc_ends.1, P.eyc_ends.2, if_neg P.x_ne_y.symm, if_neg hxc',
-              if_neg hexaeyc.symm, if_neg hexbeyc.symm]
-          · rw [P.eyd_ends.1, P.eyd_ends.2, if_neg P.x_ne_y.symm, if_neg hxd',
-              if_neg hexaeyd.symm, if_neg hexbeyd.symm]
+          · rw [P.eyc_ends.1, P.eyc_ends.2, ite_eq_right P.x_ne_y.symm, ite_eq_right hxc',
+              ite_eq_right hexaeyc.symm, ite_eq_right hexbeyc.symm]
+          · rw [P.eyd_ends.1, P.eyd_ends.2, ite_eq_right P.x_ne_y.symm, ite_eq_right hxd',
+              ite_eq_right hexaeyd.symm, ite_eq_right hexbeyd.symm]
       have hincy : ∀ e ∈ D₂, G.edgeIncidence P.y e =
           (if e = P.eyc then 1 else 0) + (if e = P.eyd then 1 else 0) := by
         intro e he
@@ -1272,16 +1276,16 @@ theorem four_bond (hpat : C ∩ P.bond = P.bond) :
           have hne2 : e ≠ P.eyd := fun h ↦ P.eyd_notin_ER (h ▸ (Finset.mem_inter.mp hER).2)
           have hy0 : ¬ G.endAt e 0 = P.y := fun h ↦ P.y_notin_R (h ▸ hends 0)
           have hy1 : ¬ G.endAt e 1 = P.y := fun h ↦ P.y_notin_R (h ▸ hends 1)
-          rw [if_neg hy0, if_neg hy1, if_neg hne1, if_neg hne2]
+          rw [ite_eq_right hy0, ite_eq_right hy1, ite_eq_right hne1, ite_eq_right hne2]
         · simp only [Finset.mem_insert, Finset.mem_singleton] at hQ'
           rcases hQ' with rfl | rfl | rfl | rfl
-          · rw [P.exa_ends.1, P.exa_ends.2, if_neg P.x_ne_y, if_neg hya', if_neg hexaeyc,
-              if_neg hexaeyd]
-          · rw [P.exb_ends.1, P.exb_ends.2, if_neg P.x_ne_y, if_neg hyb', if_neg hexbeyc,
-              if_neg hexbeyd]
-          · rw [P.eyc_ends.1, P.eyc_ends.2, if_pos rfl, if_neg hyc', if_pos rfl, if_neg heyceyd]
-          · rw [P.eyd_ends.1, P.eyd_ends.2, if_pos rfl, if_neg hyd', if_neg heyceyd.symm,
-              if_pos rfl]
+          · rw [P.exa_ends.1, P.exa_ends.2, ite_eq_right P.x_ne_y, ite_eq_right hya', ite_eq_right hexaeyc,
+              ite_eq_right hexaeyd]
+          · rw [P.exb_ends.1, P.exb_ends.2, ite_eq_right P.x_ne_y, ite_eq_right hyb', ite_eq_right hexbeyc,
+              ite_eq_right hexbeyd]
+          · rw [P.eyc_ends.1, P.eyc_ends.2, ite_eq_left rfl, ite_eq_right hyc', ite_eq_left rfl, ite_eq_right heyceyd]
+          · rw [P.eyd_ends.1, P.eyd_ends.2, ite_eq_left rfl, ite_eq_right hyd', ite_eq_right heyceyd.symm,
+              ite_eq_left rfl]
             decide
       have hx : G.boundary D₂ P.x = 0 := heven P.x
       have hy : G.boundary D₂ P.y = 0 := heven P.y
@@ -1453,15 +1457,15 @@ theorem bond_parity {C : Finset E} (hC : C ⊆ P.EG) (heven : G.IsEvenEdgeSet C)
     simp only [EG, Finset.mem_union] at hEG
     rcases hEG with (hEL | hER) | hb
     · have hends := P.EL_ends e hEL
-      rw [if_neg (P.notin_R_of_mem_L (hends 0)), if_neg (P.notin_R_of_mem_L (hends 1)),
-        if_neg (Finset.disjoint_right.mp P.bond_disjoint_EL hEL)]
+      rw [ite_eq_right (P.notin_R_of_mem_L (hends 0)), ite_eq_right (P.notin_R_of_mem_L (hends 1)),
+        ite_eq_right (Finset.disjoint_right.mp P.bond_disjoint_EL hEL)]
       decide
     · have hends := P.ER_ends e hER
-      rw [if_pos (hends 0), if_pos (hends 1),
-        if_neg (Finset.disjoint_right.mp P.bond_disjoint_ER hER)]
+      rw [ite_eq_left (hends 0), ite_eq_left (hends 1),
+        ite_eq_right (Finset.disjoint_right.mp P.bond_disjoint_ER hER)]
       decide
     · have hends := P.bond_ends e hb
-      rw [if_neg (P.notin_R_of_mem_L hends.1), if_pos hends.2, if_pos hb]
+      rw [ite_eq_right (P.notin_R_of_mem_L hends.1), ite_eq_left hends.2, ite_eq_left hb]
       decide
   have hcomm : ∑ e ∈ C, (if e ∈ P.bond then (1 : F₂) else 0) =
       ∑ f ∈ P.bond, (if f ∈ C then 1 else 0) := by
@@ -1548,10 +1552,10 @@ theorem pattern_cases {C : Finset E} (hC : C ⊆ P.EG) (hmin : G.IsMinimalEven C
     intro f hf
     rcases P.mem_bond.mp hf with rfl | rfl | rfl | rfl <;> assumption
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · refine Or.inl (P.inter_bond_eq_pair h1 h2 hfaab hfbbb ?_)
     intro f hf hfC
@@ -1561,7 +1565,7 @@ theorem pattern_cases {C : Finset E} (hC : C ⊆ P.EG) (hmin : G.IsMinimalEven C
     · exact absurd hfC h3
     · exact absurd hfC h4
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · refine Or.inr (Or.inr (Or.inl (P.inter_bond_eq_pair h1 h3 hfaab hfccb ?_)))
     intro f hf hfC
@@ -1578,10 +1582,10 @@ theorem pattern_cases {C : Finset E} (hC : C ⊆ P.EG) (hmin : G.IsMinimalEven C
     · exact absurd hfC h3
     · exact Or.inr rfl
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · refine Or.inr (Or.inr (Or.inr (Or.inr (Or.inl (P.inter_bond_eq_pair h2 h3 hfbbb hfccb ?_)))))
     intro f hf hfC
@@ -1599,7 +1603,7 @@ theorem pattern_cases {C : Finset E} (hC : C ⊆ P.EG) (hmin : G.IsMinimalEven C
     · exact absurd hfC h3
     · exact Or.inr rfl
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · refine Or.inr (Or.inl (P.inter_bond_eq_pair h3 h4 hfccb hfddb ?_))
     intro f hf hfC
@@ -1609,10 +1613,10 @@ theorem pattern_cases {C : Finset E} (hC : C ⊆ P.EG) (hmin : G.IsMinimalEven C
     · exact Or.inl rfl
     · exact Or.inr rfl
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · exfalso
-    simp only [h1, h2, h3, h4, if_true, if_false] at hpar
+    simp only [h1, h2, h3, h4, ite_true, ite_false] at hpar
     exact absurd hpar (by decide)
   · exfalso
     rcases P.mem_bond.mp hf₀b with rfl | rfl | rfl | rfl

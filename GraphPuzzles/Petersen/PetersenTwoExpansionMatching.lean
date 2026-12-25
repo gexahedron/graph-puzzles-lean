@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenExpansionGluing
-import GraphPuzzles.Matching.MatchingCommonEdge
-import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixTwo
+module
+
+public import GraphPuzzles.Petersen.PetersenExpansionGluing
+public import GraphPuzzles.Matching.MatchingCommonEdge
+public import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixTwo
+
+@[expose] public section
 
 /-! The nonadjacent two-expanded-vertices branch of Section 6. -/
 

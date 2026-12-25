@@ -1,6 +1,10 @@
-import GraphPuzzles.Ears.FirstEarRotation
-import GraphPuzzles.Ears.ClosedOddEar
-import GraphPuzzles.Ears.OddEarAvoidance
+module
+
+public import GraphPuzzles.Ears.FirstEarRotation
+public import GraphPuzzles.Ears.ClosedOddEar
+public import GraphPuzzles.Ears.OddEarAvoidance
+
+@[expose] public section
 
 /-! Odd wheels with labelled rims, allowing parallel hub edges, and the index-one case. -/
 

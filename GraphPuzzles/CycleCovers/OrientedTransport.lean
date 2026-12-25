@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.OrientedProperties
-import GraphPuzzles.CycleCovers.CoverTransportBasic
+module
+
+public import GraphPuzzles.CycleCovers.OrientedProperties
+public import GraphPuzzles.CycleCovers.CoverTransportBasic
+
+@[expose] public section
 
 /-! Covers are invariant under vertex and edge relabelling and independent endpoint reversals. -/
 

@@ -1,6 +1,10 @@
-import GraphPuzzles.Ears.ClosedOddEar
-import GraphPuzzles.Ears.LastOddEar
-import GraphPuzzles.Bricks.BrickEdgeConnectivity
+module
+
+public import GraphPuzzles.Ears.ClosedOddEar
+public import GraphPuzzles.Ears.LastOddEar
+public import GraphPuzzles.Bricks.BrickEdgeConnectivity
+
+@[expose] public section
 
 /-! The incidence alternatives for an internal vertex of the last nonmatching ear. -/
 

@@ -1,4 +1,9 @@
-import GraphPuzzles.Claims.CycleDoubleCover
+module
+
+public import GraphPuzzles.Claims.CycleDoubleCover
+
+@[expose] public section
+
 
 /-! Scope checks for the assembled theorem and its graph predicates. -/
 

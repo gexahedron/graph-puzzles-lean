@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
-import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
+public import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+
+@[expose] public section
 
 /-! Pulling a cut-preserving tight Petersen certificate back through parallel reduction. -/
 

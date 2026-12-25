@@ -1,8 +1,12 @@
-import GraphPuzzles.Cuts.Contraction.EndpointIsoContraction
-import GraphPuzzles.Cuts.Contraction.ContractionCommute
-import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
-import GraphPuzzles.Cuts.CutDegreeBound
-import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+module
+
+public import GraphPuzzles.Cuts.Contraction.EndpointIsoContraction
+public import GraphPuzzles.Cuts.Contraction.ContractionCommute
+public import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+public import GraphPuzzles.Cuts.CutDegreeBound
+public import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+
+@[expose] public section
 
 /-! Contracting two disjoint bipartite tight shores and reconstructing a near-brick. -/
 
@@ -48,7 +52,7 @@ noncomputable def doubleContractLeftIso {A B X : Finset V}
       exact (em (v ∈ A)).elim (fun h ↦ Or.inr (hA h)) Or.inl))
 
 omit [DecidableEq E] in
-private theorem map_nested_poleShore {S Z T : Finset V} (hs : Z ⊆ S) :
+theorem map_nested_poleShore {S Z T : Finset V} (hs : Z ⊆ S) :
     (contractNestedIso (H := H) hs).mapVertices
         (poleShore (contractShore S Z) (poleShore S T)) = poleShore Z T := by
   ext v

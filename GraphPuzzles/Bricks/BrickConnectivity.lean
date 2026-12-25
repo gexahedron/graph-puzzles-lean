@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.MatchingBarrier
+module
+
+public import GraphPuzzles.Matching.Barriers.MatchingBarrier
+
+@[expose] public section
 
 /-! Absence of two-vertex separations in loopless bricks. -/
 

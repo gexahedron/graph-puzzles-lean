@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorRecap
+module
+
+public import GraphPuzzles.Factorization.FactorRecap
+
+@[expose] public section
 
 /-!
 # Parity, gluing and small cuts
@@ -49,9 +53,9 @@ theorem IsColouring.card_dangling_color' (hcub : Γ.IsCubic)
     have hi0 : i = 0 ∨ i = 1 := by omega
     rcases hi0 with rfl | rfl
     · have hi'' : Γ.ends e 1 ∉ Γ.Vs := hi'
-      rw [if_pos hi, if_neg hi'']
+      rw [ite_eq_left hi, ite_eq_right hi'']
     · have hi'' : Γ.ends e 0 ∉ Γ.Vs := hi'
-      rw [if_neg hi'', if_pos hi]
+      rw [ite_eq_right hi'', ite_eq_left hi]
   have hB : ∑ e ∈ F.filter (fun e ↦ e ∉ Γ.dangling), Γ.endsIn Γ.Vs e =
       2 * (F.filter fun e ↦ e ∉ Γ.dangling).card := by
     rw [Finset.card_eq_sum_ones, Finset.mul_sum]
@@ -65,7 +69,7 @@ theorem IsColouring.card_dangling_color' (hcub : Γ.IsCubic)
     have h1 : Γ.ends e 1 ∈ Γ.Vs := by
       by_contra h
       exact he.2 ⟨he.1.1, 1, h⟩
-    rw [if_pos h0, if_pos h1]
+    rw [ite_eq_left h0, ite_eq_left h1]
     rfl
   rw [hA, hB] at h1
   omega
@@ -210,7 +214,7 @@ theorem colourable_of_perm (hcl : Γ.IsClosed) {X : Finset ℕ} {c c' : ℕ → 
       have e₁ : h₁.1 ∈ Γ.edgesIn X ∪ Γ.bd X := (mem_halfEdgesIn.mp m₁).1
       have e₂ : h₂.1 ∈ Γ.edgesIn X ∪ Γ.bd X := (mem_halfEdgesIn.mp m₂).1
       dsimp only at heq
-      rw [if_pos e₁, if_pos e₂] at heq
+      rw [ite_eq_left e₁, ite_eq_left e₂] at heq
       exact hc.unique_halfEdge hvX m₁ m₂ (hσinj heq)
     · have hvX' : v ∈ Γ.Vs \ X := Finset.mem_sdiff.mpr ⟨hv, hvX⟩
       have m₁ : h₁ ∈ (Γ.pole (Γ.Vs \ X)).halfEdgesIn (Γ.pole (Γ.Vs \ X)).Es v := by
@@ -249,19 +253,19 @@ def permTriple (a₁ a₂ a₃ b₁ b₂ b₃ : Color) (x : Color) : Color :=
 theorem permTriple_zero (a₁ a₂ a₃ b₁ b₂ b₃ : Color) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0) (ha₃ : a₃ ≠ 0) :
     permTriple a₁ a₂ a₃ b₁ b₂ b₃ 0 = 0 := by
   unfold permTriple
-  rw [if_neg ha₁.symm, if_neg ha₂.symm, if_neg ha₃.symm]
+  rw [ite_eq_right ha₁.symm, ite_eq_right ha₂.symm, ite_eq_right ha₃.symm]
 
 theorem permTriple_left_inverse (a₁ a₂ a₃ b₁ b₂ b₃ : Color) (ha₁ : a₁ ≠ 0) (ha₂ : a₂ ≠ 0)
     (ha₃ : a₃ ≠ 0) (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0) (hb₃ : b₃ ≠ 0) (h12 : a₁ ≠ a₂) (h13 : a₁ ≠ a₃)
     (h23 : a₂ ≠ a₃) (g12 : b₁ ≠ b₂) (g13 : b₁ ≠ b₃) (g23 : b₂ ≠ b₃) (x : Color) :
     permTriple b₁ b₂ b₃ a₁ a₂ a₃ (permTriple a₁ a₂ a₃ b₁ b₂ b₃ x) = x := by
   by_cases hx1 : x = a₁
-  · rw [hx1]; unfold permTriple; rw [if_pos rfl, if_pos rfl]
+  · rw [hx1]; unfold permTriple; rw [ite_eq_left rfl, ite_eq_left rfl]
   by_cases hx2 : x = a₂
-  · rw [hx2]; unfold permTriple; rw [if_neg h12.symm, if_pos rfl, if_neg g12.symm, if_pos rfl]
+  · rw [hx2]; unfold permTriple; rw [ite_eq_right h12.symm, ite_eq_left rfl, ite_eq_right g12.symm, ite_eq_left rfl]
   by_cases hx3 : x = a₃
   · rw [hx3]; unfold permTriple
-    rw [if_neg h13.symm, if_neg h23.symm, if_pos rfl, if_neg g13.symm, if_neg g23.symm, if_pos rfl]
+    rw [ite_eq_right h13.symm, ite_eq_right h23.symm, ite_eq_left rfl, ite_eq_right g13.symm, ite_eq_right g23.symm, ite_eq_left rfl]
   have hx0 := eq_zero_of_ne_three a₁ a₂ a₃ x ha₁ ha₂ ha₃ h12 h13 h23 hx1 hx2 hx3
   rw [hx0, permTriple_zero _ _ _ _ _ _ ha₁ ha₂ ha₃, permTriple_zero _ _ _ _ _ _ hb₁ hb₂ hb₃]
 
@@ -330,9 +334,9 @@ theorem colourable_of_small_cut (hcl : Γ.IsClosed) (hcub : Γ.IsCubic) {X : Fin
     rw [hbd, Finset.mem_insert, Finset.mem_insert, Finset.mem_singleton] at he
     unfold permTriple
     rcases he with rfl | rfl | rfl
-    · rw [if_pos rfl]
-    · rw [if_neg a12.symm, if_pos rfl]
-    · rw [if_neg a13.symm, if_neg a23.symm, if_pos rfl]
+    · rw [ite_eq_left rfl]
+    · rw [ite_eq_right a12.symm, ite_eq_left rfl]
+    · rw [ite_eq_right a13.symm, ite_eq_right a23.symm, ite_eq_left rfl]
 
 end Glue
 

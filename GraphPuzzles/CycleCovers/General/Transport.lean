@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.General.Upstream
+module
+
+public import GraphPuzzles.CycleCovers.General.Upstream
+
+@[expose] public section
 
 /-! Transport the eight even layers, restoring loops in the first two layers. -/
 
@@ -62,7 +66,7 @@ theorem layer_even (D : (nonLoopGraph H).IndexedEvenDoubleCover) (i : Fin 8) :
       have hq (e : {e : E // H.endAt e 0 ≠ H.endAt e 1}) : q e.1 =
           (if H.endAt e.1 0 = w then D.member (gammaIndex i) e else 0) +
           (if H.endAt e.1 1 = w then D.member (gammaIndex i) e else 0) := by
-        simp only [q, dif_pos e.2]
+        simp only [q, dite_eq_left e.2]
       simp_rw [hq]
       exact D.vertexEven (gammaIndex i) w
 
@@ -74,12 +78,12 @@ noncomputable def toEightCover (D : (nonLoopGraph H).IndexedEvenDoubleCover) :
   coveredTwice e := by
     classical
     by_cases h : H.endAt e 0 ≠ H.endAt e 1
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and, layerMember, dif_pos h]
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and, layerMember, dite_eq_left h]
       rw [Finset.card_filter]
       have hs := gammaIndex.sum_comp
         (fun s ↦ if D.member s ⟨e, h⟩ = 1 then (1 : ℕ) else 0)
       exact hs.trans (by simpa only [Finset.card_filter] using D.coveredTwice ⟨e, h⟩)
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and, layerMember, dif_neg h]
+    · simp only [Finset.mem_filter, Finset.mem_univ, true_and, layerMember, dite_eq_right h]
       have heq : (Finset.univ.filter fun i : Fin 8 ↦ i = 0 ∨ i = 1) = {0, 1} := by
         ext i
         simp

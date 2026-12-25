@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
-import GraphPuzzles.Circuits.OrdinaryCircuit
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+
+@[expose] public section
 
 /-! Matchings covering every vertex other than a distinguished hub once. -/
 

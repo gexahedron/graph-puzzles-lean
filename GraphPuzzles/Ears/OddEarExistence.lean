@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.AlternatingPrefix
-import GraphPuzzles.Ears.OddEar
-import GraphPuzzles.Cuts.SeparatingCutTheory
+module
+
+public import GraphPuzzles.Matching.AlternatingPrefix
+public import GraphPuzzles.Ears.OddEar
+public import GraphPuzzles.Cuts.SeparatingCutTheory
+
+@[expose] public section
 
 /-! Extending a shore closed under a fixed near-perfect matching by an odd ear. -/
 

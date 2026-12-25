@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.EdgeDependence
-import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeDependence
+public import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
+
+@[expose] public section
 
 /-! Barrier counting after deletion of one of two mutually dependent edges. -/
 
@@ -73,7 +77,7 @@ theorem boundaryMultiplicity_le_endsIn (F : H.ComponentFamily B) (e : E) :
     obtain ⟨hQ, heQ⟩ := Finset.mem_filter.mp hQ
     have heB := F.dangling_subset (F.mem_odd.mp hQ).1 heQ
     have hh := endsIn_mod_two (K := H) B e
-    rw [if_pos heB] at hh
+    rw [ite_eq_left heB] at hh
     omega
 
 /-- Restoring one deleted edge adds at most two component crossings. The
@@ -105,7 +109,7 @@ theorem deleted_internal_bound {f : E} (F : (H.deleteEdge f).ComponentFamily B)
     by_cases hgf : g = f
     · subst g
       have hh : (H.boundaryMultiplicity F.odd f : ℚ) ≤ 2 := by exact_mod_cast hfC
-      simp only [if_neg hef.symm, add_zero, if_true]
+      simp only [ite_eq_right hef.symm, add_zero, ite_true]
       linarith
     · by_cases hge : g = e
       · subst g
@@ -115,12 +119,12 @@ theorem deleted_internal_bound {f : E} (F : (H.deleteEdge f).ComponentFamily B)
             H.boundaryMultiplicity F.odd g := by
           simp only [boundaryMultiplicity, deleteEdge, restrictEdges_mem_dangling]
         rw [hm] at hh
-        simp only [if_neg hgf, if_neg hge, add_zero]
+        simp only [ite_eq_right hgf, ite_eq_right hge, add_zero]
         exact_mod_cast hh
   have hsum := Finset.sum_le_sum (fun g (_ : g ∈ (Finset.univ : Finset E)) ↦
     mul_le_mul_of_nonneg_right (hcoeff g) (hx g))
   simp only [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul] at hsum
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at hsum
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hsum
   simpa only [sum_cutWeight_eq_boundaryMultiplicity, sum_weightedDegree] using hsum
 
 /-- Mutual dependence cancels the two exceptional incidence contributions;
@@ -156,8 +160,8 @@ theorem IsBarrier.deleted_edge_avoids {e f : E}
     ∀ k, H.endAt f k ∉ B := by
   have hs := F.deleted_internal_bound hef he0 he1 hM.isFractional.nonneg
   simp only [hM.isFractional.degree, Finset.sum_const, nsmul_eq_mul, mul_one] at hs
-  rw [show matchingVector M e = 1 from if_pos heM,
-    show matchingVector M f = 1 from if_pos hfM] at hs
+  rw [show matchingVector M e = 1 from ite_eq_left heM,
+    show matchingVector M f = 1 from ite_eq_left hfM] at hs
   have hl : (B.card : ℚ) ≤ ∑ Q ∈ F.odd, H.cutWeight (matchingVector M) Q := by
     calc
       _ = ∑ _Q ∈ F.odd, (1 : ℚ) := by simp [show F.odd.card = B.card from hb]

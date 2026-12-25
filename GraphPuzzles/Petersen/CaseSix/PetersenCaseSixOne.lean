@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixBase
+module
+
+public import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixBase
+
+@[expose] public section
 
 /-! Explicit finite matching patches for Section 6.
 

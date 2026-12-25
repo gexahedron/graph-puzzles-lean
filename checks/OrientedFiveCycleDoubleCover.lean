@@ -1,4 +1,9 @@
-import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
+module
+
+public import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
+
+@[expose] public section
+
 
 /-! Independent checks of Definition 1.1, Lemma 1.2 and Theorem 2.1 in
 Graph Puzzles III.3-preview. The vertex and edge universes are independent. -/

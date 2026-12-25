@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelBicontraction
-import GraphPuzzles.Cuts.Contraction.EndpointIsoContraction
-import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelBicontraction
+public import GraphPuzzles.Cuts.Contraction.EndpointIsoContraction
+public import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+
+@[expose] public section
 
 /-! Original-vertex tight triples exposed by deleting a matching-cut spoke. -/
 

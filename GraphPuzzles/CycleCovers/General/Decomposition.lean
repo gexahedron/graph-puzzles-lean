@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.General.Statement
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+module
+
+public import GraphPuzzles.CycleCovers.General.Statement
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+
+@[expose] public section
 
 /-! Convert any of the existing bounded even-subgraph covers into ordinary circuits. -/
 
@@ -10,7 +14,7 @@ open scoped BigOperators
 variable {V E : Type*} [Fintype V] [Fintype E] [DecidableEq V] [DecidableEq E]
   {H : LoopMultigraph V E}
 
-private theorem filter_flatMap_length {α β : Type*} (L : List α)
+theorem filter_flatMap_length {α β : Type*} (L : List α)
     (f : α → List β) (p : β → Bool) :
     ((L.flatMap f).filter p).length = (L.map fun a ↦ ((f a).filter p).length).sum := by
   induction L with

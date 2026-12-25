@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingHub
+module
+
+public import GraphPuzzles.Matching.MatchingHub
+
+@[expose] public section
 
 /-!
 # The cross-spoke cut is a nontrivial separating cut
@@ -152,28 +156,28 @@ theorem degreeIn_oddEdges (hCubic : ∀ v : V, H.degree v = 3) (hn : Even C.tour
   rw [TwoCircuitFactor.degreeIn_at_position hCubic C _ p, C.tour.prev_eq_sub_one]
   have hb : (C.boundaryHalfEdge hCubic p).1 ∉ C.oddEdges := fun h ↦
     C.boundaryHalfEdge_not_mem hCubic p (C.oddEdges_subset h)
-  rw [if_neg hb]
+  rw [ite_eq_right hb]
   by_cases hp : p = 0
   · subst hp
     have h0 : ¬ Odd (0 : C.tour.Pos).val := by simp
     have h1 : ¬ Odd ((0 : C.tour.Pos) - 1).val := by
-      rw [Fin.coe_sub_one, if_pos rfl, Nat.not_odd_iff_even]
+      rw [Fin.coe_sub_one, ite_eq_left rfl, Nat.not_odd_iff_even]
       exact hn
-    rw [if_pos rfl, if_neg ((C.edge_mem_oddEdges 0).not.mpr h0),
-      if_neg ((C.edge_mem_oddEdges _).not.mpr h1)]
-  · rw [if_neg hp]
-    have hval : (p - 1).val = p.val - 1 := by rw [Fin.coe_sub_one, if_neg hp]
+    rw [ite_eq_left rfl, ite_eq_right ((C.edge_mem_oddEdges 0).not.mpr h0),
+      ite_eq_right ((C.edge_mem_oddEdges _).not.mpr h1)]
+  · rw [ite_eq_right hp]
+    have hval : (p - 1).val = p.val - 1 := by rw [Fin.coe_sub_one, ite_eq_right hp]
     have hpos : 0 < p.val := Fin.pos_iff_ne_zero.mpr hp
     by_cases ho : Odd p.val
     · have he : ¬ Odd (p - 1).val := by
         rw [hval, Nat.not_odd_iff_even]
         exact Nat.Odd.sub_odd ho odd_one
-      rw [if_pos ((C.edge_mem_oddEdges p).mpr ho), if_neg ((C.edge_mem_oddEdges _).not.mpr he)]
+      rw [ite_eq_left ((C.edge_mem_oddEdges p).mpr ho), ite_eq_right ((C.edge_mem_oddEdges _).not.mpr he)]
     · have he : Odd (p - 1).val := by
         rw [hval]
         rw [Nat.not_odd_iff_even] at ho
         exact Nat.Even.sub_odd hpos ho odd_one
-      rw [if_neg ((C.edge_mem_oddEdges p).not.mpr ho), if_pos ((C.edge_mem_oddEdges _).mpr he)]
+      rw [ite_eq_right ((C.edge_mem_oddEdges p).not.mpr ho), ite_eq_left ((C.edge_mem_oddEdges _).mpr he)]
 
 /-- An edge at an odd position avoids the starting vertex of an odd circuit. -/
 theorem endAt_oddEdges_ne (hn : Even C.tour.n) {e : E} (he : e ∈ C.oddEdges) (k : Fin 2) :
@@ -511,7 +515,7 @@ theorem contract_isFactorCritical (hoddA : Odd F.A.edges.card) :
     rw [contract_degreeIn_some]
     obtain ⟨p, hp⟩ := A'.exists_pos y.2
     rw [← hp, A'.degreeIn_oddEdges hCubic hn p]
-    rw [if_neg]
+    rw [ite_eq_right]
     rintro rfl
     apply hw.1
     congr 1
@@ -568,11 +572,11 @@ theorem parityColor_sub_one_of_odd {n : ℕ} (hn : Odd n) (p : Fin (n + 1)) :
   by_cases hp : p = 0
   · subst hp
     unfold parityColor
-    rw [Fin.coe_sub_one, if_pos rfl]
+    rw [Fin.coe_sub_one, ite_eq_left rfl]
     have : ¬ n % 2 = 0 := by
       rw [Nat.odd_iff] at hn
       omega
-    simp only [Fin.val_zero, this, if_false, Nat.zero_mod, if_true]
+    simp only [Fin.val_zero, this, ite_false, Nat.zero_mod, ite_true]
     decide
   · exact parityColor_sub_one p hp
 
@@ -609,13 +613,13 @@ theorem exists_properOff_of_even (hA : Even F.A.edges.card) (hB : Even F.B.edges
   have hgA : ∀ p : F.A.tour.Pos, g (F.A.tour.edge p).1 = parityColor p := by
     intro p
     have hmem : (F.A.tour.edge p).1 ∈ F.A.edges := (F.A.tour.edge p).2
-    simp only [g, if_pos hmem]
+    simp only [g, ite_eq_left hmem]
     exact F.A.parityColoring_edge p
   have hgB : ∀ p : F.B.tour.Pos, g (F.B.tour.edge p).1 = parityColor p := by
     intro p
     have hmemB : (F.B.tour.edge p).1 ∈ F.B.edges := (F.B.tour.edge p).2
     have hnotA : (F.B.tour.edge p).1 ∉ F.A.edges := F.not_mem_A_of_mem_B hmemB
-    simp only [g, if_neg hnotA, if_pos hmemB]
+    simp only [g, ite_eq_right hnotA, ite_eq_left hmemB]
     exact F.B.parityColoring_edge p
   have hnz : ∀ e, g e ≠ 0 := by
     intro e
@@ -636,7 +640,7 @@ theorem exists_properOff_of_even (hA : Even F.A.edges.card) (hB : Even F.B.edges
       apply F.not_mem_B_of_endAt_mem_A (i := (F.A.boundaryHalfEdge hCubic p).2)
       rw [F.A.boundaryHalfEdge_endpoint]
       exact F.A.vertexAt_mem_vertices p
-    simp only [g, if_neg hbA, if_neg hbB]
+    simp only [g, ite_eq_right hbA, ite_eq_right hbB]
   · obtain ⟨p, hp⟩ := F.B.exists_pos hvB
     subst hp
     apply parity_injective_all hCubic hnB g hgB p _ h₁ h₂ heq
@@ -646,7 +650,7 @@ theorem exists_properOff_of_even (hA : Even F.A.edges.card) (hB : Even F.B.edges
       apply F.not_mem_A_of_endAt_mem_B (i := (F.B.boundaryHalfEdge hCubic p).2)
       rw [F.B.boundaryHalfEdge_endpoint]
       exact F.B.vertexAt_mem_vertices p
-    simp only [g, if_neg hbA, if_neg hbB]
+    simp only [g, ite_eq_right hbA, ite_eq_right hbB]
 
 include hCubic in
 /-- The two circuits of a two-circuit factor of a non-3-edge-colourable cubic graph are odd. -/

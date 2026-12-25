@@ -1,6 +1,10 @@
-import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
-import GraphPuzzles.Cuts.TrivialCutCharacteristic
-import GraphPuzzles.Cuts.CohesiveCrossingTransport
+module
+
+public import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
+public import GraphPuzzles.Cuts.TrivialCutCharacteristic
+public import GraphPuzzles.Cuts.CohesiveCrossingTransport
+
+@[expose] public section
 
 /-! The new noncrossing tight cut in Section 6, Case 2. -/
 
@@ -42,8 +46,8 @@ theorem HasUniqueCrossNeighbor.exists_attachment {X Y : Finset V}
     have hhf := hf.contract hfi
     have hiY := (Finset.mem_inter.mp hi).2
     have haY := (Finset.mem_inter.mp ha).2
-    simp only [contractVertex, dif_neg hw, dif_pos hiY] at hhe
-    simp only [contractVertex, dif_neg hz, dif_pos haY] at hhf
+    simp only [contractVertex, dite_eq_right hw, dite_eq_left hiY] at hhe
+    simp only [contractVertex, dite_eq_right hz, dite_eq_left haY] at hhf
     have hh := h none (none_not_mem_contractShore Y X)
       (some ⟨a, haY⟩) ((some_mem_contractShore Y X _).mpr (Finset.mem_inter.mp ha).1)
       (some ⟨i, hiY⟩) ((some_mem_contractShore Y X _).mpr (Finset.mem_inter.mp hi).1)

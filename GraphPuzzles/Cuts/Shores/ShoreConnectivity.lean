@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Connectivity of induced shores, expressed by colourings of original vertices. -/
 
@@ -29,8 +33,8 @@ theorem induced_connected_iff (X : Finset V) : (H.induced X).IsConnected ↔ H.I
       have h1' : (H.induced X).endAt ⟨e, hm⟩ 1 = ⟨H.endAt e 1, h1⟩ := Subtype.ext rfl
       have hh := he ⟨e, hm⟩
       rw [h0', h1'] at hh
-      simpa only [d, dif_pos h0, dif_pos h1] using hh
-    simpa only [d, dif_pos a.2, dif_pos b.2] using hc d hlocal a.1 a.2 b.1 b.2
+      simpa only [d, dite_eq_left h0, dite_eq_left h1] using hh
+    simpa only [d, dite_eq_left a.2, dite_eq_left b.2] using hc d hlocal a.1 a.2 b.1 b.2
 
 omit [DecidableEq E] in
 /-- Two vertices in a connected shore, on opposite sides of a second shore,

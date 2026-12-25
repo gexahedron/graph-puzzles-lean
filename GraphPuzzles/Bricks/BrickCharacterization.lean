@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.TightCutRestriction
-import GraphPuzzles.Cuts.TightCutPairDeletion
+module
+
+public import GraphPuzzles.Cuts.TightCutRestriction
+public import GraphPuzzles.Cuts.TightCutPairDeletion
+
+@[expose] public section
 
 /-!
 # The tight-cut characterization of bricks

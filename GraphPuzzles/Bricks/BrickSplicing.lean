@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.BicriticalSplicing
-import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+module
+
+public import GraphPuzzles.Bricks.BicriticalSplicing
+public import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+
+@[expose] public section
 
 /-! Connectivity and brickness when splicing brick contractions. -/
 
@@ -32,9 +36,9 @@ omit [Fintype V] in
 private theorem contractVertex_eq_some (X : Finset V) (w : V) (u : X) :
     contractVertex X w = some u ↔ w = u.1 := by
   by_cases hw : w ∈ X
-  · simp only [contractVertex, dif_pos hw, Option.some.injEq]
+  · simp only [contractVertex, dite_eq_left hw, Option.some.injEq]
     exact Subtype.ext_iff
-  · simp only [contractVertex, dif_neg hw, reduceCtorEq, false_iff]
+  · simp only [contractVertex, dite_eq_right hw, reduceCtorEq, false_iff]
     exact fun h ↦ hw (h ▸ u.2)
 
 private theorem connected_pair_same_shore {X : Finset V}
@@ -57,7 +61,7 @@ private theorem connected_pair_same_shore {X : Finset V}
   have hd (a : V) : d (contractVertex X a) = c a := by
     by_cases ha : a ∈ X
     · simp [d, contractVertex, ha]
-    · simpa only [d, contractVertex, dif_neg ha, Option.elim_none] using (hconst a ha).symm
+    · simpa only [d, contractVertex, dite_eq_right ha, Option.elim_none] using (hconst a ha).symm
   have hdel (a : V) : contractVertex X a ∉ ({some ⟨u, hu⟩, some ⟨v, hv⟩} : Finset (Option X)) ↔
       a ∉ ({u, v} : Finset V) := by
     simp only [Finset.mem_insert, Finset.mem_singleton, contractVertex_eq_some]

@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Counting a local matching against a larger selected shore. -/
 
@@ -18,7 +22,7 @@ theorem IsPerfectMatchingOn.no_internal_of_saturated_boundary
   have hle (e : E) (he : e ∈ M) :
       (if e ∈ H.dangling Y then (1 : ℕ) else 0) ≤ H.endsIn Z e := by
     by_cases heY : e ∈ H.dangling Y
-    · rw [if_pos heY]
+    · rw [ite_eq_left heY]
       apply Finset.card_pos.mpr
       have hh := mem_dangling.mp heY
       by_cases h0 : H.endAt e 0 ∈ Y
@@ -27,7 +31,7 @@ theorem IsPerfectMatchingOn.no_internal_of_saturated_boundary
           (Finset.mem_union.mp (hM.1 e he 1)).resolve_left h1⟩⟩
       · exact ⟨0, Finset.mem_filter.mpr ⟨Finset.mem_univ _,
           (Finset.mem_union.mp (hM.1 e he 0)).resolve_left h0⟩⟩
-    · simp only [if_neg heY, Nat.zero_le]
+    · simp only [ite_eq_right heY, Nat.zero_le]
   have hsum : (∑ e ∈ M, H.endsIn Z e) = Z.card := by
     rw [← sum_degreeIn_eq]
     rw [Finset.sum_congr rfl (fun v hv ↦ hM.2 v (Finset.mem_union_right _ hv))]
@@ -50,7 +54,7 @@ theorem IsPerfectMatchingOn.no_internal_of_saturated_boundary
     rw [Finset.card_filter, Fin.sum_univ_two]
     simp [hZ.1, hZ.2]
   have hh := heq e he
-  rw [if_neg hcut, hend] at hh
+  rw [ite_eq_right hcut, hend] at hh
   omega
 
 /-- A local matching whose exterior vertices all match into `Y` crosses

@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenBoundaryFibers
-import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
-import GraphPuzzles.Cuts.SeparatingCutMatchingPatch
+module
+
+public import GraphPuzzles.Petersen.PetersenBoundaryFibers
+public import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
+public import GraphPuzzles.Cuts.SeparatingCutMatchingPatch
+
+@[expose] public section
 
 /-! Restoring a matching-cut edge in a Petersen expansion. -/
 

@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.OddWheel
-import GraphPuzzles.Ears.EarHubFactorCritical
-import GraphPuzzles.Ears.LongEarSeparation
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheel
+public import GraphPuzzles.Ears.EarHubFactorCritical
+public import GraphPuzzles.Ears.LongEarSeparation
+
+@[expose] public section
 
 /-! The complete brick case of the Campos–Lucchesi odd-wheel theorem. -/
 

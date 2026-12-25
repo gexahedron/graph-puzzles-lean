@@ -1,7 +1,11 @@
-import GraphPuzzles.Poles.PoleRotate
-import GraphPuzzles.Poles.PoleColouring
-import GraphPuzzles.Poles.PoleSuppression
-import GraphPuzzles.Poles.PoleAlternating
+module
+
+public import GraphPuzzles.Poles.PoleRotate
+public import GraphPuzzles.Poles.PoleColouring
+public import GraphPuzzles.Poles.PoleSuppression
+public import GraphPuzzles.Poles.PoleAlternating
+
+@[expose] public section
 
 /-!
 # Theorem 3.1 of Karabáš–Máčajová for abstract poles

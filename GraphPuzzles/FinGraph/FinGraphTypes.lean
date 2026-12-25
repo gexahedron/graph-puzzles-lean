@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphKempe
+module
+
+public import GraphPuzzles.FinGraph.FinGraphKempe
+
+@[expose] public section
 
 /-!
 # Colouring types of four boundary values

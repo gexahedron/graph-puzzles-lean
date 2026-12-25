@@ -1,7 +1,7 @@
 name: Lean CI
 on:
   push:
-    branches: [main]
+    branches: [main, 'palomar/verify-release-*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -13,9 +13,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 120
     env:
-      LEAN_NUM_THREADS: 1
+      LEAN_NUM_THREADS: 3
     steps:
       # actions/checkout v4.2.2
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -26,10 +26,33 @@ jobs:
       # leanprover/lean-action v1.5.0
       - uses: leanprover/lean-action@38fbc41a8c28c4cbaec22d7f7de508ec2e7c0dd9
         with:
-          build: true
+          auto-config: false
+          build: false
           test: false
           lint: false
-          use-mathlib-cache: true
+          use-github-cache: false
+          use-mathlib-cache: false
+      - name: Load the Mathlib imports used by the library, comparisons and CDC proofs
+        run: |
+          lake env true
+          mapfile -t roots < <(grep -hRE --include='*.lean' '^(public )?import Mathlib\.' \
+            GraphPuzzles Palomar .lake/packages/cdc_lean/CDCLean *.lean checks \
+            | awk '{ print ($1 == "public") ? $3 : $2 }' | sort -u)
+          lake exe cache get "${roots[@]}"
+      - name: Build the library, audit and all solutions
+        run: |
+          solutions=()
+          for f in Palomar/GP*/comparator.json; do
+            name=$(basename "$(dirname "$f")")
+            solutions+=("Palomar.$name.Solution")
+          done
+          lake build GraphPuzzles GraphPuzzles.Audit SabidussiSolution "${solutions[@]}"
+      - name: Check the independent paper statements
+        run: |
+          for f in Palomar/GP*/comparator.json; do
+            name=$(basename "$(dirname "$f")")
+            lake build "Palomar.$name.Challenge"
+          done
       - name: Verify exact axiom guards
         run: |
           lake --wfail build GraphPuzzles.Audit

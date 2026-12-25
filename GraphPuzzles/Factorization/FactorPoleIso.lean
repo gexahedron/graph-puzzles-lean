@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorProjection
+module
+
+public import GraphPuzzles.Factorization.FactorProjection
+
+@[expose] public section
 
 /-!
 # Poles of completions are isomorphic to poles of the original graph
@@ -116,7 +120,7 @@ noncomputable def innerIdxOf (e : ℕ) : Fin 2 :=
 
 theorem innerIdxOf_eq {e : ℕ} (h : e ∈ (Δ.pole W).dangling) : innerIdxOf hP e = innerIdx hP h := by
   unfold innerIdxOf
-  rw [dif_pos h]
+  rw [dite_eq_left h]
 
 /-- The representative of the couple containing `k` in `{0, other m}`. -/
 def rep (k : Fin 4) : Fin 4 := if k = 0 ∨ k = pairing m 0 then 0 else other m
@@ -125,9 +129,9 @@ theorem rep_spec (k : Fin 4) : k = rep m k ∨ k = pairing m (rep m k) := by
   unfold rep
   rcases four_positions m k with rfl | rfl | rfl | rfl
   · simp
-  · rw [if_pos (Or.inr rfl)]; exact Or.inr rfl
-  · rw [if_neg (by rw [not_or]; exact ⟨other_ne_zero m, other_ne_pairing_zero m⟩)]; exact Or.inl rfl
-  · rw [if_neg (by rw [not_or]; exact ⟨pairing_other_ne_zero m, pairing_other_ne_pairing_zero m⟩)]
+  · rw [ite_eq_left (Or.inr rfl)]; exact Or.inr rfl
+  · rw [ite_eq_right (by rw [not_or]; exact ⟨other_ne_zero m, other_ne_pairing_zero m⟩)]; exact Or.inl rfl
+  · rw [ite_eq_right (by rw [not_or]; exact ⟨pairing_other_ne_zero m, pairing_other_ne_pairing_zero m⟩)]
     exact Or.inr rfl
 
 /-- The edge map of the join-pole isomorphism: the new edge of a crossing couple goes to the
@@ -160,12 +164,12 @@ theorem joinPoleFe_old {e : ℕ} (he : e ∈ (Δ.pole W).Es) : joinPoleFe hP m Z
   unfold joinPoleFe
   have h1 : e ≠ freshE (Δ.pole W) := fun h ↦ freshE_notMem (P := Δ.pole W) (h ▸ he)
   have h2 : e ≠ freshE (Δ.pole W) + 1 := fun h ↦ freshE_succ_notMem (P := Δ.pole W) (h ▸ he)
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
 
 theorem joinPoleGe_old {e : ℕ} (h : ¬ (e ∈ (Δ.pole W).dangling ∧ e ∈ Δ.bd Z)) :
     joinPoleGe hP m Z e = e := by
   unfold joinPoleGe
-  rw [if_neg, if_neg]
+  rw [ite_eq_right, ite_eq_right]
   · rintro ⟨h1, h2⟩
     exact h ⟨couple₂_subset_dangling hP m h1, h2⟩
   · rintro ⟨h1, h2⟩
@@ -173,7 +177,7 @@ theorem joinPoleGe_old {e : ℕ} (h : ¬ (e ∈ (Δ.pole W).dangling ∧ e ∈ �
 
 theorem joinPoleFlip_old {e : ℕ} (he : e ∈ (Δ.pole W).Es) : joinPoleFlip hP m Z e = false := by
   unfold joinPoleFlip
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro (h | h)
   · exact freshE_notMem (P := Δ.pole W) (h ▸ he)
   · exact freshE_succ_notMem (P := Δ.pole W) (h ▸ he)
@@ -185,8 +189,8 @@ theorem joinPoleFe_new (k : Fin 4) (hk : k = 0 ∨ k = other m) :
       if bdEmb hP k ∈ Δ.bd Z then bdEmb hP k else bdEmb hP (pairing m k) := by
   unfold joinPoleFe
   rcases hk with rfl | rfl
-  · rw [newHalf_zero_fst, if_pos rfl]
-  · rw [newHalf_other_fst, if_neg (by omega), if_pos rfl]
+  · rw [newHalf_zero_fst, ite_eq_left rfl]
+  · rw [newHalf_other_fst, ite_eq_right (by omega), ite_eq_left rfl]
 
 include hZ hno in
 theorem crossing_iff (k : Fin 4) (hk : k = 0 ∨ k = other m) :
@@ -337,14 +341,14 @@ omit hcl hW hZ hno in
 theorem newIdx_rep (k : Fin 4) (hk : k = 0 ∨ k = other m) : newIdx hP m (bdEmb hP k) = 0 := by
   unfold newIdx
   rcases hk with rfl | rfl
-  · rw [if_pos (Or.inl rfl)]
-  · rw [if_pos (Or.inr rfl)]
+  · rw [ite_eq_left (Or.inl rfl)]
+  · rw [ite_eq_left (Or.inr rfl)]
 
 omit hcl hW hZ hno in
 theorem newIdx_partner (k : Fin 4) (hk : k = 0 ∨ k = other m) :
     newIdx hP m (bdEmb hP (pairing m k)) = 1 := by
   unfold newIdx
-  rw [if_neg]
+  rw [ite_eq_right]
   rintro (h | h)
   · have := bdEmb_injective hP h
     rcases hk with rfl | rfl
@@ -363,13 +367,13 @@ theorem sw_joinPoleFlip {e a : ℕ} (he : e = freshE (Δ.pole W) ∨ e = freshE 
     sw (joinPoleFlip hP m Z e) (newIdx hP m a) = innerIdxOf hP a ∧
       sw (joinPoleFlip hP m Z e) (Fin.rev (newIdx hP m a)) = Fin.rev (innerIdxOf hP a) := by
   unfold joinPoleFlip
-  rw [if_pos he, ha]
+  rw [ite_eq_left he, ha]
   by_cases h : innerIdxOf hP a = newIdx hP m a
   · rw [h]
     simp [sw]
   · have hd : decide (innerIdxOf hP a ≠ newIdx hP m a) = true := by simp [h]
     rw [hd]
-    simp only [sw, if_true, Fin.rev_rev]
+    simp only [sw, ite_true, Fin.rev_rev]
     have : innerIdxOf hP a = Fin.rev (newIdx hP m a) := fin2_eq_rev_of_ne h
     rw [this, Fin.rev_rev]
     exact ⟨rfl, rfl⟩
@@ -417,7 +421,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
       right; right
       unfold joinPoleGe
       by_cases hc : bdEmb hP k ∈ couple₁ hP m
-      · rw [if_pos ⟨hc, he⟩]
+      · rw [ite_eq_left ⟨hc, he⟩]
         refine ⟨0, Or.inl rfl, by rw [newHalf_zero_fst], ?_⟩
         unfold couple₁ at hc
         rw [Finset.mem_insert, Finset.mem_singleton] at hc
@@ -425,7 +429,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
         · rw [← hc]; exact Or.inl he
         · rw [← hc]; exact Or.inr he
       · have hc2 : bdEmb hP k ∈ couple₂ hP m := (mem_couple₂_iff hP m hd).mpr hc
-        rw [if_neg (fun h ↦ hc h.1), if_pos ⟨hc2, he⟩]
+        rw [ite_eq_right (fun h ↦ hc h.1), ite_eq_left ⟨hc2, he⟩]
         refine ⟨other m, Or.inr rfl, by rw [newHalf_other_fst], ?_⟩
         unfold couple₂ at hc2
         rw [Finset.mem_insert, Finset.mem_singleton] at hc2
@@ -486,21 +490,21 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
     · have hd : e ∈ (Δ.pole W).dangling := dangling_pole W ▸ hW'
       unfold joinPoleGe
       by_cases hc : e ∈ couple₁ hP m
-      · rw [if_pos ⟨hc, he⟩, ← newHalf_zero_fst (P' := Δ.pole W) m,
+      · rw [ite_eq_left ⟨hc, he⟩, ← newHalf_zero_fst (P' := Δ.pole W) m,
           joinPoleFe_new hP m Z 0 (Or.inl rfl)]
         unfold couple₁ at hc
         rw [Finset.mem_insert, Finset.mem_singleton] at hc
         rcases hc with rfl | rfl
-        · rw [if_pos he]
-        · rw [if_neg (fun h ↦ hno 0 h he)]
+        · rw [ite_eq_left he]
+        · rw [ite_eq_right (fun h ↦ hno 0 h he)]
       · have hc2 : e ∈ couple₂ hP m := (mem_couple₂_iff hP m hd).mpr hc
-        rw [if_neg (fun h ↦ hc h.1), if_pos ⟨hc2, he⟩, ← newHalf_other_fst (P' := Δ.pole W) m,
+        rw [ite_eq_right (fun h ↦ hc h.1), ite_eq_left ⟨hc2, he⟩, ← newHalf_other_fst (P' := Δ.pole W) m,
           joinPoleFe_new hP m Z (other m) (Or.inr rfl)]
         unfold couple₂ at hc2
         rw [Finset.mem_insert, Finset.mem_singleton] at hc2
         rcases hc2 with rfl | rfl
-        · rw [if_pos he]
-        · rw [if_neg (fun h ↦ hno (other m) h he)]
+        · rw [ite_eq_left he]
+        · rw [ite_eq_right (fun h ↦ hno (other m) h he)]
   ends_iff := by
     intro e he i
     rw [mem_joinPole_Es hP m hW Z hZ hno] at he
@@ -530,7 +534,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
       have hout_p : Δ.ends (bdEmb hP (pairing m k)) (Fin.rev (innerIdx hP hdp)) ∉ Z :=
         fun h ↦ (innerIdx_spec hP hdp).2 (hZ h)
       by_cases hbk : bdEmb hP k ∈ Δ.bd Z
-      · rw [if_pos hbk] at hfe
+      · rw [ite_eq_left hbk] at hfe
         have hnp : bdEmb hP (pairing m k) ∉ Δ.bd Z := fun h ↦ hno k hbk h
         obtain ⟨s0, s1⟩ := sw_joinPoleFlip hP m Z hfresh hfe
         rw [newIdx_rep hP m k hk] at s0 s1
@@ -544,7 +548,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
           rw [Iso.rev_zero'] at s1
           rw [s1, join_ends_newHalf_one hP m k hk]
           exact ⟨fun h ↦ absurd (hin_p.mp h) hnp, fun h ↦ absurd h hout_k⟩
-      · rw [if_neg hbk] at hfe
+      · rw [ite_eq_right hbk] at hfe
         have hbp : bdEmb hP (pairing m k) ∈ Δ.bd Z := hcr.resolve_left hbk
         obtain ⟨s0, s1⟩ := sw_joinPoleFlip hP m Z hfresh hfe
         rw [newIdx_partner hP m k hk] at s0 s1
@@ -583,7 +587,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
         rw [← ends_innerIdx hP hdp, pole_ends, ← mem_bd_of_dangling hP hZ hdp]
       have hiZ : (join hP m).ends (newHalf (P := Δ.pole W) m k).1 i ∈ Z := hi
       by_cases hbk : bdEmb hP k ∈ Δ.bd Z
-      · rw [if_pos hbk] at hfe
+      · rw [ite_eq_left hbk] at hfe
         have hnp : bdEmb hP (pairing m k) ∉ Δ.bd Z := fun h ↦ hno k hbk h
         obtain ⟨s0, -⟩ := sw_joinPoleFlip hP m Z hfresh hfe
         rw [newIdx_rep hP m k hk, innerIdxOf_eq hP hdk] at s0
@@ -595,7 +599,7 @@ noncomputable def joinPoleIso : Iso ((join hP m).pole Z) (Δ.pole Z) where
           subst hi1
           rw [join_ends_newHalf_one hP m k hk] at hiZ
           exact absurd (hin_p.mp hiZ) hnp
-      · rw [if_neg hbk] at hfe
+      · rw [ite_eq_right hbk] at hfe
         obtain ⟨s0, -⟩ := sw_joinPoleFlip hP m Z hfresh hfe
         rw [newIdx_partner hP m k hk, innerIdxOf_eq hP hdp] at s0
         rw [hfe]

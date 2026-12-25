@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
-import GraphPuzzles.Petersen.Minors.TightPetersenRigidity
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
+public import GraphPuzzles.Petersen.Minors.TightPetersenRigidity
+
+@[expose] public section
 
 /-! A shore containing no nontrivial tight shore survives a cut-preserving
 Petersen reduction. The first invariant is its number of vertices. -/

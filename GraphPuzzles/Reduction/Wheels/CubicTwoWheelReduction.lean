@@ -1,8 +1,12 @@
-import GraphPuzzles.Reduction.Induction.NearBrickSimpleInduction
-import GraphPuzzles.Reduction.Induction.WitnessNoncrossingInduction
-import GraphPuzzles.Petersen.PetersenInternalEdge
-import GraphPuzzles.Reduction.Wheels.OddWheelCutReduction
-import GraphPuzzles.Reduction.Wheels.TwoWheelNoncubicInduction
+module
+
+public import GraphPuzzles.Reduction.Induction.NearBrickSimpleInduction
+public import GraphPuzzles.Reduction.Induction.WitnessNoncrossingInduction
+public import GraphPuzzles.Petersen.PetersenInternalEdge
+public import GraphPuzzles.Reduction.Wheels.OddWheelCutReduction
+public import GraphPuzzles.Reduction.Wheels.TwoWheelNoncubicInduction
+
+@[expose] public section
 
 /-! Reduction of the complete induction to the final cubic two-wheel case. -/
 

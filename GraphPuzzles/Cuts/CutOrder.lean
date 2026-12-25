@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.CohesiveCuts
-import Mathlib.Order.Preorder.Finite
+module
+
+public import GraphPuzzles.Cuts.CohesiveCuts
+public import Mathlib.Order.Preorder.Finite
+
+@[expose] public section
 
 /-!
 # Matching-equivalent cuts and precedence

@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
+module
+
+public import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
+
+@[expose] public section
 
 /-! The adjacent-shore matching extension in Proposition 6.6. -/
 

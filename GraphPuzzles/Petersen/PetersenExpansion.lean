@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenNeighborhood
-import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
-import GraphPuzzles.Cuts.TrivialCutCharacteristic
-import GraphPuzzles.Matching.VertexMatchingExtension
+module
+
+public import GraphPuzzles.Petersen.PetersenNeighborhood
+public import GraphPuzzles.Reduction.Parallel.ParallelCutTransport
+public import GraphPuzzles.Cuts.TrivialCutCharacteristic
+public import GraphPuzzles.Matching.VertexMatchingExtension
+
+@[expose] public section
 
 /-! Matching replacement outside an expanded Petersen pole. -/
 
@@ -153,12 +157,12 @@ theorem ParallelReduction.replace_petersen_far (f : ParallelReduction H petersen
   · intro w hw
     rw [degreeIn_union_of_disjoint hdis]
     have hb : H.degreeIn B w = if f.vertexEquiv w ∈ petersenClosedNeighborhood p then 1 else 0 := by
-      rw [← f.degreeIn_image hiB w, hBi, petersen_pole_edges_degree, if_neg]
+      rw [← f.degreeIn_image hiB w, hBi, petersen_pole_edges_degree, ite_eq_right]
       exact fun he ↦ hw (f.vertexEquiv.injective he)
     rw [hb]
     by_cases hwS : w ∈ S
-    · rw [if_neg ((hS w).mp hwS), hL'.2 w hwS]
-    · rw [if_pos (not_not.mp (fun h ↦ hwS ((hS w).mpr h))), hL'.degree_zero hwS]
+    · rw [ite_eq_right ((hS w).mp hwS), hL'.2 w hwS]
+    · rw [ite_eq_left (not_not.mp (fun h ↦ hwS ((hS w).mpr h))), hL'.degree_zero hwS]
   · intro e he
     have hn : e ∉ f.liftMatching L := by
       intro hle

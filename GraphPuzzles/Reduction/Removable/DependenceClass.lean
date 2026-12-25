@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.DependentBipartite
+module
+
+public import GraphPuzzles.Reduction.Removable.DependentBipartite
+
+@[expose] public section
 
 /-! Campos--Lucchesi Lemma 2.10: mutual-dependence classes in a
 three-edge-connected near-brick contain at most two edges. -/

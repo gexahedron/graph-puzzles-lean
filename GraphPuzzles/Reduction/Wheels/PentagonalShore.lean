@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelStructure
-import GraphPuzzles.Reduction.Wheels.TwoWheelCubic
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelStructure
+public import GraphPuzzles.Reduction.Wheels.TwoWheelCubic
+
+@[expose] public section
 
 /-! Cyclic labels for a five-vertex odd-wheel shore. -/
 
@@ -62,11 +66,11 @@ theorem IsOddWheel.pentagonalShore (hW : (H.contract X).IsOddWheel none)
     simpa only [hstart, hfinish, hlist, List.cons_append, List.nil_append] using W.walk.isChain
   have hedge (i : Fin 5) : ∃ e, (H.contract X).Joins e (f i) (f (i + 1)) := by
     fin_cases i
-    · exact hchain.rel_head
-    · exact hchain.tail.rel_head
-    · exact hchain.tail.tail.rel_head
-    · exact hchain.tail.tail.tail.rel_head
-    · exact hchain.tail.tail.tail.tail.rel_head
+    · exact hchain.rel
+    · exact hchain.tail.rel
+    · exact hchain.tail.tail.rel
+    · exact hchain.tail.tail.tail.rel
+    · exact hchain.tail.tail.tail.tail.rel
   refine ⟨⟨ev, ?_⟩⟩
   intro i
   obtain ⟨e, he⟩ := hedge i

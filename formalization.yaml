@@ -1,4 +1,4 @@
-version: "0.5.0"
+version: "v0.4"
 project:
   name: "Graph Puzzles in Lean"
   authors: ["Nikolay Ulyanov"]
@@ -18,10 +18,10 @@ sources:
     authors: ["OpenAI"]
     id: "https://github.com/openai/cdc-lean/tree/577e9d9ea326d520f80672ee69b830bf1d513df5"
     type: "software"
-    relationship: "uses"
+    relationship: "background"
     note: >-
       The pinned eight-flow, affine-pair and cubic-expansion proofs are composed
-      with the endpoint graph model. Loops are restored in exactly two layers
+      with the labelled multigraph model. Loops are restored in exactly two layers
       and the layers are decomposed into ordinary circuits.
   - title: "Graph Puzzles III.2-preview: Strong five-cycle double covers"
     authors: ["Nikolay Ulyanov + AI-Slop"]
@@ -48,7 +48,7 @@ sources:
     type: "paper"
     relationship: "formalizes"
     note: >-
-      Four perfect matchings retaining the complementary matching of each two-circuit
+      For proper snarks of girth at least five, four perfect matchings retaining the complementary matching of each two-circuit
       factor; perfect matching index exactly four; permutation-snark corollary.
       The Petersen graph is excluded. Both Campos–Lucchesi and Karabáš–Máčajová
       inputs are proved, together with their reviewed matching-theory prerequisites.
@@ -62,3 +62,99 @@ sources:
       an oriented five-cover contains the entire triple's core as one indexed member.
       The core bridge, auxiliary orientations, sign-word table and ordered-pair
       criterion are proved internally.
+  - title: "Graph Puzzles II.3-preview: S⁵-flows on bridgeless graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.04260v2
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorem 1.1 and Proposition 5.1"
+    note: >-
+      See Palomar/GP23/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles III.4-preview: Strong even-cycle decompositions of cubic line graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.02524v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorem 1.1, Corollary 1.2 and the unmarked case of Theorem 2.2"
+    note: >-
+      See Palomar/GP34/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles III.5-preview: Compatible circuit decompositions from 6 spanning trees"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.06116v2
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorem 1.1 and Corollaries 1.2 and 1.3"
+    note: >-
+      See Palomar/GP35/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles IV.3-preview: Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.00727v2
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.4 and the defect criterion in Corollary 1.5"
+    note: >-
+      See Palomar/GP43/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles V.2-preview: The complex flow number of the Petersen graph"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.01302v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorem 1.1, Theorem 6.1 and Corollary 6.2"
+    note: >-
+      See Palomar/GP52/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles V.3-preview: Proper ℤ₃ × ℤ₃-colourings of bridgeless cubic graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.03568v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.2 and Corollary 4.3"
+    note: >-
+      See Palomar/GP53/formalization.yaml for scope, source credits and review history.
+  - title: "Graph Puzzles V.4-preview: The lower golden inequality and sharp divisibility for cubic flow polynomials"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.04783v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "The lower golden inequality, the conjugate equality and the divisibility results"
+    note: >-
+      See Palomar/GP54/formalization.yaml for scope, source credits and review history.
+
+related_formalizations:
+  - id: https://github.com/gexahedron/cdc-lean/tree/8d3633d799400c4a2e0c2ae4366e533f60966a15
+    relationship: builds-on
+    note: >-
+      The pinned dependency ports the graph library and cycle double cover proof
+      from OpenAI's cdc-lean to the same Lean and Mathlib versions as this project.
+
+status:
+  scope: >-
+    The paper index in README.md links each independent statement to its solution.
+    The library also contains earlier results on cycle double covers and Sabidussi's
+    compatibility conjecture. The strict inequality for snarks in V.4 assumes a
+    four-colour theorem. IV.2 uses the hypotheses of the October manuscript.
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalizations for Graph Puzzles
+        II.3, III.4, III.5, IV.1, IV.2, IV.3, V.2, V.3 and V.4.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Ported the library, prepared independent paper comparisons, and adapted
+        the build and verification checks.
+review:
+  status: unchecked
+  notes: >-
+    The project checks Lean statements and their axiom dependencies automatically.
+    No independent human review of all statements is claimed.

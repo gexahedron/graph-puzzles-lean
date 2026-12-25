@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Wheels.TwoWheelCubic
-import GraphPuzzles.Reduction.Wheels.TwoWheelRestorationShore
+module
+
+public import GraphPuzzles.Reduction.Wheels.TwoWheelCubic
+public import GraphPuzzles.Reduction.Wheels.TwoWheelRestorationShore
+
+@[expose] public section
 
 /-! Choosing a removable spoke in the noncubic two-wheel case. -/
 

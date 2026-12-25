@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.DegreeTwoContraction
-import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
-import GraphPuzzles.Matching.FourVertexMatching
+module
+
+public import GraphPuzzles.Reduction.Wheels.DegreeTwoContraction
+public import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
+public import GraphPuzzles.Matching.FourVertexMatching
+
+@[expose] public section
 
 /-! The three-vertex tight shore obtained by deleting an un-paralleled spoke. -/
 
@@ -78,10 +82,10 @@ private theorem chain_contract_from_retained {S : Finset V} {a b : V} (l : List 
   induction l generalizing a with
   | nil =>
     exact List.isChain_cons_cons.mpr
-      ⟨exists_contract_join hc.rel_head (Or.inl ha), .singleton _⟩
+      ⟨exists_contract_join hc.rel (Or.inl ha), .singleton _⟩
   | cons c l ih =>
     exact List.isChain_cons_cons.mpr
-      ⟨exists_contract_join hc.rel_head (Or.inl ha),
+      ⟨exists_contract_join hc.rel (Or.inl ha),
         ih hc.tail (hl c (by simp)) (fun x hx ↦ hl x (by simp [hx]))⟩
 
 omit [DecidableEq E] in
@@ -94,7 +98,7 @@ private theorem chain_contract_between_ends {S : Finset V} {a b : V} {l : List V
   | nil => exact (hne rfl).elim
   | cons c l =>
     exact List.isChain_cons_cons.mpr
-      ⟨exists_contract_join hc.rel_head (Or.inr (hl c (by simp))),
+      ⟨exists_contract_join hc.rel (Or.inr (hl c (by simp))),
         chain_contract_from_retained l hc.tail (hl c (by simp))
           (fun x hx ↦ hl x (by simp [hx]))⟩
 
@@ -159,13 +163,13 @@ theorem isBrick_bicontract_spoke_of_path {u a b : V} {l : List V} {e : E}
     finish_mem := Finset.mem_singleton_self _
     nodup := hln.map_on (by
       intro x hx y hy heq
-      simpa only [q, contractVertex, dif_pos (hS x hx), dif_pos (hS y hy),
+      simpa only [q, contractVertex, dite_eq_left (hS x hx), dite_eq_left (hS y hy),
         Option.some.injEq, Subtype.mk.injEq] using heq)
     avoids := by
       intro z hz hn
       obtain ⟨x, hx, rfl⟩ := List.mem_map.mp hz
       have hn' := Finset.mem_singleton.mp hn
-      simp only [q, contractVertex, dif_pos (hS x hx)] at hn'
+      simp only [q, contractVertex, dite_eq_left (hS x hx)] at hn'
       contradiction
     even := by simpa only [List.length_map] using heven
     chain := by
@@ -178,7 +182,7 @@ theorem isBrick_bicontract_spoke_of_path {u a b : V} {l : List V} {e : E}
       have heq' : x = z.1 := by
         have hxs := hS x hx
         have hh : (⟨x, hxs⟩ : S) = z := by
-          simpa only [q, contractVertex, dif_pos hxs, Option.some.injEq] using heq
+          simpa only [q, contractVertex, dite_eq_left hxs, Option.some.injEq] using heq
         exact congrArg Subtype.val hh
       exact heq' ▸ hx
     · intro hz
@@ -296,7 +300,7 @@ theorem exists_spoke_bicontraction (h5 : 5 ≤ W.labels.length) {e : E} {u : V}
     cases l with
     | nil => simp at h2
     | cons c l =>
-      obtain ⟨r, hr⟩ := hc.rel_head
+      obtain ⟨r, hr⟩ := hc.rel
       have hcv := hnotv c (by simp)
       have huc : u ≠ c := fun hh ↦ hnu (by simp [hh])
       have hbc : b ≠ c := fun hh ↦ hbn (by simp [hh])

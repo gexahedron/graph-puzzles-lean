@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescentCore
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+module
+
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescentCore
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+
+@[expose] public section
 
 /-!
 # Hamilton cycles of a join from the complementary side of a cycle
@@ -166,9 +170,9 @@ theorem join_hamCycle {T : Finset ℕ}
     rw [hNdef, Finset.mem_union]
     unfold newE
     by_cases h : k ∈ couple₁ hPYc m
-    · left; rw [if_pos h, if_pos ⟨k, Finset.mem_inter.mpr ⟨hk, h⟩⟩]; exact Finset.mem_singleton_self _
+    · left; rw [ite_eq_left h, ite_eq_left ⟨k, Finset.mem_inter.mpr ⟨hk, h⟩⟩]; exact Finset.mem_singleton_self _
     · right
-      rw [if_neg h, if_pos ⟨k, Finset.mem_inter.mpr ⟨hk, (mem_couple₂_iff hPYc m hd).mpr h⟩⟩]
+      rw [ite_eq_right h, ite_eq_left ⟨k, Finset.mem_inter.mpr ⟨hk, (mem_couple₂_iff hPYc m hd).mpr h⟩⟩]
       exact Finset.mem_singleton_self _
   -- a cut edge whose new edge is in `N` lies in `C`
   have hmem_of_newE : ∀ k ∈ Δ.bd Y, newE hPYc m k ∈ N → k ∈ C := by
@@ -177,13 +181,13 @@ theorem join_hamCycle {T : Finset ℕ}
     rw [hNdef, Finset.mem_union] at hN
     unfold newE at hN
     by_cases h : k ∈ couple₁ hPYc m
-    · rw [if_pos h] at hN
+    · rw [ite_eq_left h] at hN
       rcases hN with hN | hN <;> split_ifs at hN with hne
       · exact hK₁ hne h
       · exact absurd hN (Finset.notMem_empty _)
       · exfalso; have := Finset.mem_singleton.mp hN; omega
       · exact absurd hN (Finset.notMem_empty _)
-    · rw [if_neg h] at hN
+    · rw [ite_eq_right h] at hN
       have h₂ : k ∈ couple₂ hPYc m := (mem_couple₂_iff hPYc m hd).mpr h
       rcases hN with hN | hN <;> split_ifs at hN with hne
       · exfalso; have := Finset.mem_singleton.mp hN; omega
@@ -323,9 +327,9 @@ theorem join_hamCycle {T : Finset ℕ}
       intro e he
       rw [mem_sidePart_iff] at he
       by_cases hb : e ∈ Δ.bd Y
-      · simp only [τ, hb, if_true]
+      · simp only [τ, hb, ite_true]
         exact hnewE_C e (Finset.mem_inter.mpr ⟨he.1, hb⟩)
-      · simp only [τ, hb, if_false]
+      · simp only [τ, hb, ite_false]
         apply Finset.mem_union_left
         rw [hF₁def, Finset.mem_inter]
         refine ⟨he.1, ?_⟩
@@ -337,10 +341,10 @@ theorem join_hamCycle {T : Finset ℕ}
         ∃ j, (join hPYc m).ends (τ e) j = Δ.ends e i := by
       intro e he i hi
       by_cases hb : e ∈ Δ.bd Y
-      · simp only [τ, hb, if_true]
+      · simp only [τ, hb, ite_true]
         obtain ⟨j, hj⟩ := newE_ends hPYc m hcl hb
         exact ⟨j, hj.trans (ends_eq_innerEnd_compl hPYc hcl hb hi).symm⟩
-      · simp only [τ, hb, if_false]
+      · simp only [τ, hb, ite_false]
         rw [mem_sidePart_iff] at he
         have heP : e ∈ (Δ.pole (Δ.Vs \ Y)).Es := by
           rw [pole_Es, Finset.mem_union]
@@ -390,11 +394,11 @@ theorem join_hamCycle {T : Finset ℕ}
         rw [bd_compl hcl] at hb
         have hτe : τ e = e := by
           show (if e ∈ Δ.bd Y then newE hPYc m e else e) = e
-          rw [if_neg (fun h ↦ Finset.disjoint_left.mp (disjoint_edgesIn_bd _)
+          rw [ite_eq_right (fun h ↦ Finset.disjoint_left.mp (disjoint_edgesIn_bd _)
             (Finset.mem_inter.mp he).2 (by rw [bd_compl hcl]; exact h))]
         have hτb : τ b = newE hPYc m b := by
           show (if b ∈ Δ.bd Y then newE hPYc m b else b) = newE hPYc m b
-          rw [if_pos hb]
+          rw [ite_eq_left hb]
         refine ⟨newE hPYc m b, hnewE_mem b (Finset.mem_inter.mpr ⟨sidePart_subset hbS, hb⟩), ?_⟩
         have := htrans e b hpath
         rwa [hτe, hτb] at this
@@ -425,14 +429,14 @@ theorem join_hamCycle {T : Finset ℕ}
       have hbK := Finset.mem_inter.mp hb
       have hτa : τ a = freshE (Δ.pole (Δ.Vs \ Y)) := by
         show (if a ∈ Δ.bd Y then newE hPYc m a else a) = _
-        rw [if_pos (Finset.mem_inter.mp haK.1).2]
+        rw [ite_eq_left (Finset.mem_inter.mp haK.1).2]
         unfold newE
-        rw [if_pos haK.2]
+        rw [ite_eq_left haK.2]
       have hτb : τ b = freshE (Δ.pole (Δ.Vs \ Y)) + 1 := by
         show (if b ∈ Δ.bd Y then newE hPYc m b else b) = _
-        rw [if_pos (Finset.mem_inter.mp hbK.1).2]
+        rw [ite_eq_left (Finset.mem_inter.mp hbK.1).2]
         unfold newE
-        rw [if_neg ((mem_couple₂_iff hPYc m
+        rw [ite_eq_right ((mem_couple₂_iff hPYc m
           (mem_dangling_compl hcl (Finset.mem_inter.mp hbK.1).2)).mp hbK.2)]
       have := htrans a b hab
       rwa [hτa, hτb] at this

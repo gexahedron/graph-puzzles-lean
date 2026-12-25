@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenExpansionGluing
-import GraphPuzzles.Petersen.PetersenFiberNeighbors
-import GraphPuzzles.Cuts.Shores.AdjacentShorePatch
-import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixAdjacent
+module
+
+public import GraphPuzzles.Petersen.PetersenExpansionGluing
+public import GraphPuzzles.Petersen.PetersenFiberNeighbors
+public import GraphPuzzles.Cuts.Shores.AdjacentShorePatch
+public import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixAdjacent
+
+@[expose] public section
 
 /-! The adjacent two-expanded-vertices branch of Section 6. -/
 

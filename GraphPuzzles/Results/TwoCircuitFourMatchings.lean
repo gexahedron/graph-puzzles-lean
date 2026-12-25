@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.KMTheorem
+module
+
+public import GraphPuzzles.Matching.KMTheorem
+
+@[expose] public section
 
 /-!
 # Four perfect matchings for snarks with a two-circuit 2-factor

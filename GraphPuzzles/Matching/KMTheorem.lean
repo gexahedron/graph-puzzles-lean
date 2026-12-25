@@ -1,6 +1,10 @@
-import GraphPuzzles.Poles.ThreePoleTransfer
-import GraphPuzzles.Bricks.Brick
-import GraphPuzzles.Bricks.CamposLucchesi
+module
+
+public import GraphPuzzles.Poles.ThreePoleTransfer
+public import GraphPuzzles.Bricks.Brick
+public import GraphPuzzles.Bricks.CamposLucchesi
+
+@[expose] public section
 
 /-!
 # The four-cover theorems with both mathematical inputs discharged

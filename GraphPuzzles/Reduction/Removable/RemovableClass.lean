@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Removable.DependenceClass
-import GraphPuzzles.Bricks.BrickEdgeConnectivity
+module
+
+public import GraphPuzzles.Reduction.Removable.DependenceClass
+public import GraphPuzzles.Bricks.BrickEdgeConnectivity
+
+@[expose] public section
 
 /-! Source classes in the dependence order give removable edges or doubletons. -/
 

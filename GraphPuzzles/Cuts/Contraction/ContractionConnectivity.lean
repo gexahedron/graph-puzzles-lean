@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.Shores.ShoreConnectivity
-import GraphPuzzles.Cuts.Contraction.ContractionIso
+module
+
+public import GraphPuzzles.Cuts.Shores.ShoreConnectivity
+public import GraphPuzzles.Cuts.Contraction.ContractionIso
+
+@[expose] public section
 
 /-! Connectivity on retained shores is unchanged by contracting their complement. -/
 
@@ -22,7 +26,7 @@ theorem contract_connectedOn_iff {X Z : Finset V} (hZX : Z ⊆ X) :
         d ((H.contract X).endAt e 0) = d ((H.contract X).endAt e 1) := by
       obtain ⟨h0X, h0Z⟩ := (contract_end_mem_contractShore X Z e 0).mp h0
       obtain ⟨h1X, h1Z⟩ := (contract_end_mem_contractShore X Z e 1).mp h1
-      simpa only [contract_endAt, dif_pos h0X, dif_pos h1X, d] using he e.1 h0Z h1Z
+      simpa only [contract_endAt, dite_eq_left h0X, dite_eq_left h1X, d] using he e.1 h0Z h1Z
     exact hc d hlocal (some ⟨a, hZX ha⟩) ((some_mem_contractShore _ _ _).mpr ha)
       (some ⟨b, hZX hb⟩) ((some_mem_contractShore _ _ _).mpr hb)
   · intro hc c he a ha b hb

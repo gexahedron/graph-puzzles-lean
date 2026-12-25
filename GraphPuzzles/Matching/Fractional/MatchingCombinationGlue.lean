@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.Fractional.MatchingCombination
-import GraphPuzzles.Matching.MatchingContraction
-import GraphPuzzles.Matching.Fractional.FiniteCoupling
+module
+
+public import GraphPuzzles.Matching.Fractional.MatchingCombination
+public import GraphPuzzles.Matching.MatchingContraction
+public import GraphPuzzles.Matching.Fractional.FiniteCoupling
+
+@[expose] public section
 
 /-! Gluing matching distributions of the two contractions of a cut. -/
 
@@ -46,7 +50,7 @@ theorem boundary_marginal
       if (C.support_valid M).contractBoundary = e then C.weight M.1 else 0) =
       if e ∈ H.dangling X then x e else 0 := by
   by_cases he : e ∈ H.dangling X
-  · rw [if_pos he]
+  · rw [ite_eq_left he]
     let e' : H.meets X := ⟨e, dangling_subset_meets X he⟩
     calc
       _ = ∑ M : C.support, C.weight M.1 * matchingVector M.1 e' := by
@@ -58,10 +62,10 @@ theorem boundary_marginal
         simp only [hm, matchingVector]
         split_ifs <;> simp
       _ = x e := C.support_marginal e'
-  · rw [if_neg he]
+  · rw [ite_eq_right he]
     apply Finset.sum_eq_zero
     intro M _
-    apply if_neg
+    apply ite_eq_right
     intro hm
     exact he (hm ▸ (C.support_valid M).contract_boundary_mem.2)
 

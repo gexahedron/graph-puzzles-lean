@@ -1,8 +1,12 @@
-import GraphPuzzles.Factorization.Bicritical.FactorCutEdges
-import GraphPuzzles.Factorization.Bicritical.FactorAdjacent
-import GraphPuzzles.Factorization.Bicritical.FactorCapColouring
-import GraphPuzzles.Factorization.Bicritical.FactorJoinColouring
-import Mathlib.Tactic.LinearCombination
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorCutEdges
+public import GraphPuzzles.Factorization.Bicritical.FactorAdjacent
+public import GraphPuzzles.Factorization.Bicritical.FactorCapColouring
+public import GraphPuzzles.Factorization.Bicritical.FactorJoinColouring
+public import Mathlib.Tactic.LinearCombination
+
+@[expose] public section
 
 /-!
 # Bicriticality of the cap factor, I: the adjacent case

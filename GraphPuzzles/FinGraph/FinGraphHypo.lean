@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphPaths
-import GraphPuzzles.Factorization.Bicritical.FactorParity
+module
+
+public import GraphPuzzles.FinGraph.FinGraphPaths
+public import GraphPuzzles.Factorization.Bicritical.FactorParity
+
+@[expose] public section
 
 /-!
 # Hamilton cycles and colourings
@@ -182,14 +186,14 @@ theorem IsHamCycle.exists_two_colouring_even {S C : Finset ℕ} (hC : Γ.IsHamCy
   by_cases hfe : f = e <;> by_cases hfe' : f' = e
   · exact absurd (hfe.trans hfe'.symm) hff
   · have hf'P : f' ∈ C.erase e := Finset.mem_erase.mpr ⟨hfe', hf'⟩
-    rw [if_neg (by rw [hfe]; exact Finset.notMem_erase e C), if_pos hf'P]
+    rw [ite_eq_right (by rw [hfe]; exact Finset.notMem_erase e C), ite_eq_left hf'P]
     rw [hendcol f' j hf'P (by
       rcases hends f i v hfe hi with h | h
       · exact Or.inl (hj.trans h.symm)
       · exact Or.inr (hj.trans h.symm))]
     exact hflip _
   · have hfP : f ∈ C.erase e := Finset.mem_erase.mpr ⟨hfe, hf⟩
-    rw [if_pos hfP, if_neg (by rw [hfe']; exact Finset.notMem_erase e C)]
+    rw [ite_eq_left hfP, ite_eq_right (by rw [hfe']; exact Finset.notMem_erase e C)]
     rw [hendcol f i hfP (by
       rcases hends f' j v hfe' hj with h | h
       · exact Or.inl (hi.trans h.symm)
@@ -197,7 +201,7 @@ theorem IsHamCycle.exists_two_colouring_even {S C : Finset ℕ} (hC : Γ.IsHamCy
     exact (hflip _).symm
   · have hfP : f ∈ C.erase e := Finset.mem_erase.mpr ⟨hfe, hf⟩
     have hf'P : f' ∈ C.erase e := Finset.mem_erase.mpr ⟨hfe', hf'⟩
-    rw [if_pos hfP, if_pos hf'P]
+    rw [ite_eq_left hfP, ite_eq_left hf'P]
     exact hprop f hfP f' hf'P hff ⟨hfP, hf'P, i, j, hi.trans hj.symm⟩
 
 /-- **A Hamiltonian closed cubic graph is three-edge-colourable.** -/
@@ -273,11 +277,11 @@ theorem colourable_of_isHamCycle (hcl : Γ.IsClosed) (hcub : Γ.IsCubic) (h2 : 2
       · exact ((hend g hgk.1 f hf ⟨k, hgk.2⟩ ⟨j, hj⟩).mpr hodd).symm
     rcases classify f j h₁m.1 h₁m.2 with hf | hf | hf <;>
       rcases classify f' j' h₂m.1 h₂m.2 with hf' | hf' | hf'
-    · rw [if_pos hf, if_pos hf'] at heq
+    · rw [ite_eq_left hf, ite_eq_left hf'] at heq
       exact hpath f j f' j' hf hf' h₁m.2 h₂m.2 heq
     · exfalso
       subst hf'
-      rw [if_pos hf, if_neg (Finset.notMem_erase _ _), if_pos rfl] at heq
+      rw [ite_eq_left hf, ite_eq_right (Finset.notMem_erase _ _), ite_eq_left rfl] at heq
       have hj' : Γ.ends f j = Γ.ends f' 0 ∨ Γ.ends f j = Γ.ends f' 1 := by
         have : j' = 0 ∨ j' = 1 := by omega
         rcases this with rfl | rfl
@@ -288,12 +292,12 @@ theorem colourable_of_isHamCycle (hcl : Γ.IsClosed) (hcub : Γ.IsCubic) (h2 : 2
     · exfalso
       rw [Prod.mk.injEq] at hf'
       obtain ⟨rfl, rfl⟩ := hf'
-      rw [if_pos hf, if_neg (fun h ↦ htC (Finset.mem_of_mem_erase h)),
-        if_neg (fun h ↦ htC (by rw [h]; exact he))] at heq
+      rw [ite_eq_left hf, ite_eq_right (fun h ↦ htC (Finset.mem_of_mem_erase h)),
+        ite_eq_right (fun h ↦ htC (by rw [h]; exact he))] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       subst hf
-      rw [if_pos hf', if_neg (Finset.notMem_erase _ _), if_pos rfl] at heq
+      rw [ite_eq_left hf', ite_eq_right (Finset.notMem_erase _ _), ite_eq_left rfl] at heq
       have hj : Γ.ends f' j' = Γ.ends f 0 ∨ Γ.ends f' j' = Γ.ends f 1 := by
         have : j = 0 ∨ j = 1 := by omega
         rcases this with rfl | rfl
@@ -307,21 +311,21 @@ theorem colourable_of_isHamCycle (hcl : Γ.IsClosed) (hcub : Γ.IsCubic) (h2 : 2
       subst hf
       rw [Prod.mk.injEq] at hf'
       obtain ⟨rfl, rfl⟩ := hf'
-      rw [if_neg (Finset.notMem_erase _ _), if_pos rfl,
-        if_neg (fun h ↦ htC (Finset.mem_of_mem_erase h)), if_neg (fun h ↦ htC (by rw [h]; exact he))] at heq
+      rw [ite_eq_right (Finset.notMem_erase _ _), ite_eq_left rfl,
+        ite_eq_right (fun h ↦ htC (Finset.mem_of_mem_erase h)), ite_eq_right (fun h ↦ htC (by rw [h]; exact he))] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       rw [Prod.mk.injEq] at hf
       obtain ⟨rfl, rfl⟩ := hf
-      rw [if_neg (fun h ↦ htC (Finset.mem_of_mem_erase h)), if_neg (fun h ↦ htC (by rw [h]; exact he)),
-        if_pos hf'] at heq
+      rw [ite_eq_right (fun h ↦ htC (Finset.mem_of_mem_erase h)), ite_eq_right (fun h ↦ htC (by rw [h]; exact he)),
+        ite_eq_left hf'] at heq
       exact twoColor_ne_third _ heq.symm
     · exfalso
       rw [Prod.mk.injEq] at hf
       obtain ⟨rfl, rfl⟩ := hf
       subst hf'
-      rw [if_neg (fun h ↦ htC (Finset.mem_of_mem_erase h)), if_neg (fun h ↦ htC (by rw [h]; exact he)),
-        if_neg (Finset.notMem_erase _ _), if_pos rfl] at heq
+      rw [ite_eq_right (fun h ↦ htC (Finset.mem_of_mem_erase h)), ite_eq_right (fun h ↦ htC (by rw [h]; exact he)),
+        ite_eq_right (Finset.notMem_erase _ _), ite_eq_left rfl] at heq
       exact twoColor_ne_third _ heq.symm
     · rw [hf, hf']
 

@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCycleCut
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycleCut
+
+@[expose] public section
 
 /-!
 # Hypohamiltonian cubic graphs are bicritical
@@ -225,26 +229,26 @@ theorem IsHypohamiltonian.isBicritical (_hcl : Γ.IsClosed) (hcub : Γ.IsCubic)
     have hE₂P : e₂ ∉ (C.erase e₁).erase e₂ := fun h ↦ hPne₂ e₂ h rfl
     rcases classify f j h₁m.1 h₁m.2 with hf | ⟨hf, hv₁⟩ | ⟨hf, hv₂⟩ | hf <;>
       rcases classify f' j' h₂m.1 h₂m.2 with hf' | ⟨hf', hv₁'⟩ | ⟨hf', hv₂'⟩ | hf'
-    · rw [if_pos hf, if_pos hf'] at heq
+    · rw [ite_eq_left hf, ite_eq_left hf'] at heq
       exact hpath f j f' j' hf hf' h₁m.2 h₂m.2 heq
     · exfalso
       subst hf'
-      rw [if_pos hf, if_neg hE₁P, if_pos rfl] at heq
+      rw [ite_eq_left hf, ite_eq_right hE₁P, ite_eq_left rfl] at heq
       rw [hat₁ f j hf (h₁m.2.trans hv₁')] at heq
       exact twoColor_sub_ne _ heq.symm
     · exfalso
       subst hf'
-      rw [if_pos hf, if_neg hE₂P, if_neg he12.symm, if_pos rfl] at heq
+      rw [ite_eq_left hf, ite_eq_right hE₂P, ite_eq_right he12.symm, ite_eq_left rfl] at heq
       rw [hat₂ f j hf (h₁m.2.trans hv₂')] at heq
       exact twoColor_sub_ne _ heq.symm
     · exfalso
       rw [Prod.mk.injEq] at hf'
       obtain ⟨rfl, rfl⟩ := hf'
-      rw [if_pos hf, if_neg hTP, if_neg hT₁, if_neg hT₂] at heq
+      rw [ite_eq_left hf, ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       subst hf
-      rw [if_pos hf', if_neg hE₁P, if_pos rfl] at heq
+      rw [ite_eq_left hf', ite_eq_right hE₁P, ite_eq_left rfl] at heq
       rw [hat₁ f' j' hf' (h₂m.2.trans hv₁)] at heq
       exact twoColor_sub_ne _ heq
     · subst f; subst f'
@@ -255,11 +259,11 @@ theorem IsHypohamiltonian.isBicritical (_hcl : Γ.IsClosed) (hcub : Γ.IsCubic)
       subst hf
       rw [Prod.mk.injEq] at hf'
       obtain ⟨rfl, rfl⟩ := hf'
-      rw [if_neg hE₁P, if_pos rfl, if_neg hTP, if_neg hT₁, if_neg hT₂] at heq
+      rw [ite_eq_right hE₁P, ite_eq_left rfl, ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       subst hf
-      rw [if_pos hf', if_neg hE₂P, if_neg he12.symm, if_pos rfl] at heq
+      rw [ite_eq_left hf', ite_eq_right hE₂P, ite_eq_right he12.symm, ite_eq_left rfl] at heq
       rw [hat₂ f' j' hf' (h₂m.2.trans hv₂)] at heq
       exact twoColor_sub_ne _ heq
     · exfalso
@@ -270,24 +274,24 @@ theorem IsHypohamiltonian.isBicritical (_hcl : Γ.IsClosed) (hcub : Γ.IsCubic)
       subst hf
       rw [Prod.mk.injEq] at hf'
       obtain ⟨rfl, rfl⟩ := hf'
-      rw [if_neg hE₂P, if_neg he12.symm, if_pos rfl, if_neg hTP, if_neg hT₁, if_neg hT₂] at heq
+      rw [ite_eq_right hE₂P, ite_eq_right he12.symm, ite_eq_left rfl, ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       rw [Prod.mk.injEq] at hf
       obtain ⟨rfl, rfl⟩ := hf
-      rw [if_neg hTP, if_neg hT₁, if_neg hT₂, if_pos hf'] at heq
+      rw [ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂, ite_eq_left hf'] at heq
       exact twoColor_ne_third _ heq.symm
     · exfalso
       rw [Prod.mk.injEq] at hf
       obtain ⟨rfl, rfl⟩ := hf
       subst hf'
-      rw [if_neg hTP, if_neg hT₁, if_neg hT₂, if_neg hE₁P, if_pos rfl] at heq
+      rw [ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂, ite_eq_right hE₁P, ite_eq_left rfl] at heq
       exact twoColor_ne_third _ heq.symm
     · exfalso
       rw [Prod.mk.injEq] at hf
       obtain ⟨rfl, rfl⟩ := hf
       subst hf'
-      rw [if_neg hTP, if_neg hT₁, if_neg hT₂, if_neg hE₂P, if_neg he12.symm, if_pos rfl] at heq
+      rw [ite_eq_right hTP, ite_eq_right hT₁, ite_eq_right hT₂, ite_eq_right hE₂P, ite_eq_right he12.symm, ite_eq_left rfl] at heq
       exact twoColor_ne_third _ heq.symm
     · rw [hf, hf']
 

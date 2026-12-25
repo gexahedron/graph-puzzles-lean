@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Palomar.GP53.Challenge",
+  "solution_module": "Palomar.GP53.Solution",
+  "theorem_names": [
+    "GraphPuzzles.Palomar.GP53.theorem_1_1",
+    "GraphPuzzles.Palomar.GP53.properColouring_iff_mobiusKantor",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_i",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_ii",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_iii",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_iii_groups",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_iv",
+    "GraphPuzzles.Palomar.GP53.theorem_1_2_counts",
+    "GraphPuzzles.Palomar.GP53.corollary_4_3"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

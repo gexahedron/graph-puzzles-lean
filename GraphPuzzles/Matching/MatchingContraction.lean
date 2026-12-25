@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingSubgraph
+module
+
+public import GraphPuzzles.Matching.MatchingSubgraph
+
+@[expose] public section
 
 /-! Restricting and gluing perfect matchings across an odd cut. -/
 

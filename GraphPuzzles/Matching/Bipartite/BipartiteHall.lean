@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelEdges
-import GraphPuzzles.Matching.Bipartite.HallCore
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelEdges
+public import GraphPuzzles.Matching.Bipartite.HallCore
+
+@[expose] public section
 
 /-! Strict Hall inequalities for bipartite endpoint multigraphs. -/
 
@@ -81,8 +85,8 @@ theorem isMatchingCovered_of_strictHall
       intro x
       by_cases hx : x = a
       · subst x
-        simpa only [p, if_pos rfl, hab] using he
-      · simpa only [p, if_neg hx] using hp x
+        simpa only [p, ite_eq_left rfl, hab] using he
+      · simpa only [p, ite_eq_right hx] using hp x
     exact ⟨Finset.univ.image p, isPerfectMatching_image_of_bijection f hf p hp',
       Finset.mem_image.mpr ⟨a, Finset.mem_univ _, by simp [p]⟩⟩
   refine ⟨?_, through⟩

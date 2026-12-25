@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Parallel.ParallelContraction
-import GraphPuzzles.Reduction.Removable.RemovableContraction
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelContraction
+public import GraphPuzzles.Reduction.Removable.RemovableContraction
+
+@[expose] public section
 
 /-! Exact endpoint isomorphisms on corresponding contractions. -/
 

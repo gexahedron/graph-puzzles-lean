@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorNineTwo
+module
+
+public import GraphPuzzles.Factorization.FactorNineTwo
+
+@[expose] public section
 
 /-!
 # Cuts associated with an atom
@@ -77,7 +81,7 @@ theorem not_couple_of_bdA {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep 
       rw [Finset.inter_eq_left.mpr hsub, hA.1.2.1] at hcard0
       have hK0 : (Δ.bd (Y \ A)).card = 0 := by omega
       have hKne : (Y \ A).Nonempty := by
-        rw [Finset.nonempty_iff_ne_empty]
+        rw [Finset.ne_empty_iff_nonempty.symm]
         intro h
         exact hne (Finset.Subset.antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hAY)
       have hKV : Y \ A ⊆ Δ.Vs := Finset.sdiff_subset.trans hY.1

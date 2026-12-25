@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.StrongProperties
-import GraphPuzzles.CycleCovers.TwoCircuitFactor
+module
+
+public import GraphPuzzles.CycleCovers.StrongProperties
+public import GraphPuzzles.CycleCovers.TwoCircuitFactor
+
+@[expose] public section
 
 /-! Critical cubic graphs and induced two-circuit factors have entire-layer strong 5CDC. -/
 

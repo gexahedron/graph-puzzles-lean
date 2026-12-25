@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenFiberTransport
-import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
-import GraphPuzzles.Petersen.PetersenCuts
-import GraphPuzzles.Matching.MatchingReachability
+module
+
+public import GraphPuzzles.Petersen.PetersenFiberTransport
+public import GraphPuzzles.Petersen.Minors.DeletedPetersenFibers
+public import GraphPuzzles.Petersen.PetersenCuts
+public import GraphPuzzles.Matching.MatchingReachability
+
+@[expose] public section
 
 /-! Exact boundary incidence in a deleted Petersen expansion. -/
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphIso
-import Mathlib.Data.Fintype.Perm
+module
+
+public import GraphPuzzles.FinGraph.FinGraphIso
+public import Mathlib.Data.Fintype.Perm
+
+@[expose] public section
 
 /-!
 # Transport of colourings, poles, and boundary types along isomorphisms

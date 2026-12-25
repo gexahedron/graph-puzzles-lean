@@ -1,8 +1,12 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelNearBrick
-import GraphPuzzles.Reduction.Removable.RemovableContraction
-import GraphPuzzles.Reduction.Removable.DoubletonCrossing
-import GraphPuzzles.Bricks.BrickEdgeConnectivity
-import GraphPuzzles.Reduction.Induction.WitnessContraction
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelNearBrick
+public import GraphPuzzles.Reduction.Removable.RemovableContraction
+public import GraphPuzzles.Reduction.Removable.DoubletonCrossing
+public import GraphPuzzles.Bricks.BrickEdgeConnectivity
+public import GraphPuzzles.Reduction.Induction.WitnessContraction
+
+@[expose] public section
 
 /-! The odd-wheel contraction reduction in Section 6, Proposition 6.7. -/
 

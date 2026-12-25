@@ -1,6 +1,10 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Interval.Finset.Nat
-import GraphPuzzles.Core.Tactics
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Interval.Finset.Nat
+public import GraphPuzzles.Core.Tactics
+
+@[expose] public section
 
 /-!
 # Kempe chains as deterministic walks
@@ -61,19 +65,19 @@ theorem walk_succ (k : ℕ) :
     K.walk (k + 1) = if Even k then K.g (K.walk k) else K.f (K.walk k) := rfl
 
 theorem walk_succ_even {k : ℕ} (hk : Even k) : K.walk (k + 1) = K.g (K.walk k) := by
-  rw [walk_succ, if_pos hk]
+  rw [walk_succ, ite_eq_left hk]
 
 theorem walk_succ_odd {k : ℕ} (hk : ¬ Even k) : K.walk (k + 1) = K.f (K.walk k) := by
-  rw [walk_succ, if_neg hk]
+  rw [walk_succ, ite_eq_right hk]
 
 theorem walk_succ_mem {k : ℕ} (hne : ¬ K.Exit k) :
     K.walk (k + 1) ∈ K.R := by
   unfold Exit at hne
   by_cases he : Even k
-  · rw [if_pos he, not_not] at hne
+  · rw [ite_eq_left he, not_not] at hne
     rw [walk_succ_even K he]
     exact hne
-  · rw [if_neg he, not_not] at hne
+  · rw [ite_eq_right he, not_not] at hne
     rw [walk_succ_odd K he]
     exact hne
 
@@ -202,7 +206,7 @@ theorem f_mem_visited {q : ℕ} (hq : q ∈ K.visited) (hf : K.f q ∈ K.R) : K.
   · -- the next step follows `f`
     have hne : ¬ K.Exit k := by
       unfold Exit
-      rw [if_neg he, not_not]
+      rw [ite_eq_right he, not_not]
       exact hf
     have hlt : k < K.last := lt_of_le_of_ne hk (fun h ↦ (h ▸ hne) K.exit_last)
     rw [← walk_succ_odd K he]
@@ -214,7 +218,7 @@ theorem g_mem_visited {q : ℕ} (hq : q ∈ K.visited) (hg : K.g q ∈ K.R) : K.
   by_cases he : Even k
   · have hne : ¬ K.Exit k := by
       unfold Exit
-      rw [if_pos he, not_not]
+      rw [ite_eq_left he, not_not]
       exact hg
     have hlt : k < K.last := lt_of_le_of_ne hk (fun h ↦ (h ▸ hne) K.exit_last)
     rw [← walk_succ_even K he]
@@ -235,7 +239,7 @@ theorem eq_last_of_g_exit {q : ℕ} (hq : q ∈ K.visited) (hg : K.g q ∉ K.R) 
   by_cases he : Even k
   · have hex : K.Exit k := by
       unfold Exit
-      rw [if_pos he]
+      rw [ite_eq_left he]
       exact hg
     have : K.last ≤ k := Nat.find_min' K.exists_exit hex
     have hkl : k = K.last := le_antisymm hk this
@@ -270,7 +274,7 @@ theorem eq_last_of_f_exit {q : ℕ} (hq : q ∈ K.visited) (hf : K.f q ∉ K.R) 
     exact hf hk'
   · have hex : K.Exit k := by
       unfold Exit
-      rw [if_neg he]
+      rw [ite_eq_right he]
       exact hf
     have : K.last ≤ k := Nat.find_min' K.exists_exit hex
     have hkl : k = K.last := le_antisymm hk this
@@ -300,12 +304,12 @@ theorem walk_reverse {k : ℕ} (hk : k ≤ K.last) (hodd : ¬ Even k) (hret : K.
     · have he' : Even (k - j - 1) := by
         rw [Nat.even_iff] at he hodd ⊢
         omega
-      rw [if_pos he'] at hstep
+      rw [ite_eq_left he'] at hstep
       rw [walk_succ_even K he, ← ih', hstep, K.g_g _ hmemkj1 (hstep ▸ hmemkj)]
     · have he' : ¬ Even (k - j - 1) := by
         rw [Nat.even_iff] at he hodd ⊢
         omega
-      rw [if_neg he'] at hstep
+      rw [ite_eq_right he'] at hstep
       rw [walk_succ_odd K he, ← ih', hstep, K.f_f _ hmemkj1 (hstep ▸ hmemkj)]
 
 /-- The walk never returns to its start. -/

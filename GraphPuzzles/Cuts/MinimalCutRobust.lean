@@ -1,6 +1,10 @@
-import GraphPuzzles.Bricks.BrickCharacterization
-import GraphPuzzles.Cuts.MinimalCutReduction
-import GraphPuzzles.Bricks.RobustNearBrick
+module
+
+public import GraphPuzzles.Bricks.BrickCharacterization
+public import GraphPuzzles.Cuts.MinimalCutReduction
+public import GraphPuzzles.Bricks.RobustNearBrick
+
+@[expose] public section
 
 /-!
 # Minimal separating cuts are robust

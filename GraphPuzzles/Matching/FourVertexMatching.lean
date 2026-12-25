@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Parallel.ParallelEdges
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelEdges
+
+@[expose] public section
 
 /-! Matching tools retaining the four original vertex and edge labels. -/
 

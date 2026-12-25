@@ -1,7 +1,11 @@
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
-import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
-import GraphPuzzles.Matching.Bipartite.FactorCriticalBipartite
-import GraphPuzzles.Cuts.CutWitness
+module
+
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+public import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
+public import GraphPuzzles.Matching.Bipartite.FactorCriticalBipartite
+public import GraphPuzzles.Cuts.CutWitness
+
+@[expose] public section
 
 /-!
 # Strictly separating cuts and removable edges
@@ -25,8 +29,8 @@ theorem IsBipartiteOn.contract_sourceShore {X : Finset V} {Q : Finset (Option X)
   intro e h0 h1
   have h0s := (contract_mem_sourceShore X Q hn e 0).mpr h0
   have h1s := (contract_mem_sourceShore X Q hn e 1).mpr h1
-  simpa only [d, contract_endAt, dif_pos (sourceShore_subset X Q h0s),
-    dif_pos (sourceShore_subset X Q h1s), Option.elim_some] using hc e.1 h0s h1s
+  simpa only [d, contract_endAt, dite_eq_left (sourceShore_subset X Q h0s),
+    dite_eq_left (sourceShore_subset X Q h1s), Option.elim_some] using hc e.1 h0s h1s
 
 /-- A contraction which loses matching-coveredness after restoring an edge has
 a strictly smaller cut that is still strictly separating after deletion. -/

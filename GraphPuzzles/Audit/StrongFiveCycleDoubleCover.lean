@@ -1,4 +1,8 @@
-import GraphPuzzles.Claims.StrongFiveCycleDoubleCover
+module
+
+public import GraphPuzzles.Claims.StrongFiveCycleDoubleCover
+
+@[expose] public section
 
 /-! Exact axiom guards for the strong-five paper endpoints and the numerical defect bridge. -/
 

@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCompletionCubic
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCompletionCubic
+
+@[expose] public section
 
 /-!
 # Completions transport along isomorphisms of poles
@@ -132,46 +136,46 @@ noncomputable def capFlip (e : ℕ) : Bool :=
 theorem capFv_u : capFv f hP hQ m (freshV P) =
     if preserves f hP hQ m then freshV Q else freshV Q + 1 := by
   unfold capFv
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem capFv_w : capFv f hP hQ m (freshV P + 1) =
     if preserves f hP hQ m then freshV Q + 1 else freshV Q := by
   unfold capFv
-  rw [if_neg (by omega), if_pos rfl]
+  rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem capFv_old {v : ℕ} (hv : v ∈ P.Vs) : capFv f hP hQ m v = f.fv v := by
   unfold capFv
-  rw [if_neg (fun h ↦ freshV_notMem (h ▸ hv)), if_neg (fun h ↦ freshV_succ_notMem (h ▸ hv))]
+  rw [ite_eq_right (fun h ↦ freshV_notMem (h ▸ hv)), ite_eq_right (fun h ↦ freshV_succ_notMem (h ▸ hv))]
 
 theorem capGv_u : capGv f hP hQ m (freshV Q) =
     if preserves f hP hQ m then freshV P else freshV P + 1 := by
   unfold capGv
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem capGv_w : capGv f hP hQ m (freshV Q + 1) =
     if preserves f hP hQ m then freshV P + 1 else freshV P := by
   unfold capGv
-  rw [if_neg (by omega), if_pos rfl]
+  rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem capGv_old {v : ℕ} (hv : v ∈ Q.Vs) : capGv f hP hQ m v = f.gv v := by
   unfold capGv
-  rw [if_neg (fun h ↦ freshV_notMem (h ▸ hv)), if_neg (fun h ↦ freshV_succ_notMem (h ▸ hv))]
+  rw [ite_eq_right (fun h ↦ freshV_notMem (h ▸ hv)), ite_eq_right (fun h ↦ freshV_succ_notMem (h ▸ hv))]
 
 theorem capFe_new : capFe f (freshE P) = freshE Q := by
   unfold capFe
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem capFe_old {e : ℕ} (he : e ∈ P.Es) : capFe f e = f.fe e := by
   unfold capFe
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he))]
 
 theorem capGe_new : capGe f (freshE Q) = freshE P := by
   unfold capGe
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem capGe_old {e : ℕ} (he : e ∈ Q.Es) : capGe f e = f.ge e := by
   unfold capGe
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he))]
 
 theorem outerIdx_fe {d : ℕ} (hd : d ∈ P.dangling) :
     outerIdx hQ (f.fe d) = sw (f.flip d) (outerIdx hP d) := by
@@ -253,12 +257,12 @@ noncomputable def capIso : Iso (cap hP m) (cap hQ (conjPairing f hP hQ m)) where
     rcases cap_mem_Vs_cases hP m hv with rfl | rfl | hv
     · rw [capFv_u]
       by_cases hpres : preserves f hP hQ m
-      · rw [if_pos hpres, capGv_u, if_pos hpres]
-      · rw [if_neg hpres, capGv_w, if_neg hpres]
+      · rw [ite_eq_left hpres, capGv_u, ite_eq_left hpres]
+      · rw [ite_eq_right hpres, capGv_w, ite_eq_right hpres]
     · rw [capFv_w]
       by_cases hpres : preserves f hP hQ m
-      · rw [if_pos hpres, capGv_w, if_pos hpres]
-      · rw [if_neg hpres, capGv_u, if_neg hpres]
+      · rw [ite_eq_left hpres, capGv_w, ite_eq_left hpres]
+      · rw [ite_eq_right hpres, capGv_u, ite_eq_right hpres]
     · rw [capFv_old f hP hQ m hv, capGv_old f hP hQ m (f.fv_mem v hv)]
       exact f.gv_fv v hv
   fv_gv := by
@@ -266,12 +270,12 @@ noncomputable def capIso : Iso (cap hP m) (cap hQ (conjPairing f hP hQ m)) where
     rcases cap_mem_Vs_cases hQ _ hv with rfl | rfl | hv
     · rw [capGv_u]
       by_cases hpres : preserves f hP hQ m
-      · rw [if_pos hpres, capFv_u, if_pos hpres]
-      · rw [if_neg hpres, capFv_w, if_neg hpres]
+      · rw [ite_eq_left hpres, capFv_u, ite_eq_left hpres]
+      · rw [ite_eq_right hpres, capFv_w, ite_eq_right hpres]
     · rw [capGv_w]
       by_cases hpres : preserves f hP hQ m
-      · rw [if_pos hpres, capFv_w, if_pos hpres]
-      · rw [if_neg hpres, capFv_u, if_neg hpres]
+      · rw [ite_eq_left hpres, capFv_w, ite_eq_left hpres]
+      · rw [ite_eq_right hpres, capFv_u, ite_eq_right hpres]
     · rw [capGv_old f hP hQ m hv, capFv_old f hP hQ m (f.gv_mem v hv)]
       exact f.fv_gv v hv
   fe_mem := by
@@ -322,26 +326,26 @@ noncomputable def capIso : Iso (cap hP m) (cap hQ (conjPairing f hP hQ m)) where
     rcases cap_mem_Es_cases hP m he with rfl | he
     · rw [capFe_new, cap_ends_new, cap_ends_new]
       unfold capFlip
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       by_cases hpres : preserves f hP hQ m
       · have hd : decide (¬ preserves f hP hQ m) = false := by simp [hpres]
         rw [hd]
-        simp only [sw, Bool.false_eq_true, if_false]
+        simp only [sw, Bool.false_eq_true, ite_false]
         by_cases hi : i = 0
-        · rw [if_pos hi, if_pos hi, capFv_u, if_pos hpres]
-        · rw [if_neg hi, if_neg hi, capFv_w, if_pos hpres]
+        · rw [ite_eq_left hi, ite_eq_left hi, capFv_u, ite_eq_left hpres]
+        · rw [ite_eq_right hi, ite_eq_right hi, capFv_w, ite_eq_left hpres]
       · have hd : decide (¬ preserves f hP hQ m) = true := by simp [hpres]
         rw [hd]
-        simp only [sw, if_true]
+        simp only [sw, ite_true]
         by_cases hi : i = 0
         · subst hi
-          rw [if_pos rfl, Iso.rev_zero', if_neg (by decide), capFv_u, if_neg hpres]
+          rw [ite_eq_left rfl, Iso.rev_zero', ite_eq_right (by decide), capFv_u, ite_eq_right hpres]
         · have hi1 : i = 1 := by omega
           subst hi1
-          rw [if_neg (by decide), Iso.rev_one', if_pos rfl, capFv_w, if_neg hpres]
+          rw [ite_eq_right (by decide), Iso.rev_one', ite_eq_left rfl, capFv_w, ite_eq_right hpres]
     · rw [capFe_old f he]
       unfold capFlip
-      rw [if_neg (fun h ↦ freshE_notMem (h ▸ he))]
+      rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he))]
       by_cases hi : P.ends e i ∈ P.Vs
       · rw [cap_ends_old hP m he hi, cap_ends_old hQ _ (f.fe_mem e he)
           ((f.ends_iff e he i).mp hi), capFv_old f hP hQ m hi]
@@ -369,8 +373,8 @@ noncomputable def capIso : Iso (cap hP m) (cap hQ (conjPairing f hP hQ m)) where
         · have hpres' := hpres
           unfold preserves at hpres'
           by_cases hc : e ∈ couple₁ hP m
-          · rw [if_pos hc, capFv_u, if_pos hpres, if_pos (hiff.mpr (Or.inl ⟨hpres', hc⟩))]
-          · rw [if_neg hc, capFv_w, if_pos hpres, if_neg]
+          · rw [ite_eq_left hc, capFv_u, ite_eq_left hpres, ite_eq_left (hiff.mpr (Or.inl ⟨hpres', hc⟩))]
+          · rw [ite_eq_right hc, capFv_w, ite_eq_left hpres, ite_eq_right]
             intro h
             rcases hiff.mp h with ⟨-, h⟩ | ⟨h, -⟩
             · exact hc h
@@ -378,12 +382,12 @@ noncomputable def capIso : Iso (cap hP m) (cap hQ (conjPairing f hP hQ m)) where
         · have hpres' : (couple₁ hP m).image f.fe = couple₂ hQ (conjPairing f hP hQ m) :=
             (image_couple₁ f hP hQ m).resolve_left hpres
           by_cases hc : e ∈ couple₁ hP m
-          · rw [if_pos hc, capFv_u, if_neg hpres, if_neg]
+          · rw [ite_eq_left hc, capFv_u, ite_eq_right hpres, ite_eq_right]
             intro h
             rcases hiff.mp h with ⟨h, -⟩ | ⟨-, h⟩
             · exact hpres h
             · exact h hc
-          · rw [if_neg hc, capFv_w, if_neg hpres, if_pos (hiff.mpr (Or.inr ⟨hpres', hc⟩))]
+          · rw [ite_eq_right hc, capFv_w, ite_eq_right hpres, ite_eq_left (hiff.mpr (Or.inr ⟨hpres', hc⟩))]
 
 end Cap
 
@@ -459,9 +463,9 @@ theorem joinFe_newHalf (k : Fin 4) (hk : k = 0 ∨ k = other m) :
   unfold joinFe
   rcases hk with rfl | rfl
   · rw [newHalf_zero]
-    simp only [if_true]
+    simp only [ite_true]
   · rw [newHalf_other]
-    rw [if_neg (by omega), if_pos rfl]
+    rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 theorem sw_joinFlip (k : Fin 4) (hk : k = 0 ∨ k = other m) :
     sw (joinFlip f hP hQ m (newHalf (P := P) m k).1) 0 =
@@ -469,14 +473,14 @@ theorem sw_joinFlip (k : Fin 4) (hk : k = 0 ∨ k = other m) :
   unfold joinFlip
   rcases hk with rfl | rfl
   · rw [newHalf_zero]
-    simp only [if_true]
+    simp only [ite_true]
     rcases newHalf_snd_cases (Q := Q) (conjPairing f hP hQ m) (f.bdPerm hP hQ 0) with h | h
     · rw [h]
       simp [sw]
     · rw [h]
       simp [sw]
   · rw [newHalf_other]
-    rw [if_neg (by omega), if_pos rfl]
+    rw [ite_eq_right (by omega), ite_eq_left rfl]
     rcases newHalf_snd_cases (Q := Q) (conjPairing f hP hQ m) (f.bdPerm hP hQ (other m)) with h | h
     · rw [h]
       simp [sw]
@@ -539,15 +543,15 @@ theorem join_mem_Es_cases {e : ℕ} (he : e ∈ (join hP m).Es) :
 
 theorem joinFe_old {e : ℕ} (he : e ∈ P.Es) : joinFe f hP hQ m e = f.fe e := by
   unfold joinFe
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ freshE_succ_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ freshE_succ_notMem (h ▸ he))]
 
 theorem joinGe_old {e : ℕ} (he : e ∈ Q.Es) : joinGe f hP hQ m e = f.ge e := by
   unfold joinGe
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ freshE_succ_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ freshE_succ_notMem (h ▸ he))]
 
 theorem joinFlip_old {e : ℕ} (he : e ∈ P.Es) : joinFlip f hP hQ m e = f.flip e := by
   unfold joinFlip
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ freshE_succ_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ freshE_succ_notMem (h ▸ he))]
 
 theorem fe_notMem_dangling {e : ℕ} (he : e ∈ P.Es) (hd : e ∉ P.dangling) :
     f.fe e ∉ Q.dangling := by
@@ -571,9 +575,9 @@ theorem joinGe_new (j : Fin 4) (hj : j = 0 ∨ j = other (conjPairing f hP hQ m)
   unfold joinGe
   rcases hj with rfl | rfl
   · rw [newHalf_zero]
-    simp only [if_true]
+    simp only [ite_true]
   · rw [newHalf_other]
-    rw [if_neg (by omega), if_pos rfl]
+    rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 /-- Every position lies in the couple of `0` or in the couple of `other m`. -/
 theorem exists_rep (m : Fin 3) (k₀ : Fin 4) :

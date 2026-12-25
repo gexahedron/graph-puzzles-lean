@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Fractional.FractionalMatching
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalMatching
+
+@[expose] public section
 
 /-! Rational convex combinations of perfect matching incidence vectors. -/
 
@@ -61,10 +65,10 @@ def ofFamily {I : Type*} [Fintype I] (M : I → Finset E) (w : I → ℚ)
     apply Finset.sum_eq_zero
     intro i _
     by_cases hi : M i = N
-    · rw [if_pos hi]
+    · rw [ite_eq_left hi]
       by_contra hnz
       exact hf (hi ▸ hv i hnz)
-    · exact if_neg hi
+    · exact ite_eq_right hi
   total := by
     rw [Finset.sum_comm]
     simpa using ht
@@ -84,7 +88,7 @@ def single {M : Finset E} (hM : H.IsPerfectMatching M) :
   valid N h := by
     by_cases hn : N = M
     · simpa [hn] using hM
-    · exact (h (if_neg hn)).elim
+    · exact (h (ite_eq_right hn)).elim
   total := by simp
   marginal e := by simp
 

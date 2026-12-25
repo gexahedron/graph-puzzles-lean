@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Shores.AdjacentShoreAttachments
+module
+
+public import GraphPuzzles.Cuts.Shores.AdjacentShoreAttachments
+
+@[expose] public section
 
 /-! Combining the two orientations of the adjacent-shore matching patch. -/
 

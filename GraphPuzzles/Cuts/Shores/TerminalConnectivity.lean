@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Shores.VertexDeletionConnectivity
+module
+
+public import GraphPuzzles.Cuts.Shores.VertexDeletionConnectivity
+
+@[expose] public section
 
 /-! Adjacent vertices do not separate a matching-covered graph with no nontrivial tight cut. -/
 

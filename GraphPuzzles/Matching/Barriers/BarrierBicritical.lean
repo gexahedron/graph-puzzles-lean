@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.BarrierObstruction
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierObstruction
+
+@[expose] public section
 
 /-! Bicriticality is equivalent to the absence of barriers containing two vertices. -/
 

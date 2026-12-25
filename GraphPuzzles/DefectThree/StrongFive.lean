@@ -1,8 +1,12 @@
-import GraphPuzzles.DefectThree.DefectThreeCore
-import GraphPuzzles.DefectThree.HexagonStrong
-import GraphPuzzles.CycleCovers.CoverTransportBasic
-import GraphPuzzles.Graph.Connectivity
-import GraphPuzzles.Graph.Bridgeless
+module
+
+public import GraphPuzzles.DefectThree.DefectThreeCore
+public import GraphPuzzles.DefectThree.HexagonStrong
+public import GraphPuzzles.CycleCovers.CoverTransportBasic
+public import GraphPuzzles.Graph.Connectivity
+public import GraphPuzzles.Graph.Bridgeless
+
+@[expose] public section
 
 /-! Numerical colouring defect three implies the standard component strong 5CDC.
 The optimal matching triple constructs the hexagonal exterior colouring; it is not assumed. -/

@@ -1,5 +1,9 @@
-import GraphPuzzles.Circuits.OrdinaryCircuit
-import GraphPuzzles.CycleCovers.DominatingCircuit
+module
+
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+public import GraphPuzzles.CycleCovers.DominatingCircuit
+
+@[expose] public section
 
 /-!
 # Sabidussi compatibility and the v0.4 paper

@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.DominatingCircuit
-import GraphPuzzles.CycleCovers.TJoin
+module
+
+public import GraphPuzzles.CycleCovers.DominatingCircuit
+public import GraphPuzzles.CycleCovers.TJoin
+
+@[expose] public section
 
 /-!
 # Extending an edge-colouring of the complement of a circuit to a five-cycle double cover
@@ -193,10 +197,10 @@ theorem circuitSide_spec {e : E} (he : C.IsPendant e) :
       H.endAt e (Fin.rev (C.circuitSide e)) ∉ C.vertices := by
   obtain ⟨i, hi, hrev⟩ := he
   rcases fin2_cases i with rfl | rfl
-  · simp only [circuitSide, if_pos hi]
+  · simp only [circuitSide, ite_eq_left hi]
     exact ⟨hi, hrev⟩
   · have h0 : H.endAt e 0 ∉ C.vertices := by simpa using hrev
-    simp only [circuitSide, if_neg h0]
+    simp only [circuitSide, ite_eq_right h0]
     exact ⟨hi, by simpa using h0⟩
 
 /-- The end of a pendant edge outside the circuit. -/
@@ -250,9 +254,9 @@ theorem endAt_circuitSide_mem {e : E} (h : ∃ i, H.endAt e i ∈ C.vertices) :
   obtain ⟨i, hi⟩ := h
   unfold circuitSide
   by_cases h0 : H.endAt e 0 ∈ C.vertices
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     exact h0
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     rcases fin2_cases i with rfl | rfl
     · exact absurd hi h0
     · exact hi
@@ -321,18 +325,18 @@ theorem edgeLetter_eq_of_end {e : E} (he : e ∉ C.edges) (i : Fin 2)
     C.edgeLetter e he = Sum.inl (C.hubClass ⟨H.endAt e i, hi⟩) := by
   rcases fin2_cases i with rfl | rfl
   · unfold edgeLetter
-    rw [dif_pos hi]
+    rw [dite_eq_left hi]
   · unfold edgeLetter
     by_cases h0 : H.endAt e 0 ∉ C.vertices
-    · rw [dif_pos h0]
+    · rw [dite_eq_left h0]
       exact congrArg Sum.inl C.hubClass_eq_of_edge
-    · rw [dif_neg h0, dif_pos hi]
+    · rw [dite_eq_right h0, dite_eq_left hi]
 
 omit [DecidableEq E] in
 theorem edgeLetter_eq_inr {e : E} (he : e ∉ C.edges) (hall : ∀ i, H.endAt e i ∈ C.vertices) :
     C.edgeLetter e he = Sum.inr ⟨e, he, hall⟩ := by
   unfold edgeLetter
-  rw [dif_neg (not_not.mpr (hall 0)), dif_neg (not_not.mpr (hall 1))]
+  rw [dite_eq_right (not_not.mpr (hall 0)), dite_eq_right (not_not.mpr (hall 1))]
 
 omit [DecidableEq E] in
 theorem edgeLetter_of_halfEdgeAt (v : C.Hub) (h : H.halfEdgesAt v.1) :
@@ -411,7 +415,7 @@ theorem occurrence_val_eq (p : C.tour.Pos) (o : C.tour.Occurrence (C.tour.vertex
     o.1 = p := by
   have hcard := C.occurrence_card_eq_one (C.vertexAt_mem_vertices p)
   have hle : Fintype.card (C.tour.Occurrence (C.tour.vertexAt p)) ≤ 1 := by omega
-  haveI : Subsingleton (C.tour.Occurrence (C.tour.vertexAt p)) :=
+  have : Subsingleton (C.tour.Occurrence (C.tour.vertexAt p)) :=
     ⟨Fintype.card_le_one_iff.mp hle⟩
   exact congrArg Subtype.val (Subsingleton.elim o ⟨p, rfl⟩)
 
@@ -740,11 +744,11 @@ theorem letterLift_letterAt (c : V → F₂)
       c (C.farEnd (C.boundaryHalfEdge hCubic p).1) else 0) =
       C.letterLift c hc (C.letterAt hCubic p) := by
   by_cases hp : C.IsPendant (C.boundaryHalfEdge hCubic p).1
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     unfold letterAt
     rw [C.edgeLetter_of_isPendant hp]
     rfl
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     unfold letterAt
     rw [C.edgeLetter_eq_inr _ (C.chord_of_not_isPendant hCubic hp)]
     rfl
@@ -816,7 +820,7 @@ theorem sum_boundaryColor_inl (K : C.HubClass) :
     if h : v ∉ C.vertices then (if C.hubClass ⟨v, h⟩ = K then 1 else 0) else 0
   have hc : ∀ e, C.IsInternal e → c (H.endAt e 0) = c (H.endAt e 1) := by
     intro e he
-    simp only [c, dif_pos (he 0), dif_pos (he 1)]
+    simp only [c, dite_eq_left (he 0), dite_eq_left (he 1)]
     rw [C.hubClass_eq_of_edge]
   have hlift : ∀ ℓ, C.letterLift c hc ℓ = if ℓ = Sum.inl K then 1 else 0 := by
     intro ℓ
@@ -824,8 +828,11 @@ theorem sum_boundaryColor_inl (K : C.HubClass) :
     · induction K' using Quot.ind with
       | mk v =>
           change c v.1 = _
-          simp only [c, dif_pos v.2]
-          simp [hubClass]
+          simp only [c, dite_eq_left v.2]
+          split <;> split <;> try rfl
+          all_goals rename_i h h'
+          · exact (h' (congrArg Sum.inl h)).elim
+          · exact (h (Sum.inl.inj h')).elim
     · simp
   have h := C.sum_hub_weighted_letters hCubic c hc f.color
   have hL : ∑ v : C.Hub, c v.1 • ∑ h : H.halfEdgesAt v.1, f.color h.1.1 = 0 := by
@@ -835,7 +842,7 @@ theorem sum_boundaryColor_inl (K : C.HubClass) :
       C.sum_hub_colors hCubic f v (fun x ↦ x), sum_nonzeroColor, smul_zero]
   rw [hL] at h
   simp only [hlift, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ,
-    if_true] at h
+    ite_true] at h
   exact h.symm
 
 /-- The boundary half-edge of a chord side. -/
@@ -974,7 +981,7 @@ noncomputable def rotated (e : E) : Color :=
 theorem rotated_of_not_mem {e : E} (he : e ∉ C.edges) :
     B.rotated e = rotate (B.choice (C.edgeLetter e he)) (f.color e) := by
   unfold rotated
-  rw [dif_neg he]
+  rw [dite_eq_right he]
 
 theorem rotated_ne_zero {e : E} (he : e ∉ C.edges) : B.rotated e ≠ 0 := by
   rw [B.rotated_of_not_mem he]
@@ -1035,7 +1042,7 @@ theorem sum_quadratic_incidences (ℓ : C.Letter) :
     rw [Finset.sum_boole]
     exact hcast
   rw [Fintype.sum_prod_type] at h1
-  simpa [Fin.sum_univ_two, CyclicWord.Word.incidentColor] using h1
+  simpa [Fin.sum_univ_two, CyclicWord.Word.incidentColor] using! h1
 
 theorem diff_chordPos (x : C.Chord) (i : Fin 2) :
     B.color (C.tour.prev (C.chordPos hCubic x i)) + B.color (C.chordPos hCubic x i) =
@@ -1106,13 +1113,13 @@ theorem sum_hub_target (c : V → F₂) :
   rw [sum_hub_indicator' c (C.farVertex hCubic p) (B.epsAt p)]
   congr 1
   by_cases hp : C.IsPendant (C.boundaryHalfEdge hCubic p).1
-  · rw [if_pos hp, if_neg ((C.farVertex_not_mem_iff hCubic p).mpr hp),
+  · rw [ite_eq_left hp, ite_eq_right ((C.farVertex_not_mem_iff hCubic p).mpr hp),
       C.farVertex_eq_farEnd hCubic hp]
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     have hmem : C.farVertex hCubic p ∈ C.vertices := by
       by_contra h
       exact hp ((C.farVertex_not_mem_iff hCubic p).mp h)
-    rw [if_pos hmem]
+    rw [ite_eq_left hmem]
 
 /-- The target parities are orthogonal to every function constant along internal edges. -/
 theorem target_orthogonal (c : V → F₂)
@@ -1148,7 +1155,7 @@ theorem target_orthogonal (c : V → F₂)
     rw [← B.sum_quadratic_incidences ℓ]
     apply Fintype.sum_congr
     intro o
-    rw [B.rotated_boundary, B.quadratic_pair]
+    erw [B.rotated_boundary, B.quadratic_pair]
   rw [h3, mul_zero]
 
 /-- A binary T-join inside the internal edges realizing the target parities. -/
@@ -1175,13 +1182,13 @@ noncomputable def eps (R : B.Join) (e : E) : F₂ :=
 
 theorem epsBnd_of_isInternal {e : E} (he : C.IsInternal e) : B.epsBnd e = 0 := by
   unfold epsBnd
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨_, i, hi⟩
   exact he i hi
 
 theorem epsBnd_of_mem {e : E} (he : e ∈ C.edges) : B.epsBnd e = 0 := by
   unfold epsBnd
-  rw [dif_neg]
+  rw [dite_eq_right]
   rintro ⟨h, _⟩
   exact h he
 
@@ -1198,7 +1205,7 @@ theorem eps_boundary (R : B.Join) (p : C.tour.Pos) :
   have hcond : (C.boundaryHalfEdge hCubic p).1 ∉ C.edges ∧
       ∃ i, H.endAt (C.boundaryHalfEdge hCubic p).1 i ∈ C.vertices := ⟨hne, _, hon⟩
   unfold eps epsBnd
-  rw [if_neg hnotJ, dif_pos hcond, zero_add]
+  rw [ite_eq_right hnotJ, dite_eq_left hcond, zero_add]
   by_cases hp : C.IsPendant (C.boundaryHalfEdge hCubic p).1
   · rw [C.posOf_boundary hCubic p hp hcond]
   · have hall := C.chord_of_not_isPendant hCubic hp
@@ -1252,9 +1259,9 @@ theorem sum_incidence_epsBnd (w : C.Hub) :
       if C.IsPendant e then (if C.farEnd e = w.1 then B.epsBnd e else 0) else 0 := by
     intro e
     by_cases hp : C.IsPendant e
-    · rw [if_pos hp, edgeIncidence_pendant hp w.2]
+    · rw [ite_eq_left hp, edgeIncidence_pendant hp w.2]
       by_cases hfar : C.farEnd e = w.1 <;> simp [hfar]
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       by_cases hmem : e ∈ C.edges
       · rw [B.epsBnd_of_mem hmem, mul_zero]
       · by_cases hout : ∃ i, H.endAt e i ∉ C.vertices
@@ -1271,7 +1278,7 @@ theorem sum_incidence_epsBnd (w : C.Hub) :
       else 0 := by
     intro p
     by_cases hp : C.IsPendant (C.boundaryHalfEdge hCubic p).1
-    · rw [if_pos hp, C.farVertex_eq_farEnd hCubic hp]
+    · rw [ite_eq_left hp, C.farVertex_eq_farEnd hCubic hp]
       have hcond : (C.boundaryHalfEdge hCubic p).1 ∉ C.edges ∧
           ∃ i, H.endAt (C.boundaryHalfEdge hCubic p).1 i ∈ C.vertices :=
         ⟨C.boundaryHalfEdge_not_mem hCubic p, (C.boundaryHalfEdge hCubic p).2, by
@@ -1279,14 +1286,14 @@ theorem sum_incidence_epsBnd (w : C.Hub) :
           exact C.vertexAt_mem_vertices p⟩
       have hb : B.epsBnd (C.boundaryHalfEdge hCubic p).1 = B.epsAt p := by
         unfold epsBnd
-        rw [dif_pos hcond, C.posOf_boundary hCubic p hp hcond]
+        rw [dite_eq_left hcond, C.posOf_boundary hCubic p hp hcond]
       rw [hb]
-    · rw [if_neg hp]
+    · rw [ite_eq_right hp]
       have hmem : C.farVertex hCubic p ∈ C.vertices := by
         by_contra h
         exact hp ((C.farVertex_not_mem_iff hCubic p).mp h)
       have hne : C.farVertex hCubic p ≠ w.1 := fun h ↦ w.2 (h ▸ hmem)
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
   simp_rw [hL, hR]
   exact (C.sum_pendant_positions hCubic
     (fun e ↦ if C.farEnd e = w.1 then B.epsBnd e else 0)).symm
@@ -1312,11 +1319,13 @@ noncomputable def lifted (R : B.Join) (a : Color) : Finset E :=
 
 theorem mem_lifted_circuit (R : B.Join) (a : Color) (p : C.tour.Pos) :
     (C.tour.edge p).1 ∈ B.lifted R a ↔ B.color p = a := by
-  simp [lifted, (C.tour.edge p).2]
+  rw [lifted, Finset.mem_filter]
+  simp [(C.tour.edge p).2]
 
 theorem mem_lifted_external (R : B.Join) (a : Color) {e : E} (he : e ∉ C.edges) :
     e ∈ B.lifted R a ↔ bracket a (B.rotated e) = B.eps R e := by
-  simp [lifted, he]
+  rw [lifted, Finset.mem_filter]
+  simp [he]
 
 private theorem circuit_parity (a x y : Color) (hxy : x ≠ y) :
     ((if y = a then 1 else 0) + (if x = a then 1 else 0) +
@@ -1369,10 +1378,11 @@ theorem fiveSubgraphs_cover_twice (R : B.Join) (e : E) :
     have heq : (Finset.univ.filter fun k : Option Color ↦ e ∈ (B.fiveSubgraphs R k).edges) =
         {none, some (B.color p)} := by
       ext k
+      rw [Finset.mem_filter]
       cases k with
       | none => simp [fiveSubgraphs, he]
       | some a =>
-          simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+          simp only [Finset.mem_univ, true_and, Finset.mem_insert,
             Finset.mem_singleton, fiveSubgraphs, reduceCtorEq, false_or, Option.some.injEq]
           rw [← hep, B.mem_lifted_circuit R a p]
           exact eq_comm
@@ -1382,9 +1392,12 @@ theorem fiveSubgraphs_cover_twice (R : B.Join) (e : E) :
         (Finset.univ.filter fun a : Color ↦ bracket a (B.rotated e) = B.eps R e).map
           ⟨some, Option.some_injective _⟩ := by
       ext k
+      rw [Finset.mem_filter]
       cases k with
       | none => simp [fiveSubgraphs, he]
-      | some a => simp [fiveSubgraphs, B.mem_lifted_external R a he]
+      | some a =>
+          simp [fiveSubgraphs, B.mem_lifted_external R a he]
+          erw [Finset.mem_filter, and_iff_right (Finset.mem_univ _)]
     rw [heq, Finset.card_map]
     exact card_bracket_eq (B.rotated_ne_zero he) _
 

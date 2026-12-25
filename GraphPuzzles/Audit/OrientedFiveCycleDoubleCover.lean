@@ -1,4 +1,8 @@
-import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
+module
+
+public import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
+
+@[expose] public section
 
 /-! Exact standard-axiom guards for the paper endpoints and their constructions. -/
 

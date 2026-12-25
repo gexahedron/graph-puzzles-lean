@@ -1,4 +1,8 @@
-import GraphPuzzles.Results.CycleDoubleCover
+module
+
+public import GraphPuzzles.Results.CycleDoubleCover
+
+@[expose] public section
 
 namespace GraphPuzzles.Claims
 

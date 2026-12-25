@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphCompletionCuts
-import GraphPuzzles.Factorization.FactorChain
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCompletionCuts
+public import GraphPuzzles.Factorization.FactorChain
+
+@[expose] public section
 
 /-!
 # The concrete decomposition system
@@ -51,7 +55,7 @@ theorem factorOf_eq_cap {Δ : FinGraph} {Z : Finset ℕ} (hP : (Δ.pole Z).IsPol
     (hcol : (Δ.pole Z).Colourable) (hiso : IsoWith hP m) : factorOf Δ Z = cap hP m := by
   unfold factorOf
   have h : ∃ (hP : (Δ.pole Z).IsPole4) (m : Fin 3), IsoWith hP m := ⟨hP, m, hiso⟩
-  rw [dif_pos h]
+  rw [dite_eq_left h]
   have hm : h.choose_spec.choose = m := IsoWith.unique _ hcol h.choose_spec.choose_spec hiso
   rw [hm]
 
@@ -61,9 +65,9 @@ theorem factorOf_eq_join {Δ : FinGraph} {Z : Finset ℕ} (hP : (Δ.pole Z).IsPo
   have h : ¬ ∃ (hP : (Δ.pole Z).IsPole4) (m : Fin 3), IsoWith hP m := by
     rintro ⟨hP', m', hiso⟩
     exact not_isoWith_hetWith hP hcol hiso hhet
-  rw [dif_neg h]
+  rw [dite_eq_right h]
   have h' : ∃ (hP : (Δ.pole Z).IsPole4) (m : Fin 3), HetWith hP m := ⟨hP, m, hhet⟩
-  rw [dif_pos h']
+  rw [dite_eq_left h']
   have hm : h'.choose_spec.choose = m := HetWith.unique _ hcol h'.choose_spec.choose_spec hhet
   rw [hm]
 

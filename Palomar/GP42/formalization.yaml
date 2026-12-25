@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles IV.2 — Four perfect matchings for snarks with a 2-circuit 2-factor"
+  description: >-
+    Let G be a simple connected bridgeless cubic graph of girth at least five and cyclic
+    edge-connectivity at least four, with no proper three-edge-colouring. Suppose G is not
+    isomorphic to the Petersen graph. For every spanning 2-factor consisting of two
+    circuits, the complementary perfect matching extends to a cover of all edges by four
+    perfect matchings. The minimum size of a cover is then four. Taking both circuits
+    induced gives the permutation snark corollary.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C70, 05C15]
+
+sources:
+  - title: "Graph Puzzles IV.2-preview: Four perfect matchings for snarks with a 2-circuit 2-factor"
+    authors: ["Nikolay Ulyanov"]
+    id: papers/two-circuit-four-matchings/two_circuit_four_perfect_matchings.pdf
+    type: paper
+    relationship: formalizes
+    location: "Theorem 1.1 and Corollary 1.2"
+    note: >-
+      The paper dated 6 October 2026 accompanies the original Lean proofs.
+      Its byline credits “Nikolay Ulyanov + AI-Slop”.
+  - title: "Graph Puzzles IV.2-preview: Four perfect matchings for snarks with a 2-circuit 2-factor"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.00832v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: background
+    location: "Theorem 1.1 and Corollary 1.2"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. Theorem 1.1 retains the prescribed matching. Corollary 1.2
+      treats the case of two induced circuits.
+  - title: "On 4-perfect-matching covers of cubic graphs with two adjacent odd circuits in a 2-factor"
+    authors: ["Ján Karabáš", "Edita Máčajová"]
+    id: https://arxiv.org/abs/2605.09475v3
+    type: paper
+    relationship: background
+    note: >-
+      Conjecture 3.9 motivates the statement. The proof uses the result on Hamiltonian
+      cubic three-poles.
+  - title: "On the relation between the Petersen graph and the characteristic of separating cuts of matching covered graphs"
+    authors: ["C. N. Campos", "C. L. Lucchesi"]
+    id: https://www.ic.unicamp.br/~reltech/2000/00-22.pdf
+    type: paper
+    relationship: background
+    note: >-
+      The brick theorem is formalized as a step in the reduction to three crossing edges.
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/v0.4.0
+    relationship: builds-on
+    note: >-
+      The current solution ports the four-matching development from version 0.4.0 of this
+      project and supplies a separate comparison for its main results.
+
+status:
+  scope: >-
+    The two circuits may have chords. The four matchings form an indexed family with the
+    specified complementary matching first. The exact index statement rules out every
+    smaller family.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The comparison follows the October paper and retains girth at least five and
+    non-three-edge-colourability, as in Hexagon v1. The proof includes the
+    matching-theoretic ingredients of Campos and
+    Lucchesi and of Karabáš and Máčajová.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

@@ -1,4 +1,9 @@
-import GraphPuzzles
+module
+
+public import GraphPuzzles
+
+@[expose] public section
+
 
 /-! Independent checks of the prescribed matching, exact index, permutation corollary
 and fully discharged matching-theory inputs in Graph Puzzles IV.2-preview. -/

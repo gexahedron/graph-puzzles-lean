@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Induction.NearBrickInduction
-import GraphPuzzles.Petersen.Minors.TightPetersenNeighborhood
-import GraphPuzzles.Cuts.CrossingTightCut
+module
+
+public import GraphPuzzles.Reduction.Induction.NearBrickInduction
+public import GraphPuzzles.Petersen.Minors.TightPetersenNeighborhood
+public import GraphPuzzles.Cuts.CrossingTightCut
+
+@[expose] public section
 
 /-! Section 6, Case 2: every nontrivial tight cut crosses the selected cut. -/
 

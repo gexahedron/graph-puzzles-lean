@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.GP34.Challenge",
+  "solution_module": "Palomar.GP34.Solution",
+  "theorem_names": [
+    "GraphPuzzles.EvenCycles.GP34.theorem_1_1",
+    "GraphPuzzles.EvenCycles.GP34.corollary_1_2",
+    "GraphPuzzles.EvenCycles.GP34.theorem_2_2_line_graph"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

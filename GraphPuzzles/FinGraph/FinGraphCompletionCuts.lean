@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorCuts
+module
+
+public import GraphPuzzles.Factorization.FactorCuts
+
+@[expose] public section
 
 /-!
 # Cuts and cycles inside completions
@@ -90,7 +94,7 @@ theorem dangling_idx_cases {e : ℕ} (hd : e ∈ (Γ.pole Y).dangling) :
     (innerIdx hP hd = 0 ∧ outerIdx hP e = 1) ∨ (innerIdx hP hd = 1 ∧ outerIdx hP e = 0) := by
   have h : outerIdx hP e = Fin.rev (innerIdx hP hd) := by
     unfold outerIdx
-    rw [dif_pos hd]
+    rw [dite_eq_left hd]
   have hi : innerIdx hP hd = 0 ∨ innerIdx hP hd = 1 := by omega
   rcases hi with hi | hi
   · left
@@ -111,7 +115,7 @@ theorem cap_ends_dangling {e : ℕ} (hd : e ∈ (Γ.pole Y).dangling) :
     (innerIdx_spec hP hd).2⟩
   have hout : outerIdx hP e = Fin.rev (innerIdx hP hd) := by
     unfold outerIdx
-    rw [dif_pos hd]
+    rw [dite_eq_left hd]
   rw [← hout]
   exact cap_ends_outer hP m hd
 
@@ -165,19 +169,19 @@ theorem cap_bd_insert_u (_hcl : Γ.IsClosed) (_hY : Y ⊆ Γ.Vs) {Z : Finset ℕ
       rw [Iso.rev_zero'] at h2
       rw [h1, h2]
       by_cases hc : e ∈ couple₁ hP m
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         simp only [hc, hZu, true_iff, true_or, false_or]
         tauto
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         simp only [hc, hZu, false_or, false_iff, hw, hwu]
         tauto
     · rw [hii] at h1 h2 hZu ⊢
       rw [Iso.rev_one'] at h2
       rw [h1, h2]
       by_cases hc : e ∈ couple₁ hP m
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         simp only [hc, hZu, true_iff, true_or, false_or]
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         simp only [hc, hZu, false_or, false_iff, hw, hwu]
   have key_i : ∀ (he : e ∈ (Γ.pole Y).Es), e ∉ (Γ.pole Y).dangling →
       ((¬ (((cap hP m).ends e 0 = freshV (Γ.pole Y) ∨ (cap hP m).ends e 0 ∈ Z) ↔

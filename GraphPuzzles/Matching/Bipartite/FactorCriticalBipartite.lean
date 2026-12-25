@@ -1,6 +1,10 @@
-import GraphPuzzles.Cuts.Contraction.BipartiteContraction
-import GraphPuzzles.Matching.Barriers.MaximalBarrier
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Cuts.Contraction.BipartiteContraction
+public import GraphPuzzles.Matching.Barriers.MaximalBarrier
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! A factor-critical bipartite shore contains at most one vertex. -/
 
@@ -55,7 +59,7 @@ theorem IsFactorCritical.card_le_one_of_bipartiteOn {Q : Finset V}
         _ = ∑ _v ∈ Q, p w := Finset.sum_congr rfl fun v hv ↦ (hs v hv).symm.trans he
         _ = _ := by simp
     have hcard : (Q.card : ℚ) = 1 := by
-      cases hcw : c w <;> simp only [p, hcw, Bool.false_eq_true, if_false, if_true] at he hsum <;>
+      cases hcw : c w <;> simp only [p, hcw, Bool.false_eq_true, ite_false, ite_true] at he hsum <;>
         linarith
     have hcQ : Q.card = 1 := by exact_mod_cast hcard
     omega

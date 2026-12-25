@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.BarrierCore
-import GraphPuzzles.Matching.Barriers.ComponentRetention
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierCore
+public import GraphPuzzles.Matching.Barriers.ComponentRetention
+
+@[expose] public section
 
 /-! Extend bijective matchings of a barrier core through its factor-critical components. -/
 
@@ -23,7 +27,7 @@ theorem IsBarrier.matching_remainder (hb : F.IsBarrier) {M : Finset E}
     have hh := hb.endsIn_of_matching F hM he
     have hin : e ∈ F.odd.biUnion H.dangling := by
       by_contra hn
-      rw [if_neg hn] at hh
+      rw [ite_eq_right hn] at hh
       omega
     obtain ⟨Q, hQ, heQ⟩ := Finset.mem_biUnion.mp hin
     obtain ⟨j, hj, _, _⟩ := F.exists_end_of_mem_dangling (F.mem_odd.mp hQ).1 heQ

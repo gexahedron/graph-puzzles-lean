@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.BarrierPrecedence
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierPrecedence
+
+@[expose] public section
 
 /-! Barriers of separating-cut contractions of a brick. -/
 

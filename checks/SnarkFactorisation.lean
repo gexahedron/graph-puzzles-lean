@@ -1,4 +1,9 @@
-import GraphPuzzles
+module
+
+public import GraphPuzzles
+
+@[expose] public section
+
 
 /-! The paper's main conclusions with explicit hypotheses, terminal connectivity,
 multiset multiplicities and intermediate class closure. -/

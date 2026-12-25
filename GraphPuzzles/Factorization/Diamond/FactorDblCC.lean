@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Diamond.FactorDblCommon
+module
+
+public import GraphPuzzles.Factorization.Diamond.FactorDblCommon
+
+@[expose] public section
 
 /-!
 # The double completion: cap at `W`, then cap at `X`
@@ -70,7 +74,7 @@ theorem mem_capPole_Es {e : ℕ} : e ∈ ((cap hPW mW).pole ZC).Es ↔
           rw [pole_Es, Finset.mem_union] at he
           exact he.resolve_right hbW
         have hends : ∀ j, Δ.ends e j ∈ W := (mem_edgesIn.mp heW).2
-        rw [cap_ends_eq hPW mW he, pole_ends, pole_Vs, if_pos (hends i)] at hi
+        rw [cap_ends_eq hPW mW he, pole_ends, pole_Vs, ite_eq_left (hends i)] at hi
         rw [Finset.mem_insert, Finset.mem_insert] at hi
         rcases hi with hi | hi | hi
         · exact absurd (hi ▸ hends i) huW.1
@@ -101,7 +105,7 @@ theorem mem_capPole_Es {e : ℕ} : e ∈ ((cap hPW mW).pole ZC).Es ↔
         exact ⟨he.1, fun j ↦ (Finset.mem_sdiff.mp (he.2 j)).1⟩
       refine ⟨Or.inr heW, 0, ?_⟩
       rw [cap_ends_eq hPW mW heW, pole_ends, pole_Vs,
-        if_pos (Finset.mem_sdiff.mp ((mem_edgesIn.mp he).2 0)).1]
+        ite_eq_left (Finset.mem_sdiff.mp ((mem_edgesIn.mp he).2 0)).1]
       exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem ((mem_edgesIn.mp he).2 0))
     · obtain ⟨i, hi, hi'⟩ := bd_side he
       have heΔ := bd_subset X he
@@ -119,7 +123,7 @@ theorem mem_capPole_Es {e : ℕ} : e ∈ ((cap hPW mW).pole ZC).Es ↔
           rw [pole_Es, Finset.mem_union] at heW
           exact heW.resolve_right hbW
         refine ⟨Fin.rev i, ?_⟩
-        rw [cap_ends_eq hPW mW heW, pole_ends, pole_Vs, if_pos ((mem_edgesIn.mp heWW).2 _)]
+        rw [cap_ends_eq hPW mW heW, pole_ends, pole_Vs, ite_eq_left ((mem_edgesIn.mp heWW).2 _)]
         exact Finset.mem_insert_of_mem (Finset.mem_insert_of_mem
           (Finset.mem_sdiff.mpr ⟨(mem_edgesIn.mp heWW).2 _, hi'⟩))
     · have heW : e ∈ (Δ.pole W).Es := by
@@ -225,34 +229,34 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
       fun h ↦ huW.2 (by rw [← h]; exact (Finset.mem_sdiff.mp hv).1)⟩
   -- the vertex map on the fresh vertices
   have fvX0 : dblCCfv hPW mW hQ m' uX = if fX ∈ couple₁ hQ m' then tX else tX + 1 := by
-    unfold dblCCfv; rw [if_pos rfl]
+    unfold dblCCfv; rw [ite_eq_left rfl]
   have fvX1 : dblCCfv hPW mW hQ m' (uX + 1) = if fX ∈ couple₁ hQ m' then tX + 1 else tX := by
-    unfold dblCCfv; rw [if_neg (by omega), if_pos rfl]
+    unfold dblCCfv; rw [ite_eq_right (by omega), ite_eq_left rfl]
   have fvW0 : dblCCfv hPW mW hQ m' uW = if fW ∈ couple₁ hPW mW then tW else tW + 1 := by
-    unfold dblCCfv; rw [if_neg huXW.1.symm, if_neg huXW.2.2.1.symm, if_pos rfl]
+    unfold dblCCfv; rw [ite_eq_right huXW.1.symm, ite_eq_right huXW.2.2.1.symm, ite_eq_left rfl]
   have fvW1 : dblCCfv hPW mW hQ m' (uW + 1) = if fW ∈ couple₁ hPW mW then tW + 1 else tW := by
     unfold dblCCfv
-    rw [if_neg huXW.2.1.symm, if_neg huXW.2.2.2.symm, if_neg (by omega), if_pos rfl]
+    rw [ite_eq_right huXW.2.1.symm, ite_eq_right huXW.2.2.2.symm, ite_eq_right (by omega), ite_eq_left rfl]
   have fvM : ∀ v ∈ W \ X, dblCCfv hPW mW hQ m' v = v := by
     intro v hv
     have h := huXM v hv
     unfold dblCCfv
-    rw [if_neg h.1, if_neg h.2.1, if_neg h.2.2.1, if_neg h.2.2.2]
+    rw [ite_eq_right h.1, ite_eq_right h.2.1, ite_eq_right h.2.2.1, ite_eq_right h.2.2.2]
   -- the token of a dangling edge of `X` in the second cap
   have tokX : ∀ d ∈ Δ.bd X, dblCCfv hPW mW hQ m' (if d ∈ couple₁ hQ m' then uX else uX + 1) =
       tok Δ (Δ.bd X) (Δ.bd W) (partner hPX mX) d := by
     intro d hd
     rw [← tok_eq_of_partner hQ m' hdang (partner hPX mX) hp' hneX hd]
     by_cases h : d ∈ couple₁ hQ m'
-    · rw [if_pos h, if_pos h]; exact fvX0
-    · rw [if_neg h, if_neg h]; exact fvX1
+    · rw [ite_eq_left h, ite_eq_left h]; exact fvX0
+    · rw [ite_eq_right h, ite_eq_right h]; exact fvX1
   have tokW : ∀ d ∈ Δ.bd W, dblCCfv hPW mW hQ m' (if d ∈ couple₁ hPW mW then uW else uW + 1) =
       tok Δ (Δ.bd W) (Δ.bd X) (partner hPW mW) d := by
     intro d hd
     rw [← tok_eq_of_partner hPW mW (dangling_pole W) (partner hPW mW) (fun _ _ ↦ rfl) hneW hd]
     by_cases h : d ∈ couple₁ hPW mW
-    · rw [if_pos h, if_pos h]; exact fvW0
-    · rw [if_neg h, if_neg h]; exact fvW1
+    · rw [ite_eq_left h, ite_eq_left h]; exact fvW0
+    · rw [ite_eq_right h, ite_eq_right h]; exact fvW1
   -- ends in the first cap for old edges
   have endsP : ∀ e ∈ (Δ.pole W).Es, ∀ i, (cap hPW mW).ends e i =
       if Δ.ends e i ∈ W then Δ.ends e i else (if e ∈ couple₁ hPW mW then uW else uW + 1) := by
@@ -271,7 +275,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
     rw [cap_Vs, pole_Vs, Finset.mem_insert, Finset.mem_insert, Finset.mem_insert,
       Finset.mem_insert] at hv
     rw [can_Vs, Finset.mem_union, Finset.mem_union]
-    simp only [toks, if_true]
+    simp only [toks, ite_true]
     rcases hv with rfl | rfl | rfl | rfl | hv
     · rw [fvX0]; left; right; split_ifs <;> simp
     · rw [fvX1]; left; right; split_ifs <;> simp
@@ -281,7 +285,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
   · -- surjective on vertices
     intro v hv
     rw [can_Vs, Finset.mem_union, Finset.mem_union] at hv
-    simp only [toks, if_true, Finset.mem_insert, Finset.mem_singleton] at hv
+    simp only [toks, ite_true, Finset.mem_insert, Finset.mem_singleton] at hv
     have memX0 : uX ∈ (cap hQ m').Vs := freshV_mem_cap hQ m'
     have memX1 : uX + 1 ∈ (cap hQ m').Vs := freshV_succ_mem_cap hQ m'
     have memW0 : uW ∈ (cap hQ m').Vs := mem_cap_Vs_of_old hQ m' (Finset.mem_insert_self _ _)
@@ -291,17 +295,17 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
     · exact ⟨v, mem_cap_Vs_of_old hQ m' (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hv)),
         fvM v hv⟩
     · by_cases h : fX ∈ couple₁ hQ m'
-      · exact ⟨uX, memX0, by rw [fvX0, if_pos h]⟩
-      · exact ⟨uX + 1, memX1, by rw [fvX1, if_neg h]⟩
+      · exact ⟨uX, memX0, by rw [fvX0, ite_eq_left h]⟩
+      · exact ⟨uX + 1, memX1, by rw [fvX1, ite_eq_right h]⟩
     · by_cases h : fX ∈ couple₁ hQ m'
-      · exact ⟨uX + 1, memX1, by rw [fvX1, if_pos h]⟩
-      · exact ⟨uX, memX0, by rw [fvX0, if_neg h]⟩
+      · exact ⟨uX + 1, memX1, by rw [fvX1, ite_eq_left h]⟩
+      · exact ⟨uX, memX0, by rw [fvX0, ite_eq_right h]⟩
     · by_cases h : fW ∈ couple₁ hPW mW
-      · exact ⟨uW, memW0, by rw [fvW0, if_pos h]⟩
-      · exact ⟨uW + 1, memW1, by rw [fvW1, if_neg h]⟩
+      · exact ⟨uW, memW0, by rw [fvW0, ite_eq_left h]⟩
+      · exact ⟨uW + 1, memW1, by rw [fvW1, ite_eq_right h]⟩
     · by_cases h : fW ∈ couple₁ hPW mW
-      · exact ⟨uW + 1, memW1, by rw [fvW1, if_pos h]⟩
-      · exact ⟨uW, memW0, by rw [fvW0, if_neg h]⟩
+      · exact ⟨uW + 1, memW1, by rw [fvW1, ite_eq_left h]⟩
+      · exact ⟨uW, memW0, by rw [fvW0, ite_eq_right h]⟩
   · -- injective on vertices
     intro u hu v hv huv
     rw [cap_Vs, pole_Vs, Finset.mem_insert, Finset.mem_insert, Finset.mem_insert,
@@ -310,10 +314,10 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
       first
       | rfl
       | (exfalso
-         first
-         | (have h := htokM _ hv; rw [fvM _ hv] at huv)
-         | (have h := htokM _ hu; rw [fvM _ hu] at huv)
-         | skip
+         try
+           first
+           | (have h := htokM _ hv; rw [fvM _ hv] at huv)
+           | (have h := htokM _ hu; rw [fvM _ hu] at huv)
          simp only [fvX0, fvX1, fvW0, fvW1] at huv
          split_ifs at huv <;> omega)
       | (rw [fvM _ hu, fvM _ hv] at huv; exact huv)
@@ -321,35 +325,35 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
     intro e he
     rw [cap_Es, Finset.mem_insert] at he
     rw [can_Es, Finset.mem_union, Finset.mem_union, Finset.mem_union]
-    simp only [surv, if_true]
+    simp only [surv, ite_true]
     rcases he with rfl | he
-    · unfold dblCCfe; rw [if_pos rfl]
+    · unfold dblCCfe; rw [ite_eq_left rfl]
       left; right; exact Finset.mem_insert_self _ _
     · have hne := hnXP e he
       rw [mem_capPole_Es hXW hPW mW] at he
       unfold dblCCfe
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       rcases he with rfl | he | he | he
-      · rw [if_pos rfl]; right; exact Finset.mem_insert_self _ _
-      · rw [if_neg (hnWΔ e (memM e he))]
+      · rw [ite_eq_left rfl]; right; exact Finset.mem_insert_self _ _
+      · rw [ite_eq_right (hnWΔ e (memM e he))]
         left; left; left; exact he
-      · rw [if_neg (hnWΔ e (memSX e he))]
+      · rw [ite_eq_right (hnWΔ e (memSX e he))]
         by_cases hbW : e ∈ Δ.bd W
         · left; left; right; exact Finset.mem_inter.mpr ⟨he, hbW⟩
         · left; right; exact Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨he, hbW⟩)
-      · rw [if_neg (hnWΔ e (memSW e he))]
+      · rw [ite_eq_right (hnWΔ e (memSW e he))]
         by_cases hbX : e ∈ Δ.bd X
         · left; left; right; exact Finset.mem_inter.mpr ⟨hbX, he⟩
         · right; exact Finset.mem_insert_of_mem (Finset.mem_sdiff.mpr ⟨he, hbX⟩)
   · -- surjective on edges
     intro e he
     rw [can_Es, Finset.mem_union, Finset.mem_union, Finset.mem_union] at he
-    simp only [surv, if_true, Finset.mem_insert] at he
+    simp only [surv, ite_true, Finset.mem_insert] at he
     have old : ∀ d ∈ (Δ.pole W).Es, d ∈ ((cap hPW mW).pole ZC).Es →
         dblCCfe (X := X) hPW mW d = d := by
       intro d hd hd'
       unfold dblCCfe
-      rw [if_neg (hnXP d hd'), if_neg (hnWΔ d hd)]
+      rw [ite_eq_right (hnXP d hd'), ite_eq_right (hnWΔ d hd)]
     rcases he with ((he | he) | (rfl | he)) | (rfl | he)
     · have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
         (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inl he))
@@ -358,12 +362,12 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
         (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inr (Or.inl (Finset.mem_inter.mp he).1)))
       exact ⟨e, Finset.mem_insert_of_mem hm, old e (memSX e (Finset.mem_inter.mp he).1) hm⟩
     · refine ⟨nX, Finset.mem_insert_self _ _, ?_⟩
-      unfold dblCCfe; rw [if_pos rfl]
+      unfold dblCCfe; rw [ite_eq_left rfl]
     · have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
         (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inr (Or.inl (Finset.mem_sdiff.mp he).1)))
       exact ⟨e, Finset.mem_insert_of_mem hm, old e (memSX e (Finset.mem_sdiff.mp he).1) hm⟩
     · refine ⟨nW, Finset.mem_insert_of_mem hnWmem, ?_⟩
-      unfold dblCCfe; rw [if_neg hnXW.symm, if_pos rfl]
+      unfold dblCCfe; rw [ite_eq_right hnXW.symm, ite_eq_left rfl]
     · have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
         (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inr (Or.inr (Finset.mem_sdiff.mp he).1)))
       exact ⟨e, Finset.mem_insert_of_mem hm, old e (memSW e (Finset.mem_sdiff.mp he).1) hm⟩
@@ -372,7 +376,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
     -- the value of the edge map on an old edge
     have oldE : ∀ d ∈ (cap hQ m').Es, d ≠ nX → d ≠ nW → dblCCfe (X := X) hPW mW d = d ∧ d ∈ Δ.Es := by
       intro d hd h1 h2
-      refine ⟨by unfold dblCCfe; rw [if_neg h1, if_neg h2], ?_⟩
+      refine ⟨by unfold dblCCfe; rw [ite_eq_right h1, ite_eq_right h2], ?_⟩
       rw [cap_Es, Finset.mem_insert] at hd
       rcases hd with h | hd
       · exact absurd h h1
@@ -382,9 +386,9 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
         · exact edgesIn_subset _ hd
         · exact hSXE hd
         · exact hSWE hd
-    have valX : dblCCfe (X := X) hPW mW nX = eX := by unfold dblCCfe; rw [if_pos rfl]
+    have valX : dblCCfe (X := X) hPW mW nX = eX := by unfold dblCCfe; rw [ite_eq_left rfl]
     have valW : dblCCfe (X := X) hPW mW nW = eW := by
-      unfold dblCCfe; rw [if_neg hnXW.symm, if_pos rfl]
+      unfold dblCCfe; rw [ite_eq_right hnXW.symm, ite_eq_left rfl]
     by_cases hd1 : d = nX <;> by_cases hd2 : d = nW <;> by_cases he1 : e = nX <;>
       by_cases he2 : e = nW
     all_goals first
@@ -418,7 +422,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
     · -- the new edge of the second cap
       have h0 : (cap hQ m').ends nX 0 = uX := by rw [cap_ends_new]; simp
       have h1 : (cap hQ m').ends nX 1 = uX + 1 := by rw [cap_ends_new]; simp
-      have hf : dblCCfe (X := X) hPW mW nX = eX := by unfold dblCCfe; rw [if_pos rfl]
+      have hf : dblCCfe (X := X) hPW mW nX = eX := by unfold dblCCfe; rw [ite_eq_left rfl]
       rw [hf, h0, h1, fvX0, fvX1]
       have hc : ∀ i, (can Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW) true true).ends
           eX i = if i = 0 then tX else tX + 1 := by
@@ -426,24 +430,24 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
         rw [can_ends_X _ _ _ _ _ _ _ _ (fun h ↦ tokE_notMem Δ (Δ.bd X) (Δ.bd W) hSXE _
           (hSXE (Finset.mem_inter.mp h).1) rfl) (Or.inr rfl)]
         unfold sideEnds
-        rw [if_pos rfl, if_pos rfl]
+        rw [ite_eq_left rfl, ite_eq_left rfl]
       rw [hc 0, hc 1]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       split_ifs
       · exact Or.inl ⟨rfl, rfl⟩
       · exact Or.inr ⟨rfl, rfl⟩
     · have hne := hnXP e he
       have hfe : dblCCfe (X := X) hPW mW e = if e = nW then eW else e := by
-        unfold dblCCfe; rw [if_neg hne]
+        unfold dblCCfe; rw [ite_eq_right hne]
       rw [mem_capPole_Es hXW hPW mW] at he
       rcases he with rfl | he | he | he
       · -- the new edge of the first cap
         have hm : nW ∈ ((cap hPW mW).pole ZC).Es := hnWmem
-        rw [hfe, if_pos rfl]
+        rw [hfe, ite_eq_left rfl]
         have hP0 : (cap hPW mW).ends nW 0 = uW := by rw [cap_ends_new]; simp
         have hP1 : (cap hPW mW).ends nW 1 = uW + 1 := by rw [cap_ends_new]; simp
-        rw [endsQ _ hm 0, endsQ _ hm 1, hP0, hP1, if_pos (Finset.mem_insert_self _ _),
-          if_pos (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)), fvW0, fvW1]
+        rw [endsQ _ hm 0, endsQ _ hm 1, hP0, hP1, ite_eq_left (Finset.mem_insert_self _ _),
+          ite_eq_left (Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)), fvW0, fvW1]
         have hc : ∀ i, (can Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW) true true).ends
             eW i = if i = 0 then tW else tW + 1 := by
           intro i
@@ -453,9 +457,9 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
               · exact tokE_notMem Δ (Δ.bd W) (Δ.bd X) hSWE _ (hSXE (Finset.mem_sdiff.mp h).1) rfl
               · exact hteX h.symm) (Or.inr rfl)]
           unfold sideEnds
-          rw [if_pos rfl, if_pos rfl]
+          rw [ite_eq_left rfl, ite_eq_left rfl]
         rw [hc 0, hc 1]
-        simp only [if_true, one_ne_zero, if_false]
+        simp only [ite_true, one_ne_zero, ite_false]
         split_ifs
         · exact Or.inl ⟨rfl, rfl⟩
         · exact Or.inr ⟨rfl, rfl⟩
@@ -467,13 +471,13 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
           exact ⟨he.1, fun j ↦ (Finset.mem_sdiff.mp (he.2 j)).1⟩
         have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
           (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inl he))
-        rw [hfe, if_neg (hnWΔ e heW)]
+        rw [hfe, ite_eq_right (hnWΔ e heW)]
         have hends := (mem_edgesIn.mp he).2
         have hb := edgesIn_sdiff_ends he
         have hin : ∀ i, (cap hQ m').ends e i = Δ.ends e i := by
           intro i
-          rw [endsQ _ hm, endsP _ heW, if_pos (Finset.mem_sdiff.mp (hends i)).1,
-            if_pos (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (hends i)))]
+          rw [endsQ _ hm, endsP _ heW, ite_eq_left (Finset.mem_sdiff.mp (hends i)).1,
+            ite_eq_left (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem (hends i)))]
         have hc : ∀ i, (can Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW) true true).ends
             e i = Δ.ends e i := by
           intro i
@@ -495,7 +499,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
           exact mem_edgesIn_or_bd heΔ (hXW hi)
         have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
           (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inr (Or.inl he)))
-        rw [hfe, if_neg (hnWΔ e heW)]
+        rw [hfe, ite_eq_right (hnWΔ e heW)]
         by_cases hbW : e ∈ Δ.bd W
         · -- a through edge
           have hthru : e ∈ Δ.bd X ∩ Δ.bd W := Finset.mem_inter.mpr ⟨he, hbW⟩
@@ -504,7 +508,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
           have hi'W : Δ.ends e (Fin.rev i) ∉ W := fun h ↦ hi' ((thru_ends hXW hthru _).mpr h)
           -- the end in `X` goes to the second gadget, the other end to the first
           have hA : (cap hQ m').ends e i = if e ∈ couple₁ hQ m' then uX else uX + 1 := by
-            rw [endsQ _ hm, endsP _ heW, if_pos hiW, if_neg]
+            rw [endsQ _ hm, endsP _ heW, ite_eq_left hiW, ite_eq_right]
             intro h
             rw [Finset.mem_insert, Finset.mem_insert] at h
             rcases h with h | h | h
@@ -513,7 +517,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             · exact (Finset.mem_sdiff.mp h).2 hi
           have hB : (cap hQ m').ends e (Fin.rev i) =
               if e ∈ couple₁ hPW mW then uW else uW + 1 := by
-            rw [endsQ _ hm, endsP _ heW, if_neg hi'W, if_pos]
+            rw [endsQ _ hm, endsP _ heW, ite_eq_right hi'W, ite_eq_left]
             split_ifs
             · exact Finset.mem_insert_self _ _
             · exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
@@ -521,7 +525,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             true true hthru 0
           have hc1 := can_ends_thru Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW)
             true true hthru 1
-          simp only [if_true, one_ne_zero, if_false, thruEnd] at hc0 hc1
+          simp only [ite_true, one_ne_zero, ite_false, thruEnd] at hc0 hc1
           have hi0 : i = 0 ∨ i = 1 := by omega
           rcases hi0 with rfl | rfl
           · rw [Iso.rev_zero'] at hB
@@ -538,10 +542,10 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
               else (if e ∈ couple₁ hQ m' then uX else uX + 1) := by
             intro i
             have h := sdiffX_ends hXW hsd i
-            rw [endsQ _ hm, endsP _ heW, if_pos h.1]
+            rw [endsQ _ hm, endsP _ heW, ite_eq_left h.1]
             by_cases hM : Δ.ends e i ∈ W \ X
-            · rw [if_pos hM, if_pos (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hM))]
-            · rw [if_neg hM, if_neg]
+            · rw [ite_eq_left hM, ite_eq_left (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hM))]
+            · rw [ite_eq_right hM, ite_eq_right]
               intro h'
               rw [Finset.mem_insert, Finset.mem_insert] at h'
               rcases h' with h' | h' | h'
@@ -554,14 +558,14 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             intro i
             rw [can_ends_X _ _ _ _ _ _ _ _ (fun h ↦ hbW (Finset.mem_inter.mp h).2) (Or.inl hsd)]
             unfold sideEnds
-            rw [if_pos rfl, if_neg (tokE_notMem Δ (Δ.bd X) (Δ.bd W) hSXE e heΔ)]
+            rw [ite_eq_left rfl, ite_eq_right (tokE_notMem Δ (Δ.bd X) (Δ.bd W) hSXE e heΔ)]
           have fin : ∀ i, (can Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW)
               true true).ends e i = dblCCfv hPW mW hQ m' ((cap hQ m').ends e i) := by
             intro i
             rw [hin, hc]
             by_cases hM : Δ.ends e i ∈ W \ X
-            · rw [if_pos hM, if_pos hM, fvM _ hM]
-            · rw [if_neg hM, if_neg hM, tokX e he]
+            · rw [ite_eq_left hM, ite_eq_left hM, fvM _ hM]
+            · rw [ite_eq_right hM, ite_eq_right hM, tokX e he]
           exact Or.inl ⟨fin 0, fin 1⟩
       · -- an edge of `∂W` not in `∂X`
         have heΔ := hSWE he
@@ -569,7 +573,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
           rw [pole_Es, Finset.mem_union]; exact Or.inr he
         have hm : e ∈ ((cap hPW mW).pole ZC).Es :=
           (mem_capPole_Es hXW hPW mW).mpr (Or.inr (Or.inr (Or.inr he)))
-        rw [hfe, if_neg (hnWΔ e heW)]
+        rw [hfe, ite_eq_right (hnWΔ e heW)]
         by_cases hbX : e ∈ Δ.bd X
         · -- a through edge (already handled above, but the case split repeats it)
           have hthru : e ∈ Δ.bd X ∩ Δ.bd W := Finset.mem_inter.mpr ⟨hbX, he⟩
@@ -577,7 +581,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
           have hiW : Δ.ends e i ∈ W := (thru_ends hXW hthru i).mp hi
           have hi'W : Δ.ends e (Fin.rev i) ∉ W := fun h ↦ hi' ((thru_ends hXW hthru _).mpr h)
           have hA : (cap hQ m').ends e i = if e ∈ couple₁ hQ m' then uX else uX + 1 := by
-            rw [endsQ _ hm, endsP _ heW, if_pos hiW, if_neg]
+            rw [endsQ _ hm, endsP _ heW, ite_eq_left hiW, ite_eq_right]
             intro h
             rw [Finset.mem_insert, Finset.mem_insert] at h
             rcases h with h | h | h
@@ -586,7 +590,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             · exact (Finset.mem_sdiff.mp h).2 hi
           have hB : (cap hQ m').ends e (Fin.rev i) =
               if e ∈ couple₁ hPW mW then uW else uW + 1 := by
-            rw [endsQ _ hm, endsP _ heW, if_neg hi'W, if_pos]
+            rw [endsQ _ hm, endsP _ heW, ite_eq_right hi'W, ite_eq_left]
             split_ifs
             · exact Finset.mem_insert_self _ _
             · exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
@@ -594,7 +598,7 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             true true hthru 0
           have hc1 := can_ends_thru Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW)
             true true hthru 1
-          simp only [if_true, one_ne_zero, if_false, thruEnd] at hc0 hc1
+          simp only [ite_true, one_ne_zero, ite_false, thruEnd] at hc0 hc1
           have hi0 : i = 0 ∨ i = 1 := by omega
           rcases hi0 with rfl | rfl
           · rw [Iso.rev_zero'] at hB
@@ -612,9 +616,9 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
             have h := sdiffW_ends hXW hsd i
             rw [endsQ _ hm, endsP _ heW]
             by_cases hM : Δ.ends e i ∈ W \ X
-            · rw [if_pos (h.2.mp hM), if_pos (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hM)),
-                if_pos hM]
-            · rw [if_neg (fun h' ↦ hM (h.2.mpr h')), if_neg hM, if_pos]
+            · rw [ite_eq_left (h.2.mp hM), ite_eq_left (Finset.mem_insert_of_mem (Finset.mem_insert_of_mem hM)),
+                ite_eq_left hM]
+            · rw [ite_eq_right (fun h' ↦ hM (h.2.mpr h')), ite_eq_right hM, ite_eq_left]
               split_ifs
               · exact Finset.mem_insert_self _ _
               · exact Finset.mem_insert_of_mem (Finset.mem_insert_self _ _)
@@ -627,14 +631,14 @@ theorem dblCC_iso : Nonempty (Iso (cap hQ m')
                 · exact hbX (Finset.mem_sdiff.mp h).1
                 · exact tokE_notMem Δ (Δ.bd X) (Δ.bd W) hSXE e heΔ h) (Or.inl hsd)]
             unfold sideEnds
-            rw [if_pos rfl, if_neg (tokE_notMem Δ (Δ.bd W) (Δ.bd X) hSWE e heΔ)]
+            rw [ite_eq_left rfl, ite_eq_right (tokE_notMem Δ (Δ.bd W) (Δ.bd X) hSWE e heΔ)]
           have fin : ∀ i, (can Δ (W \ X) (Δ.bd X) (Δ.bd W) (partner hPX mX) (partner hPW mW)
               true true).ends e i = dblCCfv hPW mW hQ m' ((cap hQ m').ends e i) := by
             intro i
             rw [hin, hc]
             by_cases hM : Δ.ends e i ∈ W \ X
-            · rw [if_pos hM, if_pos hM, fvM _ hM]
-            · rw [if_neg hM, if_neg hM, tokW e he]
+            · rw [ite_eq_left hM, ite_eq_left hM, fvM _ hM]
+            · rw [ite_eq_right hM, ite_eq_right hM, tokW e he]
           exact Or.inl ⟨fin 0, fin 1⟩
 
 end CC

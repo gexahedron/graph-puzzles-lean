@@ -1,6 +1,10 @@
-import GraphPuzzles.DefectThree.MatchingTripleStructure
-import GraphPuzzles.DefectThree.HexagonPairing
-import GraphPuzzles.Graph.LoopMultigraphIso
+module
+
+public import GraphPuzzles.DefectThree.MatchingTripleStructure
+public import GraphPuzzles.DefectThree.HexagonPairing
+public import GraphPuzzles.Graph.LoopMultigraphIso
+
+@[expose] public section
 
 /-!
 # Extracting the induced hexagon of a defect-three matching triple
@@ -293,10 +297,10 @@ theorem coreEdge_finish (ho : M.IsOptimal) (i : Fin 6) :
   by_cases hi : i.val % 2 = 0
   · have hflip : pairFlip i = i + 1 :=
       (show ∀ i : Fin 6, i.val % 2 = 0 → pairFlip i = i + 1 by decide) i hi
-    rw [coreEdge, departure, if_pos hi, if_pos hi, ← hflip, D.order_flip hc hu ho]
+    rw [coreEdge, departure, ite_eq_left hi, ite_eq_left hi, ← hflip, D.order_flip hc hu ho]
     simp only [vertex, pairFlip_word, side_flip]
   · have hi' : i.val % 2 = 1 := by omega
-    rw [coreEdge, departure, if_neg hi, if_neg hi, D.zero_far hc hu,
+    rw [coreEdge, departure, ite_eq_right hi, ite_eq_right hi, D.zero_far hc hu,
       D.order_next hc hu ho i hi']
 
 theorem coreEdge_mult (i : Fin 6) :
@@ -329,7 +333,7 @@ theorem single_ne_coreEdge (i j : Fin 6) :
   have hm := D.singleHalf_mult hc i
   rw [h, D.coreEdge_mult] at hm
   split_ifs at hm
-  all_goals omega
+  omega
 
 include hu in
 theorem coreEdge_range (ho : M.IsOptimal) :
@@ -375,7 +379,7 @@ noncomputable def cyclicEnds (e : E) : Fin 2 ≃ Fin 2 :=
 theorem cyclicEnds_core (ho : M.IsOptimal) (i : Fin 6) :
     D.cyclicEnds hc hu (D.coreEdge hc hu i) = Equiv.swap 0 (D.departure hc hu i) := by
   have he : ∃ j, D.coreEdge hc hu j = D.coreEdge hc hu i := ⟨i, rfl⟩
-  rw [cyclicEnds, dif_pos he]
+  rw [cyclicEnds, dite_eq_left he]
   rw [D.coreEdge_injective hc hu ho he.choose_spec]
 
 theorem cyclicEnds_off {e : E} (he : ∀ i, e ≠ D.coreEdge hc hu i) :
@@ -383,7 +387,7 @@ theorem cyclicEnds_off {e : E} (he : ∀ i, e ≠ D.coreEdge hc hu i) :
   have hn : ¬ ∃ i, D.coreEdge hc hu i = e := by
     rintro ⟨i, hi⟩
     exact he i hi.symm
-  rw [cyclicEnds, dif_neg hn]
+  rw [cyclicEnds, dite_eq_right hn]
 
 /-- The alternating core, with its edges numbered in cyclic direction. -/
 noncomputable def hexagon (ho : M.IsOptimal) (hr : M.IsRegular)

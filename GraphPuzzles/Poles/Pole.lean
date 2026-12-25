@@ -1,7 +1,11 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Ring.Parity
-import GraphPuzzles.Core.Tactics
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.Ring.Parity
+public import GraphPuzzles.Core.Tactics
+
+@[expose] public section
 
 /-!
 # Abstract Hamiltonian cubic `3`-poles
@@ -155,44 +159,44 @@ theorem next_lt {p : ℕ} (hp : p < P.n) : P.next p < P.n := by
 theorem prev_lt {p : ℕ} (hp : p < P.n) : P.prev p < P.n := by
   unfold prev
   by_cases h : p = 0
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     omega
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     omega
 
 theorem prev_next {p : ℕ} : P.prev (P.next p) = p := by
   unfold prev next
   by_cases h : p + 1 = P.n
-  · rw [if_pos h, if_pos rfl]
+  · rw [ite_eq_left h, ite_eq_left rfl]
     omega
-  · rw [if_neg h, if_neg (by omega)]
+  · rw [ite_eq_right h, ite_eq_right (by omega)]
     omega
 
 theorem next_prev {p : ℕ} (hp : p < P.n) : P.next (P.prev p) = p := by
   unfold prev next
   have := @n_pos P
   by_cases h : p = 0
-  · rw [if_pos h, if_pos (by omega)]
+  · rw [ite_eq_left h, ite_eq_left (by omega)]
     omega
-  · rw [if_neg h, if_neg (by omega)]
+  · rw [ite_eq_right h, ite_eq_right (by omega)]
     omega
 
 theorem prev_of_pos {p : ℕ} (hp : 0 < p) : P.prev p = p - 1 := by
   unfold prev
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem prev_zero : P.prev 0 = P.n - 1 := by
   unfold prev
-  rw [if_pos rfl]
+  rw [ite_eq_left rfl]
 
 theorem next_of_lt {p : ℕ} (hp : p + 1 < P.n) : P.next p = p + 1 := by
   unfold next
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 theorem next_last : P.next (P.n - 1) = 0 := by
   unfold next
   have := @n_pos P
-  rw [if_pos (by omega)]
+  rw [ite_eq_left (by omega)]
 
 theorem mem_innerSet {p : ℕ} : p ∈ P.innerSet ↔ P.Inner p := by
   unfold innerSet
@@ -398,11 +402,11 @@ def seg (c : Fin 3) (m : ℕ) : Finset (Fin 3) := if Even m then {c} else Finset
 
 theorem seg_zero (c : Fin 3) : seg c 0 = {c} := by
   unfold seg
-  rw [if_pos ⟨0, rfl⟩]
+  rw [ite_eq_left ⟨0, rfl⟩]
 
 theorem seg_of_even (c : Fin 3) {m : ℕ} (hm : Even m) : seg c m = {c} := by
   unfold seg
-  rw [if_pos hm]
+  rw [ite_eq_left hm]
 
 theorem seg_nonempty (c : Fin 3) (m : ℕ) : (seg c m).Nonempty := by
   unfold seg
@@ -416,22 +420,22 @@ theorem seg_nonempty (c : Fin 3) (m : ℕ) : (seg c m).Nonempty := by
 theorem seg_disjoint (c : Fin 3) (m : ℕ) : Disjoint (seg c m) (seg c (m + 1)) := by
   unfold seg
   by_cases hm : Even m
-  · rw [if_pos hm, if_neg (by rw [Nat.even_add_one]; exact not_not.mpr hm)]
+  · rw [ite_eq_left hm, ite_eq_right (by rw [Nat.even_add_one]; exact not_not.mpr hm)]
     rw [Finset.disjoint_singleton_left, Finset.mem_erase]
     tauto
-  · rw [if_neg hm, if_pos (Nat.even_add_one.mpr hm)]
+  · rw [ite_eq_right hm, ite_eq_left (Nat.even_add_one.mpr hm)]
     rw [Finset.disjoint_singleton_right, Finset.mem_erase]
     tauto
 
 theorem seg_union (c : Fin 3) (m : ℕ) : seg c m ∪ seg c (m + 1) = Finset.univ := by
   unfold seg
   by_cases hm : Even m
-  · rw [if_pos hm, if_neg (by rw [Nat.even_add_one]; exact not_not.mpr hm)]
+  · rw [ite_eq_left hm, ite_eq_right (by rw [Nat.even_add_one]; exact not_not.mpr hm)]
     ext i
     simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_erase, Finset.mem_univ,
       and_true, iff_true]
     tauto
-  · rw [if_neg hm, if_pos (Nat.even_add_one.mpr hm)]
+  · rw [ite_eq_right hm, ite_eq_left (Nat.even_add_one.mpr hm)]
     ext i
     simp only [Finset.mem_union, Finset.mem_singleton, Finset.mem_erase, Finset.mem_univ,
       and_true, iff_true]
@@ -451,21 +455,21 @@ variable {P}
 
 theorem threeOddLab_of_lt_s₂ {p : ℕ} (h : p < P.s₂) : P.threeOddLab p = seg 2 p := by
   unfold threeOddLab
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem threeOddLab_of_lt_s₁ {p : ℕ} (h2 : P.s₂ ≤ p) (h : p < P.s₁) :
     P.threeOddLab p = seg 0 (p - P.s₂) := by
   unfold threeOddLab
-  rw [if_neg (by omega), if_pos h]
+  rw [ite_eq_right (by omega), ite_eq_left h]
 
 theorem threeOddLab_of_le_s₁ {p : ℕ} (h : P.s₁ ≤ p) : P.threeOddLab p = seg 1 (p - P.s₁) := by
   unfold threeOddLab
   have := P.s₂_lt_s₁
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 theorem threeOddClab_of_inner {p : ℕ} (h : P.Inner p) : P.threeOddClab p = ∅ := by
   unfold threeOddClab
-  rw [if_neg (Nat.pos_iff_ne_zero.mp h.1), if_neg h.2.2.1, if_neg h.2.2.2]
+  rw [ite_eq_right (Nat.pos_iff_ne_zero.mp h.1), ite_eq_right h.2.2.1, ite_eq_right h.2.2.2]
 
 /-- Lemma 3.3: a pole with three odd segments has a proper four-cover.  The spoke at `0` gets
 colour `0`, the spoke at `s₂` colour `1`, the spoke at `s₁` colour `2`; along the segment between
@@ -524,19 +528,19 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
       rw [prev_zero, threeOddLab_of_le_s₁ (by omega),
         seg_of_even 1 (by obtain ⟨k, hk⟩ := h₂; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       decide
     · subst h
       rw [prev_of_pos hs2, threeOddLab_of_lt_s₂ (by omega),
         seg_of_even 2 (by obtain ⟨k, hk⟩ := h₀; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_left rfl]
       decide
     · subst h
       rw [prev_of_pos (by omega), threeOddLab_of_lt_s₁ (by omega) (by omega),
         seg_of_even 0 (by obtain ⟨k, hk⟩ := h₁; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_neg (by omega), if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
       decide
   disj₃ := by
     intro p hp
@@ -550,17 +554,17 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
     · subst h
       rw [threeOddLab_of_lt_s₂ hs2, seg_zero]
       unfold threeOddClab
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       decide
     · subst h
       rw [threeOddLab_of_lt_s₁ le_rfl hs1, Nat.sub_self, seg_zero]
       unfold threeOddClab
-      rw [if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_left rfl]
       decide
     · subst h
       rw [threeOddLab_of_le_s₁ le_rfl, Nat.sub_self, seg_zero]
       unfold threeOddClab
-      rw [if_neg (by omega), if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
       decide
   union := by
     intro p hp
@@ -572,7 +576,7 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
       rw [prev_zero, threeOddLab_of_le_s₁ (by omega), threeOddLab_of_lt_s₂ hs2, seg_zero,
         seg_of_even 1 (by obtain ⟨k, hk⟩ := h₂; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       decide
     rw [prev_of_pos (Nat.pos_of_ne_zero h0)]
     by_cases hlt2 : p < P.s₂
@@ -585,7 +589,7 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
       rw [threeOddLab_of_lt_s₂ (by omega), threeOddLab_of_lt_s₁ le_rfl hs1, Nat.sub_self, seg_zero,
         seg_of_even 2 (by obtain ⟨k, hk⟩ := h₀; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_left rfl]
       decide
     by_cases hlt1 : p < P.s₁
     · rw [threeOddClab_of_inner ⟨by omega, by omega, by omega, by omega⟩, Finset.union_empty,
@@ -597,7 +601,7 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
       rw [threeOddLab_of_lt_s₁ (by omega) (by omega), threeOddLab_of_le_s₁ le_rfl, Nat.sub_self,
         seg_zero, seg_of_even 0 (by obtain ⟨k, hk⟩ := h₁; exact ⟨k, by omega⟩)]
       unfold threeOddClab
-      rw [if_neg (by omega), if_neg (by omega), if_pos rfl]
+      rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left rfl]
       decide
     rw [threeOddClab_of_inner ⟨by omega, by omega, by omega, by omega⟩, Finset.union_empty,
       threeOddLab_of_le_s₁ (by omega), threeOddLab_of_le_s₁ (by omega)]
@@ -612,11 +616,11 @@ def coverOfThreeOdd (h₀ : Odd P.s₂) (h₁ : Odd (P.s₁ - P.s₂)) (h₂ : O
     have hs1 := P.s₂_lt_s₁
     unfold threeOddClab
     rcases hp with h | h | h
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rfl
-    · rw [if_neg (by omega), if_pos h]
+    · rw [ite_eq_right (by omega), ite_eq_left h]
       rfl
-    · rw [if_neg (by omega), if_neg (by omega), if_pos h]
+    · rw [ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h]
       rfl
 
 end ThreeOdd

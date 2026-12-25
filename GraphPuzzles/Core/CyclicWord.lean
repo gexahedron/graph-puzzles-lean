@@ -1,9 +1,13 @@
-import GraphPuzzles.Core.LocalPattern
-import GraphPuzzles.Core.OddBalance
-import GraphPuzzles.Core.Parity
-import Mathlib.Data.Finset.Sort
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Order.Interval.Finset.Fin
+module
+
+public import GraphPuzzles.Core.LocalPattern
+public import GraphPuzzles.Core.OddBalance
+public import GraphPuzzles.Core.Parity
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Order.Interval.Finset.Fin
+
+@[expose] public section
 
 /-!
 # The cyclic-word four-colouring lemma
@@ -78,7 +82,7 @@ private theorem orderedPairSum_succ (k : ℕ) (f : Fin (k + 1) → Color) :
   · apply Fintype.sum_congr
     intro i
     rw [Fin.sum_univ_castSucc]
-    rw [if_neg (not_lt_of_ge (Fin.castSucc_lt_last i).le)]
+    rw [ite_eq_right (not_lt_of_ge (Fin.castSucc_lt_last i).le)]
     simp
   · rw [Fin.sum_univ_castSucc]
     simp
@@ -280,7 +284,7 @@ theorem interaction_symm (P : W.Patterns) (v u : V) (cv cu : Fin 3) :
       exact Finset.sum_comm
     have hsum :
         W.interaction P v u cv cu + W.interaction P u v cu cv = 0 := by
-      simp only [interaction, if_neg hvu, if_neg (Ne.symm hvu)]
+      simp only [interaction, ite_eq_right hvu, ite_eq_right (Ne.symm hvu)]
       rw [hswap, ← Finset.sum_add_distrib]
       simp_rw [← Finset.sum_add_distrib]
       calc
@@ -303,7 +307,7 @@ theorem interaction_symm (P : W.Patterns) (v u : V) (cv cu : Fin 3) :
                 rcases lt_trichotomy j.1 i.1 with hji | heq | hij'
                 · simp [hji, not_lt_of_ge hji.le]
                 · exact (hij heq.symm).elim
-                · rw [if_neg (not_lt_of_ge hij'.le), if_pos hij', zero_add]
+                · rw [ite_eq_right (not_lt_of_ge hij'.le), ite_eq_left hij', zero_add]
                   exact bracket_comm _ _
         _ = ∑ i : W.Occurrence v,
               bracket (P.pattern v cv i) (∑ j : W.Occurrence u, P.pattern u cu j) := by
@@ -324,7 +328,7 @@ theorem sum_interaction_choices (P : W.Patterns) (v u : V) (cv : Fin 3) :
   by_cases hvu : v = u
   · subst u
     simp [interaction]
-  · simp only [interaction, if_neg hvu]
+  · simp only [interaction, ite_eq_right hvu]
     rw [Finset.sum_comm]
     apply Fintype.sum_eq_zero
     intro i
@@ -332,7 +336,7 @@ theorem sum_interaction_choices (P : W.Patterns) (v u : V) (cv : Fin 3) :
     apply Fintype.sum_eq_zero
     intro j
     by_cases hji : j.1 < i.1
-    · simp only [hji, if_pos]
+    · simp only [hji, ite_eq_left]
       calc
         (∑ cu, bracket (P.pattern v cv i) (P.pattern u cu j)) =
             bracket (P.pattern v cv i) (∑ cu, P.pattern u cu j) := sum_bracket_right _ _
@@ -481,7 +485,7 @@ theorem orderedLetterInteraction_chosen_eq_interaction (P : W.Patterns)
     W.orderedLetterInteraction (W.chosenDifference P choice) v u =
       W.interaction P v u (choice v) (choice u) := by
   unfold orderedLetterInteraction interaction
-  rw [if_neg hvu]
+  rw [ite_eq_right hvu]
   apply Fintype.sum_congr
   intro i
   apply Fintype.sum_congr

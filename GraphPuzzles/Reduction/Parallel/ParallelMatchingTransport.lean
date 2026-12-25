@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Parallel.ParallelReduction
-import GraphPuzzles.Matching.MatchingOnRestriction
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelReduction
+public import GraphPuzzles.Matching.MatchingOnRestriction
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+
+@[expose] public section
 
 /-! Lifting matchings through the identification of parallel edge labels. -/
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.TightCutRestriction
-import GraphPuzzles.Cuts.Contraction.ContractionIso
+module
+
+public import GraphPuzzles.Cuts.TightCutRestriction
+public import GraphPuzzles.Cuts.Contraction.ContractionIso
+
+@[expose] public section
 
 /-! Spanning edge deletion, its contractions, and matching transport. -/
 

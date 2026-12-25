@@ -1,4 +1,8 @@
-import GraphPuzzles.Circuits.OrdinaryCircuit
+module
+
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+
+@[expose] public section
 
 /-!
 # Relabelling endpoint multigraphs

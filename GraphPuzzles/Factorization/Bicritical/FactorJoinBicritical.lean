@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Bicritical.FactorJoinTransfer
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorJoinTransfer
+
+@[expose] public section
 
 /-!
 # The join factor of a bicritical snark is bicritical

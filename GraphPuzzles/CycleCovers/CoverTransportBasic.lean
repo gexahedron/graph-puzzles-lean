@@ -1,6 +1,10 @@
-import GraphPuzzles.CycleCovers.StrongProperties
-import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
-import GraphPuzzles.Graph.LoopMultigraphIso
+module
+
+public import GraphPuzzles.CycleCovers.StrongProperties
+public import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+public import GraphPuzzles.Graph.LoopMultigraphIso
+
+@[expose] public section
 
 /-! Covers are invariant under vertex and edge relabelling and independent endpoint reversals. -/
 

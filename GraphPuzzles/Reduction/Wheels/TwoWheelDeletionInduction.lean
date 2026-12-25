@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenMatchingBoundary
-import GraphPuzzles.Reduction.Wheels.TwoWheelNoncubic
-import GraphPuzzles.Reduction.Induction.DeletedSeparatingCut
+module
+
+public import GraphPuzzles.Petersen.PetersenMatchingBoundary
+public import GraphPuzzles.Reduction.Wheels.TwoWheelNoncubic
+public import GraphPuzzles.Reduction.Induction.DeletedSeparatingCut
+
+@[expose] public section
 
 /-! The induction step after deleting a spoke from a perfect-matching cut. -/
 

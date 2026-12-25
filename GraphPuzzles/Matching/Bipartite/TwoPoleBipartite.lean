@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.SeparatingCutLift
-import GraphPuzzles.Cuts.CutOrder
+module
+
+public import GraphPuzzles.Cuts.SeparatingCutLift
+public import GraphPuzzles.Cuts.CutOrder
+
+@[expose] public section
 
 /-! Bipartite two-pole contractions control the two original matching crossing counts. -/
 

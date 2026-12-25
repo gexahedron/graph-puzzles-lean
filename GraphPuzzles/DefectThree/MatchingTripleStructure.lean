@@ -1,4 +1,8 @@
-import GraphPuzzles.DefectThree.HexagonMatching
+module
+
+public import GraphPuzzles.DefectThree.HexagonMatching
+
+@[expose] public section
 
 /-!
 # Local structure of optimal matching triples
@@ -100,7 +104,7 @@ theorem colourable_of_disjoint_matchings (hc : ∀ v, H.degree v = 3)
     (if y.1.1 ∈ P then 0 else if y.1.1 ∈ Q then 1 else 2) at heq'
   by_cases hxP : x.1.1 ∈ P <;> by_cases hyP : y.1.1 ∈ P <;>
     by_cases hxQ : x.1.1 ∈ Q <;> by_cases hyQ : y.1.1 ∈ Q <;>
-    simp only [hxP, hyP, hxQ, hyQ, if_true, if_false] at heq'
+    simp only [hxP, hyP, hxQ, hyQ, ite_true, ite_false] at heq'
   all_goals first
     | exact hP.half_unique x y hxP hyP
     | exact hQ.half_unique x y hxQ hyQ

@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.DoubletonBipartite
+module
+
+public import GraphPuzzles.Reduction.Removable.DoubletonBipartite
+
+@[expose] public section
 
 /-! The removable-doubleton case of the Campos--Lucchesi proof. -/
 

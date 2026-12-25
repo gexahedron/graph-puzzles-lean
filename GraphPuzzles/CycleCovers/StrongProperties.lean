@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.DominatingCircuit
+module
+
+public import GraphPuzzles.CycleCovers.DominatingCircuit
+
+@[expose] public section
 
 /-! Strong covers prescribe a circuit as a component. Entire-layer containment is separate.
 Empty indexed layers are permitted, so the layer count is an upper bound. -/

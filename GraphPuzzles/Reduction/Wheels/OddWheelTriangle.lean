@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
-import GraphPuzzles.Matching.FourVertexMatching
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelRemovability
+public import GraphPuzzles.Matching.FourVertexMatching
+
+@[expose] public section
 
 /-! The opposite removable doubleton of an un-paralleled spoke in a triangular wheel. -/
 

@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingReachability
+module
+
+public import GraphPuzzles.Matching.MatchingReachability
+
+@[expose] public section
 
 /-! Pairing an alternating path up to its first return to a closed shore. -/
 
@@ -24,12 +28,12 @@ theorem matchingOn_prefix_of_closed_shore {X Y S : Finset V} {M N : Finset E}
   induction l using List.twoStepInduction with
   | nil => exact ⟨∅, by simp [IsPerfectMatchingOn], Finset.empty_subset _⟩
   | singleton a =>
-    obtain ⟨e, he, hea⟩ := hc.rel_head
+    obtain ⟨e, he, hea⟩ := hc.rel
     have heM : e ∈ M := (Finset.mem_union.mp he).resolve_right fun heN ↦
       hfirst a (by simp) t (by simp) ⟨e, heN, hea⟩
     exact (hout a (by simp) ((hclosed a t ⟨e, heM, hea⟩).mpr ht)).elim
   | cons_cons a b l ih =>
-    obtain ⟨e, he, heab⟩ := hc.rel_head
+    obtain ⟨e, he, heab⟩ := hc.rel
     have heM : e ∈ M := (Finset.mem_union.mp he).resolve_right fun heN ↦
       hfirst a (by simp) b (by simp) ⟨e, heN, heab⟩
     have hna := List.nodup_cons.mp hn

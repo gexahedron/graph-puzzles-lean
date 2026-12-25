@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.PetersenBoundaryFibers
+module
+
+public import GraphPuzzles.Petersen.PetersenBoundaryFibers
+
+@[expose] public section
 
 /-! Adjacency lifting for the canonical Petersen fiber names. -/
 

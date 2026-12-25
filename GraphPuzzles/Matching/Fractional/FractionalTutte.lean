@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Fractional.FractionalMatching
-import GraphPuzzles.Matching.MatchingSubgraph
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalMatching
+public import GraphPuzzles.Matching.MatchingSubgraph
+
+@[expose] public section
 
 /-!
 # Tutte's theorem for the support of a fractional perfect matching

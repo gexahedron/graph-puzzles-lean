@@ -1,4 +1,8 @@
-import GraphPuzzles.Results.Sabidussi
+module
+
+public import GraphPuzzles.Results.Sabidussi
+
+@[expose] public section
 
 namespace GraphPuzzles.Claims
 

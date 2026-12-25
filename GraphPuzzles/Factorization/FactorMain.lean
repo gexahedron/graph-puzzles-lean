@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorQuasi
+module
+
+public import GraphPuzzles.Factorization.FactorQuasi
+
+@[expose] public section
 
 /-!
 # Unique factorisation for a good class (Chladný–Škoviera, Theorem C)

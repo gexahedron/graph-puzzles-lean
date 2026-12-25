@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Shores.VertexDeletionConnectivity
+module
+
+public import GraphPuzzles.Cuts.Shores.VertexDeletionConnectivity
+
+@[expose] public section
 
 /-! An adjacent pair whose deletion preserves connectivity in a matching-covered graph. -/
 

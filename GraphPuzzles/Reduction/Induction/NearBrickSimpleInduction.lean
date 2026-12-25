@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Parallel.ParallelInduction
-import GraphPuzzles.Reduction.Induction.NearBrickCrossingInduction
-import GraphPuzzles.Petersen.PetersenCutConclusion
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelInduction
+public import GraphPuzzles.Reduction.Induction.NearBrickCrossingInduction
+public import GraphPuzzles.Petersen.PetersenCutConclusion
+
+@[expose] public section
 
 /-! Reduction of the main induction to simple non-Petersen bricks. -/
 
@@ -22,7 +26,7 @@ theorem nearBrickCutTheorem_of_simple_brick_step
       H.inductionSize = n → H.IsNearBrick → ∀ X,
       H.IsSeparatingCut X → H.NearBrickCutConclusion X := by
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro V E _ _ _ _ H heq hn X hs
       have hIH : NearBrickCutInductionHypothesis.{u, v} H.inductionSize := by
         intro W F _ _ _ _ K hlt hK Y hY

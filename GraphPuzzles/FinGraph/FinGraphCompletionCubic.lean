@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCompletion
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCompletion
+
+@[expose] public section
 
 /-!
 # Completions of cubic `4`-poles are cubic
@@ -136,7 +140,7 @@ theorem cap_halfEdges_u :
     · rw [Prod.mk.injEq] at h
       obtain ⟨rfl, rfl⟩ := h
       have hdd := couple₁_subset_dangling hP m hd
-      exact ⟨Or.inr (mem_dangling.mp hdd).1, by rw [cap_ends_outer hP m hdd, if_pos hd]⟩
+      exact ⟨Or.inr (mem_dangling.mp hdd).1, by rw [cap_ends_outer hP m hdd, ite_eq_left hd]⟩
 
 theorem cap_halfEdges_w :
     (cap hP m).halfEdgesIn (cap hP m).Es (freshV P + 1) =
@@ -172,7 +176,7 @@ theorem cap_halfEdges_w :
       obtain ⟨rfl, rfl⟩ := h
       have hdd := couple₂_subset_dangling hP m hd
       have hc : d ∉ couple₁ hP m := (mem_couple₂_iff hP m hdd).mp hd
-      exact ⟨Or.inr (mem_dangling.mp hdd).1, by rw [cap_ends_outer hP m hdd, if_neg hc]⟩
+      exact ⟨Or.inr (mem_dangling.mp hdd).1, by rw [cap_ends_outer hP m hdd, ite_eq_right hc]⟩
 
 theorem card_couple_image (C : Finset ℕ) :
     (C.image fun d ↦ (d, outerIdx hP d)).card = C.card :=
@@ -228,16 +232,16 @@ theorem newHalf_zero : newHalf (P := P) m 0 = (freshE P, 0) := by simp [newHalf]
 
 theorem newHalf_pairing_zero : newHalf (P := P) m (pairing m 0) = (freshE P, 1) := by
   unfold newHalf
-  rw [if_neg (pairing_ne m 0), if_pos rfl]
+  rw [ite_eq_right (pairing_ne m 0), ite_eq_left rfl]
 
 theorem newHalf_other : newHalf (P := P) m (other m) = (freshE P + 1, 0) := by
   unfold newHalf
-  rw [if_neg (other_ne_zero m), if_neg (other_ne_pairing_zero m), if_pos rfl]
+  rw [ite_eq_right (other_ne_zero m), ite_eq_right (other_ne_pairing_zero m), ite_eq_left rfl]
 
 theorem newHalf_pairing_other : newHalf (P := P) m (pairing m (other m)) = (freshE P + 1, 1) := by
   unfold newHalf
-  rw [if_neg (pairing_other_ne_zero m), if_neg (pairing_other_ne_pairing_zero m),
-    if_neg (pairing_ne m _)]
+  rw [ite_eq_right (pairing_other_ne_zero m), ite_eq_right (pairing_other_ne_pairing_zero m),
+    ite_eq_right (pairing_ne m _)]
 
 theorem newHalf_injective : Function.Injective (newHalf (P := P) m) := by
   intro k k' h
@@ -284,7 +288,7 @@ theorem join_halfEdges_new (v : ℕ) :
         · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           simpa using hend
         · rw [newHalf_zero]
-      · rw [if_neg hi] at hend
+      · rw [ite_eq_right hi] at hend
         refine ⟨pairing m 0, ?_, ?_⟩
         · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           exact hend
@@ -299,7 +303,7 @@ theorem join_halfEdges_new (v : ℕ) :
         · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           simpa using hend
         · rw [newHalf_other]
-      · rw [if_neg hi] at hend
+      · rw [ite_eq_right hi] at hend
         refine ⟨pairing m (other m), ?_, ?_⟩
         · simp only [Finset.mem_filter, Finset.mem_univ, true_and]
           exact hend

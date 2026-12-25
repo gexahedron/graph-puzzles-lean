@@ -1,5 +1,9 @@
-import GraphPuzzles.Graph.Bridgeless
-import GraphPuzzles.CycleCovers.DominatingCircuit
+module
+
+public import GraphPuzzles.Graph.Bridgeless
+public import GraphPuzzles.CycleCovers.DominatingCircuit
+
+@[expose] public section
 
 /-!
 # The cycle double cover theorem in the book's graph model

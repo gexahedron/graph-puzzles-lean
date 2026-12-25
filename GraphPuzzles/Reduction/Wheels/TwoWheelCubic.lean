@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelCutDeletion
+
+@[expose] public section
 
 /-! The cubic structure once the cut between two wheels is itself a matching. -/
 

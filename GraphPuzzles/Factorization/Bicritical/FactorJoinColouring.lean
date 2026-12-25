@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Bicritical.FactorJoinTransfer
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorJoinTransfer
+
+@[expose] public section
 
 /-!
 # Colourings of poles of a join
@@ -21,15 +25,15 @@ def joinCol (P : FinGraph) (c : ℕ → Color) (γ₁ γ₂ : Color) (e : ℕ) :
 theorem joinCol_old {P : FinGraph} {c : ℕ → Color} {γ₁ γ₂ : Color} {e : ℕ} (he : e ∈ P.Es) :
     joinCol P c γ₁ γ₂ e = c e := by
   unfold joinCol
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he)), if_neg (fun h ↦ freshE_succ_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he)), ite_eq_right (fun h ↦ freshE_succ_notMem (h ▸ he))]
 
 theorem joinCol_new₁ (P : FinGraph) (c : ℕ → Color) (γ₁ γ₂ : Color) :
     joinCol P c γ₁ γ₂ (freshE P) = γ₁ := by
-  unfold joinCol; rw [if_pos rfl]
+  unfold joinCol; rw [ite_eq_left rfl]
 
 theorem joinCol_new₂ (P : FinGraph) (c : ℕ → Color) (γ₁ γ₂ : Color) :
     joinCol P c γ₁ γ₂ (freshE P + 1) = γ₂ := by
-  unfold joinCol; rw [if_neg (by omega), if_pos rfl]
+  unfold joinCol; rw [ite_eq_right (by omega), ite_eq_left rfl]
 
 variable {Δ : FinGraph} {Y W : Finset ℕ} (hPYc : (Δ.pole (Δ.Vs \ Y)).IsPole4) (m : Fin 3)
 
@@ -69,7 +73,7 @@ theorem join_colouring {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) {Z :
     rw [mem_halfEdgesIn] at hh
     obtain ⟨he, hend⟩ := hh
     by_cases hnew : h.1 = freshE P ∨ h.1 = freshE P + 1
-    · simp only [φ, hnew, if_true]
+    · simp only [φ, hnew, ite_true]
       have hjoin : (join hPYc m).ends h.1 h.2 = innerEnd hPYc (bdEmb hPYc (newPos P m h)) := by
         conv_lhs => rw [← newHalf_newPos m h hnew]
         exact join_ends_newHalf hPYc m _
@@ -95,7 +99,7 @@ theorem join_colouring {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) {Z :
         · rw [joinCol_new₂]
           exact (hc₂ _ (Or.inr (by simp [newPos])) (by simpa using hin ▸ hv)
             (by simpa using hin ▸ hvW)).symm
-    · simp only [φ, hnew, if_false]
+    · simp only [φ, hnew, ite_false]
       have heP := hold _ he hnew
       refine ⟨?_, ?_⟩
       · rw [mem_halfEdgesIn]
@@ -107,18 +111,18 @@ theorem join_colouring {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) {Z :
     rw [mem_halfEdgesIn] at h₁m h₂m
     by_cases hn₁ : e₁ = freshE P ∨ e₁ = freshE P + 1 <;>
       by_cases hn₂ : e₂ = freshE P ∨ e₂ = freshE P + 1
-    · simp only [φ, hn₁, hn₂, if_true, Prod.mk.injEq] at heq
+    · simp only [φ, hn₁, hn₂, ite_true, Prod.mk.injEq] at heq
       have hk := bdEmb_injective hPYc heq.1
       have h1 := newHalf_newPos (P := P) m (e₁, i₁) hn₁
       have h2 := newHalf_newPos (P := P) m (e₂, i₂) hn₂
       rw [← h1, ← h2, hk]
     · exfalso
-      simp only [φ, hn₁, hn₂, if_true, if_false, Prod.mk.injEq] at heq
+      simp only [φ, hn₁, hn₂, ite_true, ite_false, Prod.mk.injEq] at heq
       have := (Finset.mem_sdiff.mp (hold e₂ h₂m.1 hn₂)).2
       rw [← heq.1] at this
       exact this (bdEmb_mem hPYc _)
     · exfalso
-      simp only [φ, hn₁, hn₂, if_true, if_false, Prod.mk.injEq] at heq
+      simp only [φ, hn₁, hn₂, ite_true, ite_false, Prod.mk.injEq] at heq
       have := (Finset.mem_sdiff.mp (hold e₁ h₁m.1 hn₁)).2
       rw [heq.1] at this
       exact this (bdEmb_mem hPYc _)

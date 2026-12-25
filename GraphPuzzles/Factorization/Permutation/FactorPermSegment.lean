@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermCut
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermCut
+
+@[expose] public section
 
 /-!
 # Rim segments of a cycle-separating `4`-cut
@@ -74,29 +78,29 @@ theorem IsPermGraph.isColouring_of_rims {Y : Finset ℕ} {c₁ c₂ : ℕ → Fi
         · exact Or.inr (Or.inr h')
     rcases hclass f h₁m.1 i h₁m.2 with hf | hf | hf <;>
       rcases hclass g h₂m.1 j h₂m.2 with hg | hg | hg
-    · rw [if_pos hf, if_pos hg] at heq
+    · rw [ite_eq_left hf, ite_eq_left hg] at heq
       exact rim R₁ c₁ V₁ hP.ham₁ hc₁ hf hg heq
     · exfalso
       have hv₁ : v ∈ V₁ := by rw [← h₁m.2]; exact (mem_edgesIn.mp (hP.ham₁.subset hf)).2 i
       have hv₂ : v ∈ V₂ := by rw [← h₂m.2]; exact (mem_edgesIn.mp (hP.ham₂.subset hg)).2 j
       exact Finset.disjoint_left.mp hP.disj hv₁ hv₂
     · exfalso
-      rw [if_pos hf, if_neg (hspoke g hg).1, if_neg (hspoke g hg).2] at heq
+      rw [ite_eq_left hf, ite_eq_right (hspoke g hg).1, ite_eq_right (hspoke g hg).2] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       have hv₁ : v ∈ V₁ := by rw [← h₂m.2]; exact (mem_edgesIn.mp (hP.ham₁.subset hg)).2 j
       have hv₂ : v ∈ V₂ := by rw [← h₁m.2]; exact (mem_edgesIn.mp (hP.ham₂.subset hf)).2 i
       exact Finset.disjoint_left.mp hP.disj hv₁ hv₂
-    · rw [if_neg (fun h ↦ h12 f h hf), if_pos hf, if_neg (fun h ↦ h12 g h hg), if_pos hg] at heq
+    · rw [ite_eq_right (fun h ↦ h12 f h hf), ite_eq_left hf, ite_eq_right (fun h ↦ h12 g h hg), ite_eq_left hg] at heq
       exact rim R₂ c₂ V₂ hP.ham₂ hc₂ hf hg heq
     · exfalso
-      rw [if_neg (fun h ↦ h12 f h hf), if_pos hf, if_neg (hspoke g hg).1, if_neg (hspoke g hg).2] at heq
+      rw [ite_eq_right (fun h ↦ h12 f h hf), ite_eq_left hf, ite_eq_right (hspoke g hg).1, ite_eq_right (hspoke g hg).2] at heq
       exact twoColor_ne_third _ heq
     · exfalso
-      rw [if_neg (hspoke f hf).1, if_neg (hspoke f hf).2, if_pos hg] at heq
+      rw [ite_eq_right (hspoke f hf).1, ite_eq_right (hspoke f hf).2, ite_eq_left hg] at heq
       exact twoColor_ne_third _ heq.symm
     · exfalso
-      rw [if_neg (hspoke f hf).1, if_neg (hspoke f hf).2, if_neg (fun h ↦ h12 g h hg), if_pos hg] at heq
+      rw [ite_eq_right (hspoke f hf).1, ite_eq_right (hspoke f hf).2, ite_eq_right (fun h ↦ h12 g h hg), ite_eq_left hg] at heq
       exact twoColor_ne_third _ heq.symm
     · have := hP.spoke_unique hvV hf hg h₁m.2 h₂m.2
       subst this
@@ -143,13 +147,13 @@ theorem IsPermGraph.endsIn_inter_of_spoke {Y : Finset ℕ} {e : ℕ} (he : e ∈
   by_cases ha : Γ.ends e 0 ∈ V₁
   · have hb : Γ.ends e 1 ∉ V₁ := fun hb ↦ he.2 ⟨fun _ ↦ hb, fun _ ↦ ha⟩
     have hb₂ : Γ.ends e 1 ∈ V₂ := (hV 1).resolve_left hb
-    rw [if_pos ⟨h0, ha⟩, if_neg (fun h ↦ hb h.2), if_neg (fun h ↦ hd 0 ha h.2), if_pos ⟨h1, hb₂⟩]
+    rw [ite_eq_left ⟨h0, ha⟩, ite_eq_right (fun h ↦ hb h.2), ite_eq_right (fun h ↦ hd 0 ha h.2), ite_eq_left ⟨h1, hb₂⟩]
     exact ⟨rfl, rfl⟩
   · have hb : Γ.ends e 1 ∈ V₁ := by
       by_contra hb
       exact he.2 ⟨fun h ↦ absurd h ha, fun h ↦ absurd h hb⟩
     have ha₂ : Γ.ends e 0 ∈ V₂ := (hV 0).resolve_left ha
-    rw [if_neg (fun h ↦ ha h.2), if_pos ⟨h1, hb⟩, if_pos ⟨h0, ha₂⟩, if_neg (fun h ↦ hd 1 hb h.2)]
+    rw [ite_eq_right (fun h ↦ ha h.2), ite_eq_left ⟨h1, hb⟩, ite_eq_left ⟨h0, ha₂⟩, ite_eq_right (fun h ↦ hd 1 hb h.2)]
     exact ⟨rfl, rfl⟩
 
 /-- **The two rim segments of a shore have the same number of vertices.** -/

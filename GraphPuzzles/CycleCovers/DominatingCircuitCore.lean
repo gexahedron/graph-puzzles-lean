@@ -1,6 +1,10 @@
-import GraphPuzzles.Core.CyclicWord
-import GraphPuzzles.Graph.LoopMultigraph
-import GraphPuzzles.Circuits.OrdinaryCircuit
+module
+
+public import GraphPuzzles.Core.CyclicWord
+public import GraphPuzzles.Graph.LoopMultigraph
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+
+@[expose] public section
 
 /-!
 # The normal-form lift behind the dominating-circuit corollary
@@ -768,8 +772,10 @@ theorem fiveSubgraphs_cover_twice (e : M.Edge) :
                 | none => False
                 | some z => C.color (M.word.prev p) = z ∨ C.color p = z := by
             ext k
-            cases k <;> simp [fiveSubgraphs, circuitSubgraph, liftedSubgraph,
-              liftedEdges, circuitEdges, UsesColor, p]
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+            cases k with
+            | none => exact iff_false_intro (M.chordEdge_not_mem_circuitEdges c)
+            | some z => exact M.chordEdge_mem_liftedEdges_iff C c z
           rw [heq]
           exact card_option_two_colors (C.color (M.word.prev p)) (C.color p) hne
       | inr hj =>
@@ -783,8 +789,10 @@ theorem fiveSubgraphs_cover_twice (e : M.Edge) :
                 | none => False
                 | some z => C.color (M.word.prev p) = z ∨ C.color p = z := by
             ext k
-            cases k <;> simp [fiveSubgraphs, circuitSubgraph, liftedSubgraph,
-              liftedEdges, circuitEdges, UsesColor, p]
+            simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+            cases k with
+            | none => exact iff_false_intro (M.spokeEdge_not_mem_circuitEdges h j)
+            | some z => exact M.spokeEdge_mem_liftedEdges_iff C h j z
           rw [heq]
           exact card_option_two_colors (C.color (M.word.prev p)) (C.color p) hne
 

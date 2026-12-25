@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Wheels.CubicTwoWheelReduction
-import GraphPuzzles.Reduction.Wheels.TwoWheelBicontraction
-import GraphPuzzles.Reduction.Wheels.PentagonalPairTransport
+module
+
+public import GraphPuzzles.Reduction.Wheels.CubicTwoWheelReduction
+public import GraphPuzzles.Reduction.Wheels.TwoWheelBicontraction
+public import GraphPuzzles.Reduction.Wheels.PentagonalPairTransport
+
+@[expose] public section
 
 /-!
 # The Campos–Lucchesi theorem

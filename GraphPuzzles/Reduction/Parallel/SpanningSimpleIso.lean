@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Parallel.ParallelReduction
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelReduction
+
+@[expose] public section
 
 /-! An incidence embedding of a simple graph with the same edge count is an isomorphism. -/
 

@@ -1,10 +1,14 @@
-import GraphPuzzles.Core.Color
-import GraphPuzzles.Graph.Model
-import Mathlib.Data.Fin.Rev
-import Mathlib.Logic.Equiv.Fin.Rotate
-import Mathlib.Data.Finset.Card
-import Mathlib.Data.Finite.Set
-import Mathlib.Data.Fintype.Sets
+module
+
+public import GraphPuzzles.Core.Color
+public import GraphPuzzles.Graph.Model
+public import Mathlib.Data.Fin.Rev
+public import Mathlib.Logic.Equiv.Fin.Rotate
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Basic.Finite.Set
+public import Mathlib.Data.Fintype.Sets
+
+@[expose] public section
 
 /-!
 # Finite endpoint multigraphs with loops

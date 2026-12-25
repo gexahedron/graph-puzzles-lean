@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphCycleCut
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycleCut
+
+@[expose] public section
 
 /-!
 # Alternating chains of cut edges

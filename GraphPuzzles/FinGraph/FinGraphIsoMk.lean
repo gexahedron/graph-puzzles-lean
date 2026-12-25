@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphIso
+module
+
+public import GraphPuzzles.FinGraph.FinGraphIso
+
+@[expose] public section
 
 /-!
 # Isomorphisms of closed graphs from forward maps
@@ -31,33 +35,33 @@ noncomputable def mk' (hcl₁ : Γ₁.IsClosed) (fv fe : ℕ → ℕ) (flip : �
   gv_mem := by
     intro v hv
     have h := hVsurj v hv
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec.1
   gv_fv := by
     intro v hv
     have h : ∃ u ∈ Γ₁.Vs, fv u = fv v := ⟨v, hv, rfl⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact hVinj _ h.choose_spec.1 _ hv h.choose_spec.2
   fv_gv := by
     intro v hv
     have h := hVsurj v hv
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec.2
   fe_mem := hE
   ge_mem := by
     intro e he
     have h := hEsurj e he
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec.1
   ge_fe := by
     intro e he
     have h : ∃ d ∈ Γ₁.Es, fe d = fe e := ⟨e, he, rfl⟩
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact hEinj _ h.choose_spec.1 _ he h.choose_spec.2
   fe_ge := by
     intro e he
     have h := hEsurj e he
-    simp only [dif_pos h]
+    simp only [dite_eq_left h]
     exact h.choose_spec.2
   ends_iff := by
     intro e he i
@@ -90,7 +94,7 @@ noncomputable def mk'' (hcl₁ : Γ₁.IsClosed) (fv fe : ℕ → ℕ)
         rcases hi with rfl | rfl
         · exact h.1
         · exact h.2
-      · simp only [h, not_false_eq_true, decide_true, sw, if_true]
+      · simp only [h, not_false_eq_true, decide_true, sw, ite_true]
         have h' := (hends e he).resolve_left h
         have hi : i = 0 ∨ i = 1 := by omega
         rcases hi with rfl | rfl

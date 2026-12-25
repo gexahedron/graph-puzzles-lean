@@ -1,8 +1,12 @@
-import GraphPuzzles.Graph.LoopGraphBridge
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import GraphPuzzles.Graph.LoopGraphBridge
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.LinearAlgebra.Matrix.ToLin
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 # Ordinary circuits in endpoint multigraphs
@@ -168,7 +172,7 @@ private theorem sum_selectedEdges (F : Finset E) (x : ↑F → F₂) (v : V) :
   rw [selectedEdges, Finset.sum_filter, ← Finset.sum_attach]
   apply Finset.sum_congr rfl
   intro e _
-  simp only [vectorCoeff, dif_pos e.2]
+  simp only [vectorCoeff, dite_eq_left e.2]
   rcases F₂_eq_zero_or_one (x e) with hx | hx
   · simp [hx]
   · simp [hx]
@@ -310,7 +314,7 @@ private theorem Cycle.card_edges_le_card_support (C : G.Cycle) :
   let S := ↑(G.edgeSupport C.edges)
   let A := G.incidenceMap C.edges
   let σ : (S → F₂) →ₗ[F₂] F₂ := coordinateSum
-  letI : Nonempty S := C.support_nonempty
+  let : Nonempty S := C.support_nonempty
   have hrange : LinearMap.range A ≤ LinearMap.ker σ := by
     rintro y ⟨x, rfl⟩
     rw [LinearMap.mem_ker]

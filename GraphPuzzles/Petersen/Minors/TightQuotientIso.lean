@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.Minors.TightMinorFibers
+module
+
+public import GraphPuzzles.Petersen.Minors.TightMinorFibers
+
+@[expose] public section
 
 /-! A tight quotient with only singleton fibers is an isomorphism. -/
 
@@ -70,7 +74,8 @@ noncomputable def toEndpointIso_of_singleton
     map_endAt e i := by
       have hh := Q.map_endAt (ee.symm e) i
       have hl : Q.edgeLift (ee.symm e) = e := ee.apply_symm_apply e
-      simpa only [hl, ev, Equiv.ofBijective_apply] using hh }
+      rw [hl] at hh
+      exact hh }
 
 omit [DecidableEq F] in
 /-- The empty-expansion case of a terminal Petersen model. -/

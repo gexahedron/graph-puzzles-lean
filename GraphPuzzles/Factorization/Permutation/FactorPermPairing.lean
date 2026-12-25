@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermSegment
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalA
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermSegment
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalA
+
+@[expose] public section
 
 /-!
 # Rim segments, couples and parity
@@ -184,12 +188,12 @@ theorem IsPermGraph.rim_segment : ∃ d d' p q : ℕ, d ∈ R₁ ∩ Γ.bd Y ∧
     rw [idx_eq_of_ends_eq_single (hloop e (hP.R₁_subset he.1.1)) (he.1.2.trans hf.1.2.symm)]
   have hcut_p : ((Γ.halfEdgesIn R₁ p).filter fun x ↦ x.1 ∈ Γ.bd Y).card = 1 := by
     apply le_antisymm (hcut_le p)
-    rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, ← Ne, ← Finset.nonempty_iff_ne_empty]
+    rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, ← Ne, ← Finset.ne_empty_iff_nonempty.symm]
     exact ⟨(d, id), Finset.mem_filter.mpr ⟨mem_halfEdgesIn.mpr ⟨(Finset.mem_inter.mp hd).1, rfl⟩,
       (Finset.mem_inter.mp hd).2⟩⟩
   have hcut_q : ((Γ.halfEdgesIn R₁ q).filter fun x ↦ x.1 ∈ Γ.bd Y).card = 1 := by
     apply le_antisymm (hcut_le q)
-    rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, ← Ne, ← Finset.nonempty_iff_ne_empty]
+    rw [Nat.one_le_iff_ne_zero, Ne, Finset.card_eq_zero, ← Ne, ← Finset.ne_empty_iff_nonempty.symm]
     exact ⟨(d', id'), Finset.mem_filter.mpr ⟨mem_halfEdgesIn.mpr ⟨(Finset.mem_inter.mp hd').1, rfl⟩,
       (Finset.mem_inter.mp hd').2⟩⟩
   have hcut_other : ∀ v ∈ Y ∩ V₁, v ≠ p → v ≠ q →
@@ -304,20 +308,20 @@ theorem IsPermGraph.partner_mem_rim (hPY : (Γ.pole Y).IsPole4) (m : Fin 3)
     have hf0 : c₂ f = 0 ∨ c₂ f = 1 := by omega
     have hg0 : c₂ g = 0 ∨ c₂ g = 1 := by omega
     rcases hf0 with hf0 | hf0 <;> rcases hg0 with hg0 | hg0 <;> rw [hf0, hg0] at h ⊢ <;>
-      first | rfl | exact absurd h (by decide)
+      exact absurd h (by decide)
   have hcol := hP.isColouring_of_rims hcl hc₁ hc₂
   have hcol' := hP.isColouring_of_rims hcl hc₁ hc₂'
   have hdR₂ : d ∉ R₂ := fun h ↦ Finset.disjoint_left.mp hP.disjoint_rims (Finset.mem_inter.mp hd).1 h
   have hfR₁ : f ∉ R₁ := hnot
   -- the colours of `d` and `f`
   have hcd : (if d ∈ R₁ then twoColor (c₁ d) else if d ∈ R₂ then twoColor (c₂ d) else (1, 1))
-      = twoColor (c₁ d) := by rw [if_pos (Finset.mem_inter.mp hd).1]
+      = twoColor (c₁ d) := by rw [ite_eq_left (Finset.mem_inter.mp hd).1]
   have hcf : (if f ∈ R₁ then twoColor (c₁ f) else if f ∈ R₂ then twoColor (c₂ f) else (1, 1))
-      = twoColor (c₂ f) := by rw [if_neg hfR₁, if_pos hf₂]
+      = twoColor (c₂ f) := by rw [ite_eq_right hfR₁, ite_eq_left hf₂]
   have hcd' : (if d ∈ R₁ then twoColor (c₁ d) else if d ∈ R₂ then twoColor (1 - c₂ d) else (1, 1))
-      = twoColor (c₁ d) := by rw [if_pos (Finset.mem_inter.mp hd).1]
+      = twoColor (c₁ d) := by rw [ite_eq_left (Finset.mem_inter.mp hd).1]
   have hcf' : (if f ∈ R₁ then twoColor (c₁ f) else if f ∈ R₂ then twoColor (1 - c₂ f) else (1, 1))
-      = twoColor (1 - c₂ f) := by rw [if_neg hfR₁, if_pos hf₂]
+      = twoColor (1 - c₂ f) := by rw [ite_eq_right hfR₁, ite_eq_left hf₂]
   obtain ⟨k, hk⟩ := exists_bdEmb_eq hPY hdd
   have hpk : bdEmb hPY (pairing m k) = f := by rw [hfdef, ← hk, partner_bdEmb]
   rcases hm with hiso | hhet
@@ -385,13 +389,13 @@ theorem IsPermGraph.segment_parity (hPY : (Γ.pole Y).IsPole4) (m : Fin 3) :
   have hc₁P : ∀ g ∈ P, c₁ g = c₀ g := by
     intro g hg
     show (if g = d then 1 - c₀ ep else if g = d' then 1 - c₀ eq' else c₀ g) = c₀ g
-    rw [if_neg (hPd g hg), if_neg (hPd' g hg)]
+    rw [ite_eq_right (hPd g hg), ite_eq_right (hPd' g hg)]
   have hc₁d : c₁ d = 1 - c₀ ep := by
     show (if d = d then 1 - c₀ ep else if d = d' then 1 - c₀ eq' else c₀ d) = _
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
   have hc₁d' : c₁ d' = 1 - c₀ eq' := by
     show (if d' = d then 1 - c₀ ep else if d' = d' then 1 - c₀ eq' else c₀ d') = _
-    rw [if_neg hdd'.symm, if_pos rfl]
+    rw [ite_eq_right hdd'.symm, ite_eq_left rfl]
   have hvp_of : ∀ (i : Fin 2) (v : ℕ), Γ.ends d i = v → v ∈ Y → v = p := by
     intro i v hi hv
     rw [← hi]; exact hdY i (by rw [hi]; exact hv)
@@ -450,9 +454,9 @@ theorem IsPermGraph.segment_parity (hPY : (Γ.pole Y).IsPole4) (m : Fin 3) :
     · exact h
   -- colours of `d` and `d'` in the combined colouring
   have hcd : (if d ∈ R₁ then twoColor (c₁ d) else if d ∈ R₂ then twoColor (c₂ d) else (1, 1))
-      = twoColor (1 - c₀ ep) := by rw [if_pos (Finset.mem_inter.mp hd).1, hc₁d]
+      = twoColor (1 - c₀ ep) := by rw [ite_eq_left (Finset.mem_inter.mp hd).1, hc₁d]
   have hcd' : (if d' ∈ R₁ then twoColor (c₁ d') else if d' ∈ R₂ then twoColor (c₂ d') else (1, 1))
-      = twoColor (1 - c₀ eq') := by rw [if_pos (Finset.mem_inter.mp hd').1, hc₁d']
+      = twoColor (1 - c₀ eq') := by rw [ite_eq_left (Finset.mem_inter.mp hd').1, hc₁d']
   have hdd : d ∈ (Γ.pole Y).dangling := mem_dangling_Y (Finset.mem_inter.mp hd).2
   obtain ⟨k, hk⟩ := exists_bdEmb_eq hPY hdd
   -- the segment has `P.card + 1` vertices
@@ -469,7 +473,7 @@ theorem IsPermGraph.segment_parity (hPY : (Γ.pole Y).IsPole4) (m : Fin 3) :
       have h0 : c₀ ep = 0 ∨ c₀ ep = 1 := by omega
       have h0' : c₀ eq' = 0 ∨ c₀ eq' = 1 := by omega
       rcases h0 with h0 | h0 <;> rcases h0' with h0' | h0' <;> rw [h0, h0'] at this ⊢ <;>
-        first | rfl | exact absurd this (by decide)
+        exact absurd this (by decide)
     exact hodd_iff.mp (hend.mp hce)
   · intro hhet
     have hpk : bdEmb hPY (pairing m k) = d' := by rw [← hpart m (Or.inr hhet), ← hk, partner_bdEmb]

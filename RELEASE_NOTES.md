@@ -1,4 +1,15 @@
-# v0.5.0 — Oriented five-cycle double covers of snarks with colouring defect three
+# Graph Puzzles in Lean
+
+## v0.6.0 — Lean 4.37.1
+
+The library now includes the statements and proofs of Graph Puzzles II.3, III.4,
+III.5, IV.3, V.2, V.3 and V.4. The [paper index](README.md) links to the
+standalone comparisons and to the earlier factorisation and matching results.
+Strictness for snarks in V.4 uses the four-colour theorem as a hypothesis.
+All source files use Lean modules. The CDC dependency is pinned to a port of
+the original proof using the same Lean and Mathlib versions.
+
+## v0.5.0 — Oriented five-cycle double covers of snarks with colouring defect three
 
 Publishes **Graph Puzzles III.3-preview: Oriented five-cycle double covers
 of snarks with colouring defect three**, together with its exact TeX/PDF

@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.Shores.DeletedTightShore
+module
+
+public import GraphPuzzles.Cuts.Shores.DeletedTightShore
+
+@[expose] public section
 
 /-! Matching balance and extensions in the bipartite shores of Section 6. -/
 
@@ -64,9 +68,9 @@ private theorem sum_degree_deleted {D S : Finset V} {M : Finset E}
     (∑ w ∈ S, H.degreeIn M w) = (S \ D).card := by
   have hdegree (w : V) : H.degreeIn M w = if w ∉ D then 1 else 0 := by
     by_cases hw : w ∈ D
-    · rw [if_neg (not_not_intro hw)]
+    · rw [ite_eq_right (not_not_intro hw)]
       exact hM.degree_zero (by simp [hw])
-    · rw [if_pos hw]
+    · rw [ite_eq_left hw]
       exact hM.2 w (by simp [hw])
   simp only [hdegree]
   have hfilter : S.filter (fun w ↦ w ∉ D) = S \ D := by
@@ -106,7 +110,7 @@ theorem crossing_two_of_delete_small {v z : V} (hv : v ∈ P.small) (hz : z ∉ 
       · exact hvL hwL
       · exact hzB ((Finset.mem_singleton.mp hw) ▸ hwL))
   have hh := P.matching_balance hM
-  rw [hA, hB, if_neg he, add_zero, Finset.card_erase_of_mem hv, P.card_large] at hh
+  rw [hA, hB, ite_eq_right he, add_zero, Finset.card_erase_of_mem hv, P.card_large] at hh
   have hp := Finset.card_pos.mpr ⟨v, hv⟩
   omega
 
@@ -135,8 +139,8 @@ theorem crossing_one_of_delete_two_large {x y : V}
     simpa only [Finset.card_pair hxy] using Finset.card_le_card hsub
   rw [P.card_large] at htwo
   by_cases he : e ∈ M
-  · exact ⟨he, by rw [if_pos he] at hh; omega⟩
-  · rw [if_neg he] at hh
+  · exact ⟨he, by rw [ite_eq_left he] at hh; omega⟩
+  · rw [ite_eq_right he] at hh
     omega
 
 include P in
@@ -152,7 +156,7 @@ theorem crossing_three_of_covers_shore {M : Finset E}
     rw [Finset.sum_congr rfl (fun w hw ↦ hM w (P.union_eq ▸ Finset.mem_union_right _ hw))]
     simp
   have hh := P.degree_balance M
-  rw [hA, hB, if_pos he, P.card_large] at hh
+  rw [hA, hB, ite_eq_left he, P.card_large] at hh
   omega
 
 /-- Proposition 6.5's local matching extension. The old boundary has

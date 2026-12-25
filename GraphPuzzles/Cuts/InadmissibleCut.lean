@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.BarrierObstruction
-import GraphPuzzles.Cuts.Shores.ShoreConnectivity
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierObstruction
+public import GraphPuzzles.Cuts.Shores.ShoreConnectivity
+
+@[expose] public section
 
 /-! Cuts containing no admissible edge, and barriers meeting their two shores. -/
 

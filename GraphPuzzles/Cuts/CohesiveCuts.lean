@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.MatchingFaces
+module
+
+public import GraphPuzzles.Cuts.MatchingFaces
+
+@[expose] public section
 
 /-!
 # Cohesive collections of cuts

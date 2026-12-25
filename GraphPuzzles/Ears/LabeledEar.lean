@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.OddEar
+module
+
+public import GraphPuzzles.Ears.OddEar
+
+@[expose] public section
 
 /-! Explicit edge labels for odd ears and their attachment to old edge sets. -/
 
@@ -108,7 +112,7 @@ theorem exists_edgeChain_of_isChain {a : V} {l : List V}
   induction l generalizing a with
   | nil => exact ⟨[], .nil a⟩
   | cons b l ih =>
-    obtain ⟨e, he⟩ := h.rel_head
+    obtain ⟨e, he⟩ := h.rel
     obtain ⟨es, hes⟩ := ih h.tail
     exact ⟨e :: es, .cons he hes⟩
 

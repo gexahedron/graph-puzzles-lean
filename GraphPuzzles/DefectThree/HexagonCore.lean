@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+
+@[expose] public section
 
 /-!
 # Hexagonal cores and prescribed circuits meeting them
@@ -244,14 +248,14 @@ noncomputable def extend (S : Finset V) (e : E) : Color :=
 theorem extend_h (S : Finset V) (i : Fin 6) : g.extend S (X.h i) = g.edgeColor S i := by
   have hi : ∃ j, X.h i = X.h j := ⟨i, rfl⟩
   unfold extend
-  rw [dif_pos hi]
+  rw [dite_eq_left hi]
   congr 1
   exact X.h_injective hi.choose_spec.symm
 
 theorem extend_of_not_h (S : Finset V) {e : E} (he : ∀ i, e ≠ X.h i) :
     g.extend S e = g.color e := by
   unfold extend
-  rw [dif_neg (fun ⟨i, hi⟩ ↦ he i hi)]
+  rw [dite_eq_right (fun ⟨i, hi⟩ ↦ he i hi)]
 
 omit [DecidableEq E] in
 theorem edgeColor_ne_zero (S : Finset V) (i : Fin 6) : g.edgeColor S i ≠ 0 := g.c_ne_zero _

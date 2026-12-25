@@ -1,0 +1,95 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.3 — Proper ℤ₃ × ℤ₃-colourings of bridgeless cubic graphs"
+  description: >-
+    Every finite bridgeless cubic multigraph admits an edge-colouring by nonzero elements
+    of ℤ₃ × ℤ₃ such that the three colours at each vertex are distinct and sum to zero.
+    This is equivalent to colouring by the Möbius–Kantor configuration. The formalization
+    classifies and counts its nonempty subconfigurations. On a cubic graph without a
+    three-edge-colouring, a fixed proper ℤ₃ × ℤ₃-colouring transfers by relabelling to
+    each of ℤ₄ × ℤ₂, ℤ₁₀ and ℤ₁₁ exactly when the unused lines contain a triangle.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C75]
+
+sources:
+  - title: "Graph Puzzles V.3-preview: Proper ℤ₃ × ℤ₃-colourings of bridgeless cubic graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.03568v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.2 and Corollary 4.3"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. The comparison selects the results described here.
+  - title: "Abelian colourings of cubic graphs"
+    authors: ["Edita Máčajová", "André Raspaud", "Martin Škoviera"]
+    id: https://doi.org/10.1016/j.endm.2005.06.080
+    type: paper
+    relationship: background
+    note: >-
+      Conjecture 3.2 asks about four groups. The existence result treats ℤ₃ × ℤ₃.
+  - title: "Fano colourings of cubic graphs and the Fulkerson Conjecture"
+    authors: ["Edita Máčajová", "Martin Škoviera"]
+    id: https://doi.org/10.1016/j.tcs.2005.09.034
+    type: paper
+    relationship: adapts
+    note: >-
+      The proof derives the six-line Fano colouring of Theorem 1.1 using a perfect
+      matching that meets each three-edge cut once.
+  - title: "Projective, affine, and abelian colorings of cubic graphs"
+    authors: ["D. Král’", "E. Máčajová", "O. Pangrác", "A. Raspaud", "J.-S. Sereni", "M. Škoviera"]
+    id: https://doi.org/10.1016/j.ejc.2007.11.029
+    type: paper
+    relationship: background
+    note: >-
+      Source for the configuration formulation and the distinguished small configurations.
+related_formalizations:
+  - id: https://github.com/openai/cdc-lean/tree/577e9d9ea326d520f80672ee69b830bf1d513df5
+    relationship: adapts
+    note: >-
+      The Klein four-group flow argument adapts the Jaeger–Kilpatrick development in the
+      port of OpenAI’s cdc-lean, reusing its contraction and tree-packing lemmas.
+  - id: https://github.com/gexahedron/cdc-lean/tree/8d3633d799400c4a2e0c2ae4366e533f60966a15
+    relationship: builds-on
+    note: >-
+      The pinned port adapts the upstream graph library and proofs to Lean 4.37.1.
+
+status:
+  scope: >-
+    The same label occurs at both ends of an edge. The 255 nonempty line sets split
+    according to their omitted lines. In 174 cases the omissions contain a parallel pair.
+    Of the remaining cases, 41 have a common point and 40 contain a triangle.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    For Theorem 1.2(iii) the common point condition suffices. Maps on colours are total,
+    with arbitrary values on unused colours. The transfer criterion gives no unconditional
+    existence result for the three other groups.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

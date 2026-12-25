@@ -1,6 +1,10 @@
-import GraphPuzzles.DefectThree.MatchingTriple
-import GraphPuzzles.DefectThree.HexagonDisjointFive
-import GraphPuzzles.Core.FiniteCounts
+module
+
+public import GraphPuzzles.DefectThree.MatchingTriple
+public import GraphPuzzles.DefectThree.HexagonDisjointFive
+public import GraphPuzzles.Core.FiniteCounts
+
+@[expose] public section
 
 /-! Matching triples associated with hexagonal exterior colourings. -/
 
@@ -82,7 +86,7 @@ theorem matchingTriple_multiplicity_h (hCubic : ∀ v, H.degree v = 3) (i : Fin 
   unfold MatchingTriple.multiplicity matchingTriple
   simp only [g.h_mem_matchingSet]
   by_cases hi : g.PairAt i
-  · simp only [hi, true_and, if_true]
+  · simp only [hi, true_and, ite_true]
     exact (show ∀ a : Fin 3, (Finset.univ.filter fun b : Fin 3 ↦ b ≠ a).card = 2 by
       decide) _
   · simp [hi]

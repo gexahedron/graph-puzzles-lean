@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Induction.NearBrickInduction
-import GraphPuzzles.Petersen.Minors.TightPetersenRigidity
+module
+
+public import GraphPuzzles.Reduction.Induction.NearBrickInduction
+public import GraphPuzzles.Petersen.Minors.TightPetersenRigidity
+
+@[expose] public section
 
 /-! Maximal witnesses in the noncrossing case of the main induction. -/
 

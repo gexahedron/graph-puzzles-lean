@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorHeredity
+module
+
+public import GraphPuzzles.Factorization.FactorHeredity
+
+@[expose] public section
 
 /-!
 # The projected cut (Chladný–Škoviera, Proposition 9.4)
@@ -189,7 +193,7 @@ theorem projected_cycSep {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep Y
   have hc3 := IsAtom.card_inter_ne_three hcl hcub hg hc4 hA hY
   have hcle2 := card_inter_le_two hG hΔ hA hY hAY hne
   have hKne : (Y \ A).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty.symm]
     intro h
     exact hne (Finset.Subset.antisymm (Finset.sdiff_eq_empty_iff_subset.mp h) hAY)
   have hKsub : Y \ A ⊆ Δ.Vs \ A := Finset.sdiff_subset_sdiff hYV (Finset.Subset.refl _)
@@ -368,8 +372,8 @@ theorem projected_cycSep {A Y : Finset ℕ} (hA : Δ.IsAtom A) (hY : Δ.CycSep Y
             by_cases a1 : bdEmb hPAc (pairing m 0) ∈ Δ.bd Y <;>
             by_cases a2 : bdEmb hPAc (other m) ∈ Δ.bd Y <;>
             by_cases a3 : bdEmb hPAc (pairing m (other m)) ∈ Δ.bd Y <;>
-            simp only [a0, a1, a2, a3, or_true, or_false, c₁, c₂, if_true, if_false] <;>
-            first | rfl | exact absurd a1 (n₁ a0) | exact absurd a3 (n₂ a2)
+            simp only [a0, a1, a2, a3, or_true, or_false, c₁, c₂, ite_true, ite_false] <;>
+            first | exact absurd a1 (n₁ a0) | exact absurd a3 (n₂ a2)
         omega
       · rw [Finset.disjoint_left]
         intro e h1 h2

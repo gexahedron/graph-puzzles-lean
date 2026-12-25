@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorPoleIso
+module
+
+public import GraphPuzzles.Factorization.FactorPoleIso
+
+@[expose] public section
 
 /-!
 # Substituting a sub-pole by its gadget preserves colourings (one direction)
@@ -153,18 +157,18 @@ theorem cap_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
       rcases hm₁ with rfl | ⟨d₁, hd₁, rfl⟩ <;> rcases hm₂ with rfl | ⟨d₂, hd₂, rfl⟩
       · rfl
       · exfalso
-        simp only [if_true, hcne d₂ (hCd d₂ hd₂), if_false] at heq
+        simp only [ite_true, hcne d₂ (hCd d₂ hd₂), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₂
         rcases hd₂ with rfl | rfl <;> rw [hcol] at heq
         · exact hne.2.1 heq
         · exact hne.2.2 heq
       · exfalso
-        simp only [if_true, hcne d₁ (hCd d₁ hd₁), if_false] at heq
+        simp only [ite_true, hcne d₁ (hCd d₁ hd₁), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₁
         rcases hd₁ with rfl | rfl <;> rw [hcol] at heq
         · exact hne.2.1 heq.symm
         · exact hne.2.2 heq.symm
-      · simp only [hcne d₁ (hCd d₁ hd₁), hcne d₂ (hCd d₂ hd₂), if_false] at heq
+      · simp only [hcne d₁ (hCd d₁ hd₁), hcne d₂ (hCd d₂ hd₂), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₁ hd₂
         rcases hd₁ with rfl | rfl <;> rcases hd₂ with rfl | rfl
         · rfl
@@ -207,10 +211,10 @@ theorem cap_transfer {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) :
           refine ⟨mem_halfEdgesIn.mpr ⟨hold h.1 he h.2 (hend ▸ hv'), hend⟩, hε' h.1 he⟩
       obtain ⟨m₁, n₁⟩ := conv h₁ h₁m
       obtain ⟨m₂, n₂⟩ := conv h₂ h₂m
-      simp only [n₁, n₂, if_false] at heq
+      simp only [n₁, n₂, ite_false] at heq
       exact hc.unique_halfEdge (Finset.mem_sdiff.mp hv').1 m₁ m₂ heq
   · dsimp only
-    rw [if_neg (hε' d (hbdW hd))]
+    rw [ite_eq_right (hε' d (hbdW hd))]
 
 end CapTransfer
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.VertexMatchingBarrier
-import GraphPuzzles.Reduction.Removable.RemovableClass
+module
+
+public import GraphPuzzles.Matching.Barriers.VertexMatchingBarrier
+public import GraphPuzzles.Reduction.Removable.RemovableClass
+
+@[expose] public section
 
 /-! The dependence-class avoidance argument in Campos–Lucchesi Proposition 5.5. -/
 

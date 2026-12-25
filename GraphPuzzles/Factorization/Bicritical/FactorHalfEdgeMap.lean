@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.FactorGlue
-import GraphPuzzles.Factorization.Bicritical.FactorParity
+module
+
+public import GraphPuzzles.Factorization.FactorGlue
+public import GraphPuzzles.Factorization.Bicritical.FactorParity
+
+@[expose] public section
 
 /-!
 # Colourings transported along half-edge maps

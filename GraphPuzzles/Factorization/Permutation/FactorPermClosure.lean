@@ -1,6 +1,10 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermPairing
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoClass
-import GraphPuzzles.Factorization.FactorMain
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermPairing
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoClass
+public import GraphPuzzles.Factorization.FactorMain
+
+@[expose] public section
 
 /-!
 # Permutation snarks form a good class
@@ -152,7 +156,7 @@ theorem IsPermGraph.cap_isPermGraph :
     (fun _ ↦ by simp [hK₂, card_couple₂])
     (fun h ↦ absurd h (by decide)) hK₂ne
     (fun _ h ↦ by rw [hK₂'] at h; exact absurd h Finset.not_nonempty_empty)
-  simp only [Bool.false_eq_true, if_false, Finset.union_empty] at hham₁ hham₂
+  simp only [Bool.false_eq_true, ite_false, Finset.union_empty] at hham₁ hham₂
   -- the parity of the segments
   have hs_even : Even (X ∩ V₁).card := (hP.segment_parity hcl hcub hnc hX hPX m).1 hiso
   have hs_eq : (X ∩ V₁).card = (X ∩ V₂).card := hP.card_inter_eq hcl hcub hnc hX
@@ -217,7 +221,7 @@ theorem IsPermGraph.cap_isPermGraph :
         rw [cap_ends_eq hPX m heP, cap_ends_eq hPX m heP]
         have hin0 : (Δ.pole X).ends e 0 ∈ (Δ.pole X).Vs := (mem_edgesIn.mp hin).2 0
         have hin1 : (Δ.pole X).ends e 1 ∈ (Δ.pole X).Vs := (mem_edgesIn.mp hin).2 1
-        rw [if_pos hin0, if_pos hin1]
+        rw [ite_eq_left hin0, ite_eq_left hin1]
         rw [mem_bd] at hsp
         simp only [pole_ends, Finset.mem_insert, Finset.mem_inter]
         have h0 : Δ.ends e 0 ≠ freshV (Δ.pole X) := fun h ↦ huX (h ▸ hin0)
@@ -229,7 +233,7 @@ theorem IsPermGraph.cap_isPermGraph :
         · intro h; exact ((hiff.mpr (Or.inr ⟨hin1, h⟩)).resolve_left h0).2
       · rw [mem_bd]
         refine ⟨by rw [cap_Es]; exact Finset.mem_insert_self _ _, ?_⟩
-        rw [cap_ends_new, cap_ends_new, if_pos rfl, if_neg (by decide)]
+        rw [cap_ends_new, cap_ends_new, ite_eq_left rfl, ite_eq_right (by decide)]
         simp only [Finset.mem_insert, Finset.mem_inter]
         intro h
         have := h.mp (by simp)
@@ -272,7 +276,7 @@ theorem IsPermGraph.cap_isPermGraph :
       rcases heE with rfl | heP
       · exfalso
         have := (mem_edgesIn.mp he).2 1
-        rw [cap_ends_new, if_neg (by decide), Finset.mem_insert, Finset.mem_inter] at this
+        rw [cap_ends_new, ite_eq_right (by decide), Finset.mem_insert, Finset.mem_inter] at this
         rcases this with h | h
         · omega
         · exact hwX h.1
@@ -286,7 +290,7 @@ theorem IsPermGraph.cap_isPermGraph :
             refine ⟨(mem_edgesIn.mp heX).1, fun i ↦ ?_⟩
             have := (mem_edgesIn.mp he).2 i
             rw [cap_ends_eq hPX m heP,
-              if_pos (show (Δ.pole X).ends e i ∈ (Δ.pole X).Vs from hin i), Finset.mem_insert,
+              ite_eq_left (show (Δ.pole X).ends e i ∈ (Δ.pole X).Vs from hin i), Finset.mem_insert,
               Finset.mem_inter] at this
             rcases this with h | h
             · exact absurd (h ▸ hin i) huX
@@ -297,7 +301,7 @@ theorem IsPermGraph.cap_isPermGraph :
           obtain ⟨i, hi⟩ := hin
           have := (mem_edgesIn.mp he).2 i
           rw [cap_ends_eq hPX m heP,
-            if_neg (show (Δ.pole X).ends e i ∉ (Δ.pole X).Vs from hi)] at this
+            ite_eq_right (show (Δ.pole X).ends e i ∉ (Δ.pole X).Vs from hi)] at this
           split_ifs at this with hc₁
           · exact ⟨hR₁ hc₁, Or.inr (couple₁_subset_bd hPX m hc₁)⟩
           · exfalso
@@ -314,7 +318,7 @@ theorem IsPermGraph.cap_isPermGraph :
       rcases heE with rfl | heP
       · exfalso
         have := (mem_edgesIn.mp he).2 0
-        rw [cap_ends_new, if_pos rfl, Finset.mem_insert, Finset.mem_inter] at this
+        rw [cap_ends_new, ite_eq_left rfl, Finset.mem_insert, Finset.mem_inter] at this
         rcases this with h | h
         · omega
         · exact huX h.1
@@ -328,7 +332,7 @@ theorem IsPermGraph.cap_isPermGraph :
             refine ⟨(mem_edgesIn.mp heX).1, fun i ↦ ?_⟩
             have := (mem_edgesIn.mp he).2 i
             rw [cap_ends_eq hPX m heP,
-              if_pos (show (Δ.pole X).ends e i ∈ (Δ.pole X).Vs from hin i), Finset.mem_insert,
+              ite_eq_left (show (Δ.pole X).ends e i ∈ (Δ.pole X).Vs from hin i), Finset.mem_insert,
               Finset.mem_inter] at this
             rcases this with h | h
             · exact absurd (h ▸ hin i) hwX
@@ -339,7 +343,7 @@ theorem IsPermGraph.cap_isPermGraph :
           obtain ⟨i, hi⟩ := hin
           have := (mem_edgesIn.mp he).2 i
           rw [cap_ends_eq hPX m heP,
-            if_neg (show (Δ.pole X).ends e i ∉ (Δ.pole X).Vs from hi)] at this
+            ite_eq_right (show (Δ.pole X).ends e i ∉ (Δ.pole X).Vs from hi)] at this
           split_ifs at this with hc₁
           · exfalso
             rw [Finset.mem_insert, Finset.mem_inter] at this
@@ -362,7 +366,7 @@ theorem IsPermGraph.cap_isPermGraph :
       · exact Or.inl rfl
     rw [cap_Vs, Finset.mem_insert, Finset.mem_insert] at hv
     rcases hv with rfl | rfl | hv
-    · rw [cap_degIn_u hPX m hF, if_pos (Finset.mem_union_right _ (Finset.mem_singleton_self _))]
+    · rw [cap_degIn_u hPX m hF, ite_eq_left (Finset.mem_union_right _ (Finset.mem_singleton_self _))]
       have : ((Δ.bd V₁ ∩ Δ.edgesIn X) ∪ {freshE (Δ.pole X)}) ∩ couple₁ hPX m = ∅ := by
         rw [Finset.eq_empty_iff_forall_notMem]
         intro e he
@@ -371,7 +375,7 @@ theorem IsPermGraph.cap_isPermGraph :
         · exact hP.rim_not_spoke₁ (hR₁ he.2) (Finset.mem_inter.mp h).1
         · exact freshE_notMem ((mem_dangling.mp (couple₁_subset_dangling hPX m (h ▸ he.2))).1)
       rw [this, Finset.card_empty]
-    · rw [cap_degIn_w hPX m hF, if_pos (Finset.mem_union_right _ (Finset.mem_singleton_self _))]
+    · rw [cap_degIn_w hPX m hF, ite_eq_left (Finset.mem_union_right _ (Finset.mem_singleton_self _))]
       have : ((Δ.bd V₁ ∩ Δ.edgesIn X) ∪ {freshE (Δ.pole X)}) ∩ couple₂ hPX m = ∅ := by
         rw [Finset.eq_empty_iff_forall_notMem]
         intro e he
@@ -461,9 +465,9 @@ theorem IsPermGraph.join_isPermGraph :
     Finset.inter_subset_left
     (fun h ↦ by rw [hK₂'] at h; exact absurd h Finset.not_nonempty_empty) (fun _ ↦ hR₂) hK₂ne
     (fun h ↦ by rw [hK₂'] at h; exact absurd h Finset.not_nonempty_empty)
-  rw [if_pos hc₁ne, if_neg (by rw [hK₁']; exact Finset.not_nonempty_empty), Finset.union_empty]
+  rw [ite_eq_left hc₁ne, ite_eq_right (by rw [hK₁']; exact Finset.not_nonempty_empty), Finset.union_empty]
     at hham₁
-  rw [if_neg (by rw [hK₂']; exact Finset.not_nonempty_empty), if_pos hc₂ne, Finset.empty_union]
+  rw [ite_eq_right (by rw [hK₂']; exact Finset.not_nonempty_empty), ite_eq_left hc₂ne, Finset.empty_union]
     at hham₂
   -- the ends of the new edges
   have hnew₁ : ∀ i, (join hP' m).ends (freshE (Δ.pole (Δ.Vs \ X))) i ∈ (Δ.Vs \ X) ∩ V₁ :=

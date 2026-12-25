@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.LabeledEar
+module
+
+public import GraphPuzzles.Ears.LabeledEar
+
+@[expose] public section
 
 /-! An odd ear contained in a matching consists of a single edge. -/
 

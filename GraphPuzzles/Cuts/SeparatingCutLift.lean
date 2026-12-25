@@ -1,4 +1,8 @@
-import GraphPuzzles.Bricks.NearBrick
+module
+
+public import GraphPuzzles.Bricks.NearBrick
+
+@[expose] public section
 
 /-! A separating cut of a separating-cut contraction lifts to a separating cut. -/
 

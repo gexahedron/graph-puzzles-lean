@@ -1,7 +1,11 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermColouring
-import GraphPuzzles.Factorization.Bicritical.FactorFourCycle
-import GraphPuzzles.Factorization.Bicritical.FactorGirthCombinatorics
-import GraphPuzzles.Factorization.Bicritical.FactorGirth
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermColouring
+public import GraphPuzzles.Factorization.Bicritical.FactorFourCycle
+public import GraphPuzzles.Factorization.Bicritical.FactorGirthCombinatorics
+public import GraphPuzzles.Factorization.Bicritical.FactorGirth
+
+@[expose] public section
 
 /-!
 # Permutation snarks have girth at least five

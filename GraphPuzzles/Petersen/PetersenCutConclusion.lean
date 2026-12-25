@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenCuts
-import GraphPuzzles.Reduction.Parallel.ParallelPetersenTransport
-import GraphPuzzles.Cuts.TrivialCutCharacteristic
+module
+
+public import GraphPuzzles.Petersen.PetersenCuts
+public import GraphPuzzles.Reduction.Parallel.ParallelPetersenTransport
+public import GraphPuzzles.Cuts.TrivialCutCharacteristic
+
+@[expose] public section
 
 /-! The Petersen terminal case of the near-brick induction. -/
 

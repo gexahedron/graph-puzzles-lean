@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.MaximalOddEar
-import GraphPuzzles.Ears.EdgeChainOperations
+module
+
+public import GraphPuzzles.Ears.MaximalOddEar
+public import GraphPuzzles.Ears.EdgeChainOperations
+
+@[expose] public section
 
 /-! Reversal and the two-ear replacement test for a maximal last nonmatching ear. -/
 

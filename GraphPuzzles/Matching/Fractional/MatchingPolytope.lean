@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.Fractional.FractionalPeel
-import GraphPuzzles.Matching.Fractional.FractionalTutte
-import GraphPuzzles.Matching.Fractional.MatchingCombinationGlue
+module
+
+public import GraphPuzzles.Matching.Fractional.FractionalPeel
+public import GraphPuzzles.Matching.Fractional.FractionalTutte
+public import GraphPuzzles.Matching.Fractional.MatchingCombinationGlue
+
+@[expose] public section
 
 /-!
 # Edmonds' rational perfect matching polytope
@@ -20,7 +24,7 @@ private theorem fractional_decomposition_aux (n : ℕ) :
       (H : LoopMultigraph V E), Fintype.card V = n →
       ∀ (x : E → ℚ), H.IsFractionalPerfectMatching x → Nonempty (H.MatchingCombination x) := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V E _ _ _ _ H hn
     have cutCase (x : E → ℚ) (hx : H.IsFractionalPerfectMatching x)
         (X : Finset V) (ho : Odd X.card) (hX : IsNontrivialCut X)
@@ -42,7 +46,7 @@ private theorem fractional_decomposition_aux (n : ℕ) :
     have inner (k : ℕ) : ∀ (x : E → ℚ), (positiveEdges x).card = k →
         H.IsFractionalPerfectMatching x → Nonempty (H.MatchingCombination x) := by
       induction k using Nat.strong_induction_on with
-      | h k ik =>
+      | ind k ik =>
         intro x hk hx
         by_cases ht : ∃ X : Finset V, Odd X.card ∧ IsNontrivialCut X ∧ H.cutWeight x X = 1
         · obtain ⟨X, ho, hX, hc⟩ := ht

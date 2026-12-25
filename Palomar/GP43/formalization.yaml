@@ -1,0 +1,78 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles IV.3 — Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks"
+  description: >-
+    No colourable ordered cubic six-pole has all its boundary colour types in any one of
+    the catalogue sets E₁₃, E₁₄, E₁₅, E₁₆ or E₂₈. If deleting the vertices of a six-cycle
+    in a snark leaves a three-edge-colourable graph, the cycle is induced and forms the
+    core of an optimal triple of perfect matchings. The colouring defect is then three. A
+    critical snark has defect three exactly when it contains a six-cycle.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C15, 05C70]
+
+sources:
+  - title: "Graph Puzzles IV.3-preview: Unrealisable colour sets of cubic 6-poles and non-removable hexagons in snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.00727v2
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.4 and the defect criterion in Corollary 1.5"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. The comparison selects the results described here.
+  - title: "6-decomposition of snarks"
+    authors: ["Ján Karabáš", "Edita Máčajová", "Roman Nedela"]
+    id: https://doi.org/10.1016/j.ejc.2012.07.019
+    type: paper
+    relationship: background
+    note: >-
+      Tables 1 and 2 fix the colour types and their numbering. Problems 1 and 2 motivate
+      the five obstructions.
+  - title: "Cubic graphs with colouring defect 3"
+    authors: ["Ján Karabáš", "Edita Máčajová", "Roman Nedela", "Martin Škoviera"]
+    id: https://doi.org/10.37236/12333
+    type: paper
+    relationship: background
+    note: >-
+      Problem 7.9 asks whether a non-removable six-cycle can fail to be a core hexagon.
+
+status:
+  scope: >-
+    The six terminals must all carry an edge. A global permutation of the three colours
+    preserves boundary type. A snark here is a connected bridgeless loopless cubic
+    multigraph without a proper three-edge-colouring. Criticality means that deleting any
+    two adjacent vertices leaves a three-edge-colourable graph.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The defect counts edges missed by an optimal triple. Its core consists of the edges
+    covered zero, two or three times. The comparison uses the explicit catalogue masks and
+    omits the separate catalogue reduction and any assertion of catalogue completeness.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

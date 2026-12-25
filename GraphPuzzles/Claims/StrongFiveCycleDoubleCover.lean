@@ -1,4 +1,8 @@
-import GraphPuzzles.Results.StrongFiveCycleDoubleCover
+module
+
+public import GraphPuzzles.Results.StrongFiveCycleDoubleCover
+
+@[expose] public section
 
 namespace GraphPuzzles.Claims
 

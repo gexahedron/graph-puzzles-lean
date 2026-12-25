@@ -1,7 +1,11 @@
-import GraphPuzzles.Factorization.Diamond.FactorDblCC
-import GraphPuzzles.Factorization.Diamond.FactorDblJJ
-import GraphPuzzles.Factorization.Diamond.FactorDblCJ
-import GraphPuzzles.Factorization.Diamond.FactorDblJC
+module
+
+public import GraphPuzzles.Factorization.Diamond.FactorDblCC
+public import GraphPuzzles.Factorization.Diamond.FactorDblJJ
+public import GraphPuzzles.Factorization.Diamond.FactorDblCJ
+public import GraphPuzzles.Factorization.Diamond.FactorDblJC
+
+@[expose] public section
 
 /-!
 # The outer double completion is the canonical double completion

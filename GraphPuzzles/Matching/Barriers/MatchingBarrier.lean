@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.SeparatingCutTheory
+module
+
+public import GraphPuzzles.Cuts.SeparatingCutTheory
+
+@[expose] public section
 
 /-! Equality in Tutte's component bound and the resulting tight cuts. -/
 
@@ -66,13 +70,13 @@ theorem IsBarrier.endsIn_of_matching (hb : F.IsBarrier) {M : Finset E}
     Finset.biUnion_subset.mpr fun Q hQ ↦ F.dangling_subset (F.mem_odd.mp hQ).1
   have hnon (f : E) : (0 : ℚ) ≤ (H.endsIn Z f : ℚ) - (if f ∈ B then 1 else 0) := by
     by_cases hf : f ∈ B
-    · rw [if_pos hf]
+    · rw [ite_eq_left hf]
       have hm := endsIn_mod_two (K := H) Z f
-      rw [if_pos (hsub hf)] at hm
+      rw [ite_eq_left (hsub hf)] at hm
       have hn : 1 ≤ H.endsIn Z f := by omega
       have hn' : (1 : ℚ) ≤ H.endsIn Z f := by exact_mod_cast hn
       linarith
-    · simp only [if_neg hf, sub_zero]
+    · simp only [ite_eq_right hf, sub_zero]
       exact Nat.cast_nonneg _
   have hs : (∑ f, ((H.endsIn Z f : ℚ) - (if f ∈ B then 1 else 0)) * matchingVector M f) = 0 := by
     simp only [sub_mul, Finset.sum_sub_distrib]
@@ -89,7 +93,7 @@ theorem IsBarrier.endsIn_of_matching (hb : F.IsBarrier) {M : Finset E}
     simp [hM.isFractional.degree]
   have heq := (Finset.sum_eq_zero_iff_of_nonneg
     (fun f _ ↦ mul_nonneg (hnon f) (hM.isFractional.nonneg f))).mp hs e (Finset.mem_univ _)
-  simp only [matchingVector, if_pos he, mul_one] at heq
+  simp only [matchingVector, ite_eq_left he, mul_one] at heq
   have hh := sub_eq_zero.mp heq
   change H.endsIn Z e = if e ∈ B then 1 else 0
   split_ifs at hh ⊢ <;> exact_mod_cast hh
@@ -118,7 +122,7 @@ theorem IsBarrier.not_of_brick (hb : F.IsBarrier) (hg : H.IsBrick)
     have hh := hb.endsIn F hg.matchingCovered e
     have hm : e ∈ F.odd.biUnion H.dangling := by
       by_contra hn
-      rw [if_neg hn] at hh
+      rw [ite_eq_right hn] at hh
       omega
     obtain ⟨Q, hQ, heQ⟩ := Finset.mem_biUnion.mp hm
     obtain ⟨j, hj, _, _⟩ := F.exists_end_of_mem_dangling (F.mem_odd.mp hQ).1 heQ
@@ -169,7 +173,7 @@ theorem IsBrick.isBicritical (hg : H.IsBrick) (hloop : ∀ e, H.endAt e 0 ≠ H.
   classical
   have hE : Nonempty E := by
     by_contra hn
-    haveI : IsEmpty E := not_nonempty_iff.mp hn
+    have : IsEmpty E := not_nonempty_iff.mp hn
     exact hg.notBipartite ⟨fun _ ↦ false, fun e ↦ isEmptyElim e⟩
   obtain ⟨M, hM, _⟩ := hg.matchingCovered.2 (Classical.choice hE)
   intro u v huv

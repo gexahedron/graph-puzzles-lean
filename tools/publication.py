@@ -49,7 +49,7 @@ def lean_code(text):
 
 def imports(path):
     code = lean_code(path.read_text())
-    return [name for match in re.finditer(r'^\s*import\s+(?:all\s+)?([^\n]+)', code, re.M)
+    return [name for match in re.finditer(r'^\s*(?:public\s+)?import\s+(?:all\s+)?([^\n]+)', code, re.M)
             for name in match[1].split()]
 
 
@@ -63,6 +63,30 @@ def safe_path(root, value):
     return path
 
 
+def check_comparisons(sources):
+    """Keep the per-paper interfaces separate from the proof libraries."""
+    papers = {Path(p).parent for p in sources if p.startswith('Palomar/')}
+    for paper in sorted(papers):
+        required = {'Challenge.lean', 'Solution.lean', 'formalization.yaml', 'comparator.json'}
+        for name in sorted(required):
+            if str(paper / name) not in sources:
+                raise ValueError(f'Missing {name} for {paper}')
+        config = json.loads(sources[str(paper / 'comparator.json')].read_text())
+        if set(config) != {'challenge_module', 'solution_module', 'theorem_names', 'permitted_axioms'}:
+            raise ValueError(f'Unexpected comparison fields for {paper}')
+        for name in ('Challenge', 'Solution'):
+            if config[name.lower() + '_module'] != '.'.join((*paper.parts, name)):
+                raise ValueError(f'Incorrect {name} module for {paper}')
+        if sorted(config['permitted_axioms']) != ['Classical.choice', 'Quot.sound', 'propext']:
+            raise ValueError(f'Unexpected axiom list for {paper}')
+        names = config['theorem_names']
+        if not names or len(set(names)) != len(names) or not all(isinstance(n, str) and n for n in names):
+            raise ValueError(f'Expected distinct theorem names for {paper}')
+        solution = sources[str(paper / 'Solution.lean')]
+        if any(m.startswith('Palomar.') for m in imports(solution)):
+            raise ValueError(f'Comparison imports another comparison module in {paper}')
+
+
 def check(root=ROOT, public_tree=False, manifest_path=MANIFEST):
     manifest = json.loads(safe_path(root, manifest_path).read_text())
     sources = {}
@@ -74,6 +98,7 @@ def check(root=ROOT, public_tree=False, manifest_path=MANIFEST):
         if not source.is_file():
             raise ValueError('Missing export file: ' + str(source))
         sources[item['target']] = source
+    check_comparisons(sources)
     allowed = set(manifest['modules'])
     if len(allowed) != len(manifest['modules']):
         raise ValueError('Duplicate module in the public manifest')
@@ -104,6 +129,17 @@ def check(root=ROOT, public_tree=False, manifest_path=MANIFEST):
     targets = set(sources)
     for target, source in sources.items():
         if source.suffix == '.lean':
+            text = source.read_text()
+            if not re.match(r'^module\b', lean_code(text).lstrip()) or len(text.splitlines()) > 10000:
+                raise ValueError('Invalid module header or excessive source length: ' + target)
+            if target.startswith('Palomar/') and source.name == 'Challenge.lean':
+                if len(text.splitlines()) > 1000 or len(text.encode()) > 102400:
+                    raise ValueError('Challenge too large: ' + target)
+                if any(not m.startswith(('Mathlib.', 'Lean.', 'Std.', 'Init.')) for m in imports(source)):
+                    raise ValueError('Non-library Challenge import: ' + target)
+            if target.startswith('Palomar/') and source.name == 'Solution.lean':
+                if re.search(r'\b(sorry|admit|native_decide|implemented_by)\b|^\s*(?:axiom|opaque|unsafe)\b', lean_code(text), re.M):
+                    raise ValueError('Proof shortcut in solution: ' + target)
             for dependency in imports(source):
                 if dependency == 'GraphPuzzlesResearch' or (dependency.startswith('GraphPuzzles.') and dependency not in allowed):
                     raise ValueError('Exported Lean file imports private work: ' + target)

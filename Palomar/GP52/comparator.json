@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Palomar.GP52.Challenge",
+  "solution_module": "Palomar.GP52.Solution",
+  "theorem_names": [
+    "Palomar.GP52.theorem_1_1_rad_ge",
+    "Palomar.GP52.theorem_1_1_attained",
+    "Palomar.GP52.theorem_1_1_phi",
+    "Palomar.GP52.theorem_1_1_orbit",
+    "Palomar.GP52.theorem_6_1_attach",
+    "Palomar.GP52.flowerJ3_iso",
+    "Palomar.GP52.corollary_6_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,4 +1,8 @@
-import GraphPuzzles.Bricks.NearBrick
+module
+
+public import GraphPuzzles.Bricks.NearBrick
+
+@[expose] public section
 
 /-! A nonbrick near-brick has a tight cut with a brace on one side. -/
 

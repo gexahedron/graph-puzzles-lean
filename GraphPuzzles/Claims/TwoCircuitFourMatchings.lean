@@ -1,4 +1,8 @@
-import GraphPuzzles.Results.TwoCircuitFourMatchings
+module
+
+public import GraphPuzzles.Results.TwoCircuitFourMatchings
+
+@[expose] public section
 
 namespace GraphPuzzles.Claims
 
@@ -83,7 +87,7 @@ theorem two_circuit_perfect_matching_index_four (F : H.TwoCircuitFactor)
     obtain ⟨i, hi⟩ := hcover f
     have hi3 : i.val < 3 := by omega
     refine ⟨⟨i.val, hi3⟩, ?_⟩
-    simpa only [N, dif_pos i.isLt] using hi
+    simpa only [N, dite_eq_left i.isLt] using hi
 
 /-- Paper Corollary 1.2, for each chosen factor consisting of two induced circuits. -/
 theorem permutation_four_matchings (F : H.TwoCircuitFactor) (_hF : F.IsInduced)

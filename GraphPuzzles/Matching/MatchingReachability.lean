@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.PathMatching
+module
+
+public import GraphPuzzles.Matching.PathMatching
+
+@[expose] public section
 
 /-! Connectivity between the holes of two near-perfect matchings. -/
 

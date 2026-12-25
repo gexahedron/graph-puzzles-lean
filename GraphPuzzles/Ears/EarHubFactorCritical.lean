@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.EarChordHub
+module
+
+public import GraphPuzzles.Ears.EarChordHub
+
+@[expose] public section
 
 /-! Factor-criticality of the last ear's interior together with its deleted hub. -/
 

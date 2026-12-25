@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Induction.EdgeDeletionInduction
+module
+
+public import GraphPuzzles.Reduction.Induction.EdgeDeletionInduction
+
+@[expose] public section
 
 /-! The nontightness prerequisite for the edge-deletion case. -/
 

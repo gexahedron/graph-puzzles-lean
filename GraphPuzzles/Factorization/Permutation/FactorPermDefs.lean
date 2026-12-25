@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphCycleCut
-import GraphPuzzles.Factorization.Bicritical.FactorParity
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycleCut
+public import GraphPuzzles.Factorization.Bicritical.FactorParity
+
+@[expose] public section
 
 /-!
 # Permutation graphs

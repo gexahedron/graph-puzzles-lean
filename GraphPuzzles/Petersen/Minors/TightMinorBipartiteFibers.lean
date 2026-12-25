@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.Minors.TightMinorFibers
-import GraphPuzzles.Petersen.Minors.TightPetersenBipartite
-import GraphPuzzles.Cuts.Contraction.BipartiteFiberLift
+module
+
+public import GraphPuzzles.Petersen.Minors.TightMinorFibers
+public import GraphPuzzles.Petersen.Minors.TightPetersenBipartite
+public import GraphPuzzles.Cuts.Contraction.BipartiteFiberLift
+
+@[expose] public section
 
 /-! In a near-brick, the fibers of a terminal Petersen model induce bipartite subgraphs. -/
 
@@ -24,12 +28,13 @@ theorem HasTightPetersenMinor.exists_bipartite_fiberModel {X : Finset V}
       petersen := hp
       cut := _
       strict := hs
-      selected_eq := by ext v; simp [TightVertexQuotient.preimage, TightVertexQuotient.refl] }
+      selected_eq := by ext v; rw [TightVertexQuotient.mem_preimage]; rfl }
     refine ⟨Q, ?_⟩
     intro w
     have he : Q.quotient.fiber w = {w} := by
       ext v
-      simp [Q, TightVertexQuotient.fiber, TightVertexQuotient.preimage, TightVertexQuotient.refl]
+      rw [TightVertexQuotient.mem_fiber, Finset.mem_singleton]
+      rfl
     rw [he]
     exact (bipartite_contract_of_card_le_one hn.matchingCovered.loopless
       (by simp : ({w} : Finset _).card ≤ 1)).induced_of_contract

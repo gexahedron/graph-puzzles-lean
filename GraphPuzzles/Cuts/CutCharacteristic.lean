@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.TightCutTransport
-import GraphPuzzles.Cuts.CohesiveUncrossing
+module
+
+public import GraphPuzzles.Cuts.TightCutTransport
+public import GraphPuzzles.Cuts.CohesiveUncrossing
+
+@[expose] public section
 
 /-!
 # The characteristic of a separating cut

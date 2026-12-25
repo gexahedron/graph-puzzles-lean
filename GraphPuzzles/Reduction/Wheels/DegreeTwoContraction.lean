@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelStructure
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelStructure
+
+@[expose] public section
 
 /-! The tight shore used when bicontracting a vertex of degree two. -/
 

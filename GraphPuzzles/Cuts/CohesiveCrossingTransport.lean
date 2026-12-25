@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CutCharacteristic
+module
+
+public import GraphPuzzles.Cuts.CutCharacteristic
+
+@[expose] public section
 
 /-! Extension of matchings from the uncrossed shores of a cohesive pair. -/
 

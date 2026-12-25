@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphTypes
+module
+
+public import GraphPuzzles.FinGraph.FinGraphTypes
+
+@[expose] public section
 
 /-!
 # Colour-open poles
@@ -230,17 +234,17 @@ section Perm
 
 theorem swapC_zero {α β : Color} (hα : α ≠ 0) (hβ : β ≠ 0) : swapC α β 0 = 0 := by
   unfold swapC
-  rw [if_neg (Ne.symm hα), if_neg (Ne.symm hβ)]
+  rw [ite_eq_right (Ne.symm hα), ite_eq_right (Ne.symm hβ)]
 
 theorem swapC_right (α β : Color) : swapC α β β = α := by
   unfold swapC
   by_cases h : β = α
-  · rw [if_pos h, h]
-  · rw [if_neg h, if_pos rfl]
+  · rw [ite_eq_left h, h]
+  · rw [ite_eq_right h, ite_eq_left rfl]
 
 theorem swapC_of_ne {α β κ : Color} (h1 : κ ≠ α) (h2 : κ ≠ β) : swapC α β κ = κ := by
   unfold swapC
-  rw [if_neg h1, if_neg h2]
+  rw [ite_eq_right h1, ite_eq_right h2]
 
 theorem eq_zero_or_pairing_of_eq (m : Fin 3) (t : Fin 4 → Color)
     (hpat : ∀ i, t i = t (pairing m i)) (hnc : ¬ ∀ i, t i = t 0) :
@@ -282,11 +286,11 @@ theorem exists_perm (t t' : Fin 4 → Color) (hv : Valid t) (hv' : Valid t') (hn
       unfold swapC at h
       by_cases h1 : t j₀ = t 0
       · exact hj₀ h1
-      · rw [if_neg h1] at h
+      · rw [ite_eq_right h1] at h
         by_cases h2 : t j₀ = t' 0
-        · rw [if_pos h2] at h
+        · rw [ite_eq_left h2] at h
           exact hj₀ (h2.trans h.symm)
-        · rw [if_neg h2] at h
+        · rw [ite_eq_right h2] at h
           exact h2 h
     have hδ₁0 : swapC (t 0) (t' 0) (t j₀) ≠ 0 := swapC_ne_zero (hn 0) (hn' 0) (hn j₀)
     refine ⟨fun κ ↦ swapC (swapC (t 0) (t' 0) (t j₀)) (t' j₀) (swapC (t 0) (t' 0) κ),
@@ -369,7 +373,7 @@ theorem colourable_of_same_type (hcl : Γ.IsClosed) {X : Finset ℕ} (hP : (Γ.p
       have e₁ : h₁.1 ∈ Γ.edgesIn X ∪ Γ.bd X := (mem_halfEdgesIn.mp m₁).1
       have e₂ : h₂.1 ∈ Γ.edgesIn X ∪ Γ.bd X := (mem_halfEdgesIn.mp m₂).1
       dsimp only at heq
-      rw [if_pos e₁, if_pos e₂] at heq
+      rw [ite_eq_left e₁, ite_eq_left e₂] at heq
       exact hc.unique_halfEdge hvX m₁ m₂ (hσinj heq)
     · have hvX' : v ∈ Γ.Vs \ X := Finset.mem_sdiff.mpr ⟨hv, hvX⟩
       have m₁ : h₁ ∈ (Γ.pole (Γ.Vs \ X)).halfEdgesIn (Γ.pole (Γ.Vs \ X)).Es v := by

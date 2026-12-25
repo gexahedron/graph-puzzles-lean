@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.GP42.Challenge",
+  "solution_module": "Palomar.GP42.Solution",
+  "theorem_names": [
+    "GraphPuzzles.Claims.GP42.two_circuit_four_matchings_prescribed",
+    "GraphPuzzles.Claims.GP42.two_circuit_perfect_matching_index_four",
+    "GraphPuzzles.Claims.GP42.permutation_four_matchings"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

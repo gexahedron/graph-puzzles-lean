@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.RestrictedBarrier
-import GraphPuzzles.Cuts.MinimalTightShore
+module
+
+public import GraphPuzzles.Matching.Barriers.RestrictedBarrier
+public import GraphPuzzles.Cuts.MinimalTightShore
+
+@[expose] public section
 
 /-! The spanning edge restriction used in the ELP tight-cut argument. -/
 

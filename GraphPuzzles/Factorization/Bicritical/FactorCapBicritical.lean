@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+
+@[expose] public section
 
 /-!
 # The cap factor of a bicritical snark is bicritical
@@ -225,13 +229,13 @@ theorem capPole_new_old {d x : ℕ} (hd : d ∈ Δ.bd Y) (hx : x ∈ Y) :
   have hbd : ∀ k, bdEmb hPY k ∈ Δ.bd Y := fun k ↦ by
     rw [← dangling_pole]; exact bdEmb_mem hPY k
   by_cases hd₁ : d ∈ couple₁ hPY m
-  · rw [if_pos hd₁]
+  · rw [ite_eq_left hd₁]
     have hd'₁ : d' ∈ couple₁ hPY m := hd'c.mpr hd₁
     exact capPole_assemble_w hY hPY m hx (Finset.mem_sdiff.mp hyV).2 hc
       (hcut _ (hbd _) (fun h ↦ bdEmb_other_notMem_couple₁ m hPY (h ▸ hd'₁)))
       (hcut _ (hbd _) (fun h ↦ bdEmb_pairing_other_notMem_couple₁ m hPY (h ▸ hd'₁)))
       (hne.1 hd'₁)
-  · rw [if_neg hd₁]
+  · rw [ite_eq_right hd₁]
     have hd'₁ : d' ∉ couple₁ hPY m := fun h ↦ hd₁ (hd'c.mp h)
     exact capPole_assemble_u hY hPY m hx (Finset.mem_sdiff.mp hyV).2 hc
       (hcut _ (hbd _) (fun h ↦ hd'₁ (h ▸ Finset.mem_insert_self _ _)))
@@ -254,12 +258,12 @@ theorem cap_isBicritical : (cap hPY m).IsBicritical := by
   have hu : ∀ x ∈ Y, ((cap hPY m).pole ((cap hPY m).Vs \ {freshV (Δ.pole Y), x})).Colourable := by
     intro x hx
     have := capPole_new_old hcl hcub hnc hb hg5 hc4 hY hPY hPYc m hhet hbd0 hx
-    rwa [if_pos hc0] at this
+    rwa [ite_eq_left hc0] at this
   have hw : ∀ x ∈ Y,
       ((cap hPY m).pole ((cap hPY m).Vs \ {freshV (Δ.pole Y) + 1, x})).Colourable := by
     intro x hx
     have := capPole_new_old hcl hcub hnc hb hg5 hc4 hY hPY hPYc m hhet hbdo hx
-    rwa [if_neg hco] at this
+    rwa [ite_eq_right hco] at this
   rw [cap_Vs, Finset.mem_insert, Finset.mem_insert] at ha hb'
   rcases ha with rfl | rfl | ha <;> rcases hb' with rfl | rfl | hb'
   · exact absurd rfl hab

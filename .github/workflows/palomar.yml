@@ -1,0 +1,47 @@
+name: Palomar mechanical preflight
+on:
+  push:
+    branches: ['palomar/verify-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+
+# Each job verifies exactly one Challenge and its associated metadata at the pushed SHA.
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        include:
+          - paper: GP23
+            request: checkgp23001
+          - paper: GP34
+            request: checkgp34001
+          - paper: GP35
+            request: checkgp35001
+          - paper: GP41
+            request: checkgp41001
+          - paper: GP42
+            request: checkgp42001
+          - paper: GP43
+            request: checkgp43001
+          - paper: GP52
+            request: checkgp52001
+          - paper: GP53
+            request: checkgp53001
+          - paper: GP54
+            request: checkgp54001
+    name: ${{ matrix.paper }}
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: ${{ matrix.request }}
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"comparator_config_path":"Palomar/${{ matrix.paper }}/comparator.json",
+         "formalization_metadata_path":"Palomar/${{ matrix.paper }}/formalization.yaml",
+         "authorization_relationship":"I am a responsible author or maintainer"}

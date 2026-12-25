@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.SeparatingCut
-import Mathlib.Combinatorics.Hall.Basic
+module
+
+public import GraphPuzzles.Cuts.SeparatingCut
+public import Mathlib.Combinatorics.Hall.Basic
+
+@[expose] public section
 
 /-!
 # König's theorem for cubic bipartite multigraphs
@@ -57,9 +61,9 @@ theorem endsIn_le_one {S : Finset V} (hS : ∀ v ∈ S, c v = true) (e : E) :
     hc e ((hS _ h0).trans (hS _ h1).symm)
   by_cases h0 : H.endAt e 0 ∈ S <;> by_cases h1 : H.endAt e 1 ∈ S
   · exact absurd ⟨h0, h1⟩ hnot
-  · rw [if_pos h0, if_neg h1, if_pos ⟨0, h0⟩]
-  · rw [if_neg h0, if_pos h1, if_pos ⟨1, h1⟩]
-  · rw [if_neg h0, if_neg h1, if_neg (fun ⟨i, hi⟩ ↦ by
+  · rw [ite_eq_left h0, ite_eq_right h1, ite_eq_left ⟨0, h0⟩]
+  · rw [ite_eq_right h0, ite_eq_left h1, ite_eq_left ⟨1, h1⟩]
+  · rw [ite_eq_right h0, ite_eq_right h1, ite_eq_right (fun ⟨i, hi⟩ ↦ by
       rcases fin2_cases i with rfl | rfl
       · exact h0 hi
       · exact h1 hi)]
@@ -263,16 +267,16 @@ theorem exists_properOff_of_bipartite {H : LoopMultigraph V E} (hCubic : ∀ v, 
     simp only [g] at heq
     by_cases ha : h₁.1.1 ∈ M₁ <;> by_cases hb : h₂.1.1 ∈ M₁
     · exact key M₁ hM₁ ha hb
-    · rw [if_pos ha, if_neg hb] at heq
+    · rw [ite_eq_left ha, ite_eq_right hb] at heq
       split_ifs at heq <;> exact absurd heq (by decide)
-    · rw [if_neg ha, if_pos hb] at heq
+    · rw [ite_eq_right ha, ite_eq_left hb] at heq
       split_ifs at heq <;> exact absurd heq (by decide)
-    · rw [if_neg ha, if_neg hb] at heq
+    · rw [ite_eq_right ha, ite_eq_right hb] at heq
       by_cases ha' : h₁.1.1 ∈ M₂ <;> by_cases hb' : h₂.1.1 ∈ M₂
       · exact key M₂ hM₂ ha' hb'
-      · rw [if_pos ha', if_neg hb'] at heq
+      · rw [ite_eq_left ha', ite_eq_right hb'] at heq
         exact absurd heq (by decide)
-      · rw [if_neg ha', if_pos hb'] at heq
+      · rw [ite_eq_right ha', ite_eq_left hb'] at heq
         exact absurd heq (by decide)
       · exact key _ h1 (Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, ha⟩, ha'⟩)
           (Finset.mem_sdiff.mpr ⟨Finset.mem_sdiff.mpr ⟨Finset.mem_univ _, hb⟩, hb'⟩)

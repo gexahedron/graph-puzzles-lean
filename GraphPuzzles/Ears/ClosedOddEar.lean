@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.EdgeChainOperations
-import GraphPuzzles.Ears.OddEarMatching
+module
+
+public import GraphPuzzles.Ears.EdgeChainOperations
+public import GraphPuzzles.Ears.OddEarMatching
+
+@[expose] public section
 
 /-! Degree counting on labelled paths and the odd circuit supplied by a first ear. -/
 

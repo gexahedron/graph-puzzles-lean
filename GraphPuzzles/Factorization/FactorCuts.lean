@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorAtom
+module
+
+public import GraphPuzzles.Factorization.FactorAtom
+
+@[expose] public section
 
 /-!
 # Structure of cycle-separating `4`-cuts

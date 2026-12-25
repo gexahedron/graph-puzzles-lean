@@ -1,4 +1,8 @@
-import GraphPuzzles.Reduction.Removable.RemovableCut
+module
+
+public import GraphPuzzles.Reduction.Removable.RemovableCut
+
+@[expose] public section
 
 /-! Removable edges of solid near-bricks preserve the near-brick property. -/
 
@@ -24,7 +28,7 @@ theorem IsPerfectMatching.bipartite_of_deleteEdge {e : E}
   have hh := sum_vertexWeight_degree (H := H) p (matchingVector M)
   simp only [hM.isFractional.degree, mul_one, hz] at hh
   rw [Finset.sum_eq_single e] at hh
-  · simp only [matchingVector, if_pos he, one_mul] at hh
+  · simp only [matchingVector, ite_eq_left he, one_mul] at hh
     refine ⟨c, fun f ↦ ?_⟩
     by_cases hf : f = e
     · subst f

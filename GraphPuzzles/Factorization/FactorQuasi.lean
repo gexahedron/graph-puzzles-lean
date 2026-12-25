@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.FactorJoinCap
-import GraphPuzzles.Factorization.Diamond.FactorDiamondMain
+module
+
+public import GraphPuzzles.Factorization.FactorJoinCap
+public import GraphPuzzles.Factorization.Diamond.FactorDiamondMain
+
+@[expose] public section
 
 /-!
 # The quasiatomic case (Chladný–Škoviera, Proposition 8.2)

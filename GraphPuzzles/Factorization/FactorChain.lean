@@ -1,7 +1,11 @@
-import Mathlib.Data.Multiset.AddSub
-import Mathlib.Algebra.Order.Group.Multiset
-import Mathlib.Tactic.Cases
-import GraphPuzzles.Core.Tactics
+module
+
+public import Mathlib.Data.Multiset.AddSub
+public import Mathlib.Algebra.Order.Group.Multiset
+public import Mathlib.Tactic.Cases
+public import GraphPuzzles.Core.Tactics
+
+@[expose] public section
 
 /-!
 # Abstract unique factorisation
@@ -92,7 +96,7 @@ theorem MRel.symm {M N : Multiset α} (h : S.MRel M N) : S.MRel N M := by
   exact Multiset.rel_flip.mpr h
 
 theorem MRel.trans {M N K : Multiset α} (h₁ : S.MRel M N) (h₂ : S.MRel N K) : S.MRel M K := by
-  haveI : IsTrans α S.R := ⟨fun _ _ _ ↦ S.R_trans⟩
+  have : IsTrans α S.R := ⟨fun _ _ _ ↦ S.R_trans⟩
   exact Multiset.Rel.trans S.R h₁ h₂
 
 theorem MRel.add {M N K L : Multiset α} (h₁ : S.MRel M N) (h₂ : S.MRel K L) :

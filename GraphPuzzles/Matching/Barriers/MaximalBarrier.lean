@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.ComponentRefinement
+module
+
+public import GraphPuzzles.Matching.Barriers.ComponentRefinement
+
+@[expose] public section
 
 /-!
 # Maximal barriers

@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenAddedEdgeCertificate
-import GraphPuzzles.Petersen.PetersenCuts
-import GraphPuzzles.Reduction.Parallel.ParallelReduction
-import GraphPuzzles.Reduction.Removable.EdgeRestriction
+module
+
+public import GraphPuzzles.Petersen.PetersenAddedEdgeCertificate
+public import GraphPuzzles.Petersen.PetersenCuts
+public import GraphPuzzles.Reduction.Parallel.ParallelReduction
+public import GraphPuzzles.Reduction.Removable.EdgeRestriction
+
+@[expose] public section
 
 namespace GraphPuzzles.LoopMultigraph
 
@@ -23,7 +27,7 @@ private noncomputable def petersenAddedReduction {e : E}
     · let g := f.edgeEquiv.symm ⟨t.val, ht⟩
       refine ⟨g.val, ?_⟩
       have hg : g.val ≠ e := (Finset.mem_erase.mp g.property).1
-      simp only [petersenAddedEdgeMap, dif_neg hg]
+      simp only [petersenAddedEdgeMap, dite_eq_right hg]
       change (f.edgeEquiv (f.edgeEquiv.symm ⟨t.val, ht⟩)).castSucc = t
       simp only [Equiv.apply_symm_apply]
       exact Fin.ext rfl

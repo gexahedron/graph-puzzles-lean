@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.FactorPoleIso
-import GraphPuzzles.FinGraph.FinGraphIsoMk
+module
+
+public import GraphPuzzles.Factorization.FactorPoleIso
+public import GraphPuzzles.FinGraph.FinGraphIsoMk
+
+@[expose] public section
 
 /-!
 # The canonical double completion
@@ -27,13 +31,13 @@ noncomputable def partner (d : ℕ) : ℕ :=
 
 theorem partner_bdEmb (k : Fin 4) : partner hP m (bdEmb hP k) = bdEmb hP (pairing m k) := by
   unfold partner
-  rw [dif_pos (bdEmb_mem hP k)]
+  rw [dite_eq_left (bdEmb_mem hP k)]
   congr 2
   exact bdEmb_injective hP (exists_bdEmb_eq hP (bdEmb_mem hP k)).choose_spec
 
 theorem partner_of_notMem {d : ℕ} (hd : d ∉ P.dangling) : partner hP m d = d := by
   unfold partner
-  rw [dif_neg hd]
+  rw [dite_eq_right hd]
 
 theorem partner_mem {d : ℕ} (hd : d ∈ P.dangling) : partner hP m d ∈ P.dangling := by
   obtain ⟨k, rfl⟩ := exists_bdEmb_eq hP hd
@@ -165,24 +169,24 @@ theorem can_ends_thru {e : ℕ} (he : e ∈ SX ∩ SW) (i : Fin 2) :
     (can Δ M SX SW pX pW gX gW).ends e i =
       if i = 0 then thruEnd Δ M SX SW pX gX e else thruEnd Δ M SW SX pW gW e := by
   show (if e ∈ SX ∩ SW then _ else _) = _
-  rw [if_pos he]
+  rw [ite_eq_left he]
 
 theorem can_ends_X {e : ℕ} (he : e ∉ SX ∩ SW) (h : e ∈ SX \ SW ∨ e = tokE Δ SX SW) (i : Fin 2) :
     (can Δ M SX SW pX pW gX gW).ends e i = sideEnds Δ M SX SW pX gX e i := by
   show (if e ∈ SX ∩ SW then _ else if _ then _ else _) = _
-  rw [if_neg he, if_pos h]
+  rw [ite_eq_right he, ite_eq_left h]
 
 theorem can_ends_W {e : ℕ} (he : e ∉ SX ∩ SW) (h₁ : ¬ (e ∈ SX \ SW ∨ e = tokE Δ SX SW))
     (h : e ∈ SW \ SX ∨ e = tokE Δ SW SX) (i : Fin 2) :
     (can Δ M SX SW pX pW gX gW).ends e i = sideEnds Δ M SW SX pW gW e i := by
   show (if e ∈ SX ∩ SW then _ else if _ then _ else if _ then _ else _) = _
-  rw [if_neg he, if_neg h₁, if_pos h]
+  rw [ite_eq_right he, ite_eq_right h₁, ite_eq_left h]
 
 theorem can_ends_old {e : ℕ} (he : e ∉ SX ∩ SW) (h₁ : ¬ (e ∈ SX \ SW ∨ e = tokE Δ SX SW))
     (h₂ : ¬ (e ∈ SW \ SX ∨ e = tokE Δ SW SX)) (i : Fin 2) :
     (can Δ M SX SW pX pW gX gW).ends e i = Δ.ends e i := by
   show (if e ∈ SX ∩ SW then _ else if _ then _ else if _ then _ else _) = _
-  rw [if_neg he, if_neg h₁, if_neg h₂]
+  rw [ite_eq_right he, ite_eq_right h₁, ite_eq_right h₂]
 
 /-- The distinguished element lies in `S \ T`. -/
 theorem first_mem (h : (S \ T).Nonempty) : first S T ∈ S \ T := by
@@ -232,14 +236,14 @@ noncomputable def canSymm (hSX : SX ⊆ Δ.Es) (hSW : SW ⊆ Δ.Es) (hX : (SX \ 
     (fun e ↦ decide (e ∈ SX ∩ SW)) (by
       intro e he i
       by_cases hthru : e ∈ SX ∩ SW
-      · simp only [hthru, decide_true, sw, if_true]
+      · simp only [hthru, decide_true, sw, ite_true]
         have hthru' : e ∈ SW ∩ SX := by rw [Finset.inter_comm]; exact hthru
         rw [can_ends_thru _ _ _ _ _ _ _ _ hthru, can_ends_thru _ _ _ _ _ _ _ _ hthru']
         have hi : i = 0 ∨ i = 1 := by omega
         rcases hi with rfl | rfl
         · rw [Iso.rev_zero']; simp
         · rw [Iso.rev_one']; simp
-      · simp only [hthru, decide_false, sw, Bool.false_eq_true, if_false]
+      · simp only [hthru, decide_false, sw, Bool.false_eq_true, ite_false]
         have hthru' : e ∉ SW ∩ SX := by rw [Finset.inter_comm]; exact hthru
         by_cases hX' : e ∈ SX \ SW ∨ e = tokE Δ SX SW
         · rw [can_ends_X _ _ _ _ _ _ _ _ hthru hX']

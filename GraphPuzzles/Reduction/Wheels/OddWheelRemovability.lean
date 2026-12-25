@@ -1,5 +1,9 @@
-import GraphPuzzles.Reduction.Wheels.OddWheel
-import GraphPuzzles.Reduction.Parallel.ParallelEdges
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheel
+public import GraphPuzzles.Reduction.Parallel.ParallelEdges
+
+@[expose] public section
 
 /-! Removability of spokes of odd wheels with rim length at least five. -/
 

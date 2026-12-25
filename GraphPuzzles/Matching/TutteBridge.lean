@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.MatchingCovered
-import Mathlib.Combinatorics.SimpleGraph.Tutte
+module
+
+public import GraphPuzzles.Matching.MatchingCovered
+public import Mathlib.Combinatorics.SimpleGraph.Tutte
+
+@[expose] public section
 
 /-!
 # Bridge to Tutte's theorem

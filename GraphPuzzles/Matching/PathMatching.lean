@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.MatchingOn
-import Mathlib.Data.List.Chain
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+public import Mathlib.Data.List.Chain
+
+@[expose] public section
 
 /-! Pairing consecutive vertices of an even path. -/
 
@@ -17,7 +21,7 @@ theorem exists_matchingOn_of_even_chain (l : List V) (hn : l.Nodup)
   | nil => exact ⟨∅, by simp [IsPerfectMatchingOn]⟩
   | singleton a => simp at he
   | cons_cons a b l ih =>
-    obtain ⟨e, heab⟩ := hc.rel_head
+    obtain ⟨e, heab⟩ := hc.rel
     have hna := List.nodup_cons.mp hn
     have hnb := List.nodup_cons.mp hna.2
     have hab : a ≠ b := fun h ↦ hna.1 (by simp [h])

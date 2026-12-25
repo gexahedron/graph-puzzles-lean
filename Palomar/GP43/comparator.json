@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.GP43.Challenge",
+  "solution_module": "Palomar.GP43.Solution",
+  "theorem_names": [
+    "GraphPuzzles.SixPoles.Palomar.five_obstructions",
+    "GraphPuzzles.SixPoles.Palomar.problem79",
+    "GraphPuzzles.SixPoles.Palomar.critical_defect_three_iff"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

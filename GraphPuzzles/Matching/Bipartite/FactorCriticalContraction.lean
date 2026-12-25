@@ -1,7 +1,11 @@
-import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
-import GraphPuzzles.Matching.Barriers.VertexMatchingBarrier
-import GraphPuzzles.Matching.Bipartite.FactorCriticalBipartite
-import GraphPuzzles.Cuts.CutWitness
+module
+
+public import GraphPuzzles.Cuts.Contraction.ContractionBarrierLift
+public import GraphPuzzles.Matching.Barriers.VertexMatchingBarrier
+public import GraphPuzzles.Matching.Bipartite.FactorCriticalBipartite
+public import GraphPuzzles.Cuts.CutWitness
+
+@[expose] public section
 
 /-! Campos–Lucchesi Proposition 5.11: contracting the complement of a
 factor-critical odd shore of a brick gives a bicritical matching-covered graph. -/
@@ -18,7 +22,7 @@ theorem IsPerfectMatchingOn.contract_shore {X S : Finset V} {M : Finset E}
   constructor
   · intro e he k
     have hk := hM.1 e.1 ((mem_contractMatching X M e).mp he) k
-    rw [contract_endAt, dif_pos (hS hk), some_mem_contractShore]
+    rw [contract_endAt, dite_eq_left (hS hk), some_mem_contractShore]
     exact hk
   · intro w hw
     cases w with

@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.MatchingContraction
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Matching.MatchingContraction
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Deleting the endpoints of a separating-cut edge leaves a patch avoiding the cut. -/
 

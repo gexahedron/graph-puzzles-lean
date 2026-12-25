@@ -1,7 +1,11 @@
-import GraphPuzzles.FinGraph.FinGraph
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.Algebra.Field.ZMod
+module
+
+public import GraphPuzzles.FinGraph.FinGraph
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+public import Mathlib.Algebra.Field.ZMod
+
+@[expose] public section
 
 /-!
 # Even edge sets, the forest bound, and small acyclic vertex sets
@@ -138,8 +142,8 @@ theorem sumMap_boundaryMap (X : Finset ℕ) (x : Γ.edgesIn X → F₂) :
   have : ∑ v : X, Γ.inc v.1 e.1 = 0 := by
     rw [Finset.sum_coe_sort X (fun v ↦ Γ.inc v e.1)]
     unfold inc
-    rw [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq, if_pos (hmem 0),
-      if_pos (hmem 1)]
+    rw [Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.sum_ite_eq, ite_eq_left (hmem 0),
+      ite_eq_left (hmem 1)]
     decide
   rw [this, mul_zero]
 
@@ -164,8 +168,8 @@ theorem even_of_mem_ker (X : Finset ℕ) {x : Γ.edgesIn X → F₂}
     apply Finset.sum_congr rfl
     intro e _
     rcases F₂_eq_zero_or_one (x e) with h | h
-    · rw [h, if_neg (by decide), zero_mul]
-    · rw [h, if_pos rfl, one_mul]
+    · rw [h, ite_eq_right (by decide), zero_mul]
+    · rw [h, ite_eq_left rfl, one_mul]
   rw [hsum]
   by_cases hv : v ∈ X
   · have h0 : Γ.boundaryMap X x = 0 := LinearMap.mem_ker.mp hx
@@ -176,7 +180,7 @@ theorem even_of_mem_ker (X : Finset ℕ) {x : Γ.edgesIn X → F₂}
     have h0 : Γ.ends e.1 0 ≠ v := fun h ↦ hv (h ▸ hmem 0)
     have h1 : Γ.ends e.1 1 ≠ v := fun h ↦ hv (h ▸ hmem 1)
     unfold inc
-    rw [if_neg h0, if_neg h1]
+    rw [ite_eq_right h0, ite_eq_right h1]
     simp
 
 /-- A vertex set spanning no cycle spans fewer edges than it has vertices. -/
@@ -269,13 +273,13 @@ theorem endsIn_of_mem_crossEdges {X Y : Finset ℕ} (_hXY : Disjoint X Y) {e : �
   rw [Finset.mem_union] at h0 h1
   by_cases a0 : Γ.ends e 0 ∈ X
   · have a1 : Γ.ends e 1 ∉ X := fun a1 ↦ hnot (Or.inl ⟨hEs, fun i ↦ by fin_cases i <;> assumption⟩)
-    rw [if_pos a0, if_neg a1]
+    rw [ite_eq_left a0, ite_eq_right a1]
   · have b0 : Γ.ends e 0 ∈ Y := h0.resolve_left a0
     have a1 : Γ.ends e 1 ∈ X := by
       by_contra a1
       have b1 : Γ.ends e 1 ∈ Y := h1.resolve_left a1
       exact hnot (Or.inr ⟨hEs, fun i ↦ by fin_cases i <;> assumption⟩)
-    rw [if_neg a0, if_pos a1]
+    rw [ite_eq_right a0, ite_eq_left a1]
 
 /-- An even edge set inside a disjoint union uses an even number of cross edges. -/
 theorem even_card_inter_crossEdges {X Y F : Finset ℕ} (hXV : X ⊆ Γ.Vs) (hXY : Disjoint X Y)
@@ -315,8 +319,8 @@ theorem even_card_inter_crossEdges {X Y F : Finset ℕ} (hXV : X ⊆ Γ.Vs) (hXY
     apply Finset.sum_eq_zero
     intro e he
     have h := (mem_edgesIn.mp (Finset.mem_inter.mp he).2).2
-    rw [endsIn_eq, if_neg (Finset.disjoint_right.mp hXY (h 0)),
-      if_neg (Finset.disjoint_right.mp hXY (h 1))]
+    rw [endsIn_eq, ite_eq_right (Finset.disjoint_right.mp hXY (h 0)),
+      ite_eq_right (Finset.disjoint_right.mp hXY (h 1))]
     rfl
   rw [hY] at hL
   simp only [Finset.sum_const, smul_eq_mul, mul_one, add_zero] at hL
@@ -364,7 +368,7 @@ theorem not_hasCycle_union {X Y : Finset ℕ} (hXV : X ⊆ Γ.Vs)
           have h := (mem_edgesIn.mp hY').2
           have e0 : Γ.ends e 0 ≠ v := fun h' ↦ Finset.disjoint_left.mp hXY hv (h' ▸ h 0)
           have e1 : Γ.ends e 1 ≠ v := fun h' ↦ Finset.disjoint_left.mp hXY hv (h' ▸ h 1)
-          rw [if_neg e0, if_neg e1]
+          rw [ite_eq_right e0, ite_eq_right e1]
           rfl
         rw [h0, add_zero]
         congr 1
@@ -390,7 +394,7 @@ theorem not_hasCycle_union {X Y : Finset ℕ} (hXV : X ⊆ Γ.Vs)
           have h := (mem_edgesIn.mp hX').2
           have e0 : Γ.ends e 0 ≠ v := fun h' ↦ Finset.disjoint_right.mp hXY hv (h' ▸ h 0)
           have e1 : Γ.ends e 1 ≠ v := fun h' ↦ Finset.disjoint_right.mp hXY hv (h' ▸ h 1)
-          rw [if_neg e0, if_neg e1]
+          rw [ite_eq_right e0, ite_eq_right e1]
           rfl
         rw [h0, add_zero]
         congr 1
@@ -403,10 +407,10 @@ theorem not_hasCycle_union {X Y : Finset ℕ} (hXV : X ⊆ Γ.Vs)
       exact hv (hi ▸ h)
   have hXe : F ∩ Γ.edgesIn X = ∅ := by
     by_contra h
-    exact hX ⟨_, Finset.inter_subset_right, Finset.nonempty_iff_ne_empty.mpr h, hevX⟩
+    exact hX ⟨_, Finset.inter_subset_right, Finset.ne_empty_iff_nonempty.mp h, hevX⟩
   have hYe : F ∩ Γ.edgesIn Y = ∅ := by
     by_contra h
-    exact hY ⟨_, Finset.inter_subset_right, Finset.nonempty_iff_ne_empty.mpr h, hevY⟩
+    exact hY ⟨_, Finset.inter_subset_right, Finset.ne_empty_iff_nonempty.mp h, hevY⟩
   obtain ⟨e, he⟩ := hne
   rcases hsplit e he with h | h
   · have : e ∈ F ∩ Γ.edgesIn X := Finset.mem_inter.mpr ⟨he, h⟩

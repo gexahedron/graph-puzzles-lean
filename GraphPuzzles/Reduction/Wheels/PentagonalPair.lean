@@ -1,6 +1,10 @@
-import GraphPuzzles.Petersen.PetersenMatching
-import GraphPuzzles.Ears.ClosedOddEar
-import Mathlib.Data.ZMod.Defs
+module
+
+public import GraphPuzzles.Petersen.PetersenMatching
+public import GraphPuzzles.Ears.ClosedOddEar
+public import Mathlib.Data.ZMod.Defs
+
+@[expose] public section
 
 /-! Two pentagons joined by a permutation matching. -/
 
@@ -59,7 +63,7 @@ permutation is one of the two pentagram orientations, up to an inner rotation. -
 theorem eq_pentagramPermutation_of_no_common_adjacent (σ : Equiv.Perm (Fin 5))
     (hn : ∀ i, ¬ PentagonAdjacent (σ i) (σ (i + 1))) :
     ∃ b : Bool, σ = pentagramPermutation (σ 0) b := by
-  letI : CommRing (Fin 5) := Fin.instCommRing 5
+  let : CommRing (Fin 5) := Fin.instCommRing 5
   have step (s : Fin 5) (hs : s = 2 ∨ s = 3) (h1 : σ 1 = σ 0 + s) :
       ∀ i : Fin 5, σ i = σ 0 + s * i := by
     have h2 : σ 2 = σ 1 + s := pentagon_no_backtrack _ _ _ s hs h1
@@ -141,7 +145,7 @@ theorem pentagonalPair_exists_three_of_common_adjacent (σ : Equiv.Perm (Fin 5))
     apply pentagonalThreeMatching_isPerfectMatching
     exact Or.inr ⟨rfl, congrArg (fun j : Fin 5 ↦ ((1 : Fin 2), j)) h.symm⟩
 
-private def pentagonalLayerPerm {n : ℕ} (π : Fin n → Equiv.Perm (Fin 5)) :
+def pentagonalLayerPerm {n : ℕ} (π : Fin n → Equiv.Perm (Fin 5)) :
     Equiv.Perm (Fin n × Fin 5) where
   toFun v := (v.1, π v.1 v.2)
   invFun v := (v.1, (π v.1).symm v.2)

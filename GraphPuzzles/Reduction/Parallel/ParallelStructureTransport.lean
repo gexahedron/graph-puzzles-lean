@@ -1,7 +1,11 @@
-import GraphPuzzles.Reduction.Parallel.ParallelMatchingTransport
-import GraphPuzzles.Reduction.Parallel.ParallelEdges
-import GraphPuzzles.Bricks.NearBrick
-import GraphPuzzles.Cuts.CutCharacteristic
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelMatchingTransport
+public import GraphPuzzles.Reduction.Parallel.ParallelEdges
+public import GraphPuzzles.Bricks.NearBrick
+public import GraphPuzzles.Cuts.CutCharacteristic
+
+@[expose] public section
 
 /-! Structural properties preserved by identifying parallel edge labels. -/
 

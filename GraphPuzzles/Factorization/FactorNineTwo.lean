@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.FactorTransport
+module
+
+public import GraphPuzzles.Factorization.FactorTransport
+
+@[expose] public section
 
 /-!
 # Chladný–Škoviera, Lemma 9.2
@@ -73,19 +77,19 @@ theorem cap_bd_insert_w {Y : Finset ℕ} (hP : (Δ.pole Y).IsPole4) (m : Fin 3) 
       rw [Iso.rev_zero'] at h2
       rw [h1, h2]
       by_cases hc : e ∈ couple₁ hP m
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         simp only [hc, hZw, false_or, not_true_eq_false, false_iff, hwu, hu]
         tauto
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         simp only [hc, hZw, false_or, not_false_eq_true, true_iff, true_or]
         tauto
     · rw [hii] at h1 h2 hZw ⊢
       rw [Iso.rev_one'] at h2
       rw [h1, h2]
       by_cases hc : e ∈ couple₁ hP m
-      · rw [if_pos hc]
+      · rw [ite_eq_left hc]
         simp only [hc, hZw, false_or, not_true_eq_false, false_iff, hwu, hu]
-      · rw [if_neg hc]
+      · rw [ite_eq_right hc]
         simp only [hc, hZw, false_or, not_false_eq_true, true_iff, true_or]
   have key_i : ∀ (he : e ∈ (Δ.pole Y).Es), e ∉ (Δ.pole Y).dangling →
       ((¬ (((cap hP m).ends e 0 = freshV (Δ.pole Y) + 1 ∨ (cap hP m).ends e 0 ∈ Z) ↔
@@ -172,7 +176,7 @@ theorem no_couple_in_cut {A Y : Finset ℕ} (hA : Δ.CycSep A) (hY : Δ.CycSep Y
       rw [← hpair, pairing_involutive, Finset.pair_comm]
   -- `K = Y \ A` is nonempty
   have hKne : (Y \ A).Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]
+    rw [Finset.ne_empty_iff_nonempty.symm]
     intro h
     exact hne (Finset.sdiff_eq_empty_iff_subset.mp h |> fun h ↦ Finset.Subset.antisymm h hAY)
   have hA4 : (Δ.bd A).card = 4 := hA.2.1
@@ -349,10 +353,10 @@ theorem no_couple_in_cut {A Y : Finset ℕ} (hA : Δ.CycSep A) (hY : Δ.CycSep Y
       rw [Finset.mem_insert, Finset.mem_singleton] at hf
       rcases hf with rfl | rfl
       · rw [join_ends_new₁, join_ends_new₁]
-        simp only [if_true, one_ne_zero, if_false]
+        simp only [ite_true, one_ne_zero, ite_false]
         rw [hends, hends, hpairs 0]
       · rw [join_ends_new₂, join_ends_new₂]
-        simp only [if_true, one_ne_zero, if_false]
+        simp only [ite_true, one_ne_zero, ite_false]
         rw [hends, hends, hpairs (other m)]
     have hbdA : Q.bd A = Δ.bd A \ Δ.bd Y := by
       rw [hQ, join_bd_old hPY m hAY hYV]

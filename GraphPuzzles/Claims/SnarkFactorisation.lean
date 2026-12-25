@@ -1,4 +1,8 @@
-import GraphPuzzles.Results.SnarkFactorisation
+module
+
+public import GraphPuzzles.Results.SnarkFactorisation
+
+@[expose] public section
 
 namespace GraphPuzzles.Claims
 

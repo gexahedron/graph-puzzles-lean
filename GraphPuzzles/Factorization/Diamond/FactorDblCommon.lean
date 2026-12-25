@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Diamond.FactorCanon
-import GraphPuzzles.Factorization.FactorProjection
+module
+
+public import GraphPuzzles.Factorization.Diamond.FactorCanon
+public import GraphPuzzles.Factorization.FactorProjection
+
+@[expose] public section
 
 /-!
 # Common facts for the double completions
@@ -56,16 +60,16 @@ theorem tok_eq_of_partner {Δ : FinGraph} {S T : Finset ℕ} (hS : P.dangling = 
   rw [hp d hd] at key
   unfold tok
   by_cases h : d = first P.dangling T ∨ p' d = first P.dangling T
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have := key.mpr h
     by_cases h1 : d ∈ couple₁ hP m
-    · rw [if_pos h1, if_pos (this.mp h1)]
-    · rw [if_neg h1, if_neg (fun h' ↦ h1 (this.mpr h'))]
-  · rw [if_neg h]
+    · rw [ite_eq_left h1, ite_eq_left (this.mp h1)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h' ↦ h1 (this.mpr h'))]
+  · rw [ite_eq_right h]
     have : ¬ (d ∈ couple₁ hP m ↔ first P.dangling T ∈ couple₁ hP m) := fun h' ↦ h (key.mp h')
     by_cases h1 : d ∈ couple₁ hP m
-    · rw [if_pos h1, if_neg (fun h' ↦ this ⟨fun _ ↦ h', fun _ ↦ h1⟩)]
-    · rw [if_neg h1, if_pos (by
+    · rw [ite_eq_left h1, ite_eq_right (fun h' ↦ this ⟨fun _ ↦ h', fun _ ↦ h1⟩)]
+    · rw [ite_eq_right h1, ite_eq_left (by
         by_contra h'
         exact this ⟨fun h'' ↦ absurd h'' h1, fun h'' ↦ absurd h'' h'⟩)]
 
@@ -80,16 +84,16 @@ theorem tok_eq_of_iff {Δ : FinGraph} {S T : Finset ℕ} (p' : ℕ → ℕ) (_hn
   have key := same_couple_iff hP m hc hf
   unfold tok
   by_cases hd : d = first S T ∨ p' d = first S T
-  · rw [if_pos hd]
+  · rw [ite_eq_left hd]
     have := key.mpr (h.mpr hd)
     by_cases h1 : c ∈ couple₁ hP m
-    · rw [if_pos h1, if_pos (this.mp h1)]
-    · rw [if_neg h1, if_neg (fun h' ↦ h1 (this.mpr h'))]
-  · rw [if_neg hd]
+    · rw [ite_eq_left h1, ite_eq_left (this.mp h1)]
+    · rw [ite_eq_right h1, ite_eq_right (fun h' ↦ h1 (this.mpr h'))]
+  · rw [ite_eq_right hd]
     have : ¬ (c ∈ couple₁ hP m ↔ first S T ∈ couple₁ hP m) := fun h' ↦ hd (h.mp (key.mp h'))
     by_cases h1 : c ∈ couple₁ hP m
-    · rw [if_pos h1, if_neg (fun h' ↦ this ⟨fun _ ↦ h', fun _ ↦ h1⟩)]
-    · rw [if_neg h1, if_pos (by
+    · rw [ite_eq_left h1, ite_eq_right (fun h' ↦ this ⟨fun _ ↦ h', fun _ ↦ h1⟩)]
+    · rw [ite_eq_right h1, ite_eq_left (by
         by_contra h'
         exact this ⟨fun h'' ↦ absurd h'' h1, fun h'' ↦ absurd h'' h'⟩)]
 
@@ -115,10 +119,10 @@ theorem cap_ends_eq {P : FinGraph} (hP : P.IsPole4) (m : Fin 3) {e : ℕ} (he : 
     (cap hP m).ends e i = if P.ends e i ∈ P.Vs then P.ends e i
       else (if e ∈ couple₁ hP m then freshV P else freshV P + 1) := by
   show (if e = freshE P then _ else if e ∈ P.dangling ∧ P.ends e i ∉ P.Vs then _ else _) = _
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he))]
   by_cases h : P.ends e i ∈ P.Vs
-  · rw [if_neg (fun h' ↦ h'.2 h), if_pos h]
-  · rw [if_pos ⟨mem_dangling.mpr ⟨he, i, h⟩, h⟩, if_neg h]
+  · rw [ite_eq_right (fun h' ↦ h'.2 h), ite_eq_left h]
+  · rw [ite_eq_left ⟨mem_dangling.mpr ⟨he, i, h⟩, h⟩, ite_eq_right h]
 
 /-- The ends of an old edge in a join are unchanged. -/
 theorem join_ends_eq {P : FinGraph} (hP : P.IsPole4) (m : Fin 3) {e : ℕ} (he : e ∈ P.Es) (i : Fin 2) :
@@ -187,8 +191,8 @@ theorem innerE_eq {d : ℕ} (hd : d ∈ Δ.bd (W \ X)) {i : Fin 2} (hi : Δ.ends
   unfold innerE
   have hi' : i = 0 ∨ i = 1 := by omega
   rcases hi' with rfl | rfl
-  · rw [if_pos hi]
-  · rw [if_neg (fun h ↦ hd.2 ⟨fun _ ↦ hi, fun _ ↦ h⟩)]
+  · rw [ite_eq_left hi]
+  · rw [ite_eq_right (fun h ↦ hd.2 ⟨fun _ ↦ hi, fun _ ↦ h⟩)]
 
 omit hcl hXW hW in
 theorem innerE_mem {d : ℕ} (hd : d ∈ Δ.bd (W \ X)) : innerE Δ (W \ X) d ∈ W \ X := by

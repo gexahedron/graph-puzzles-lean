@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
-import GraphPuzzles.Factorization.Diamond.FactorCanon
+module
+
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+public import GraphPuzzles.Factorization.Diamond.FactorCanon
+
+@[expose] public section
 
 /-!
 # Colourings of poles of a cap
@@ -23,10 +27,10 @@ def capCol (P : FinGraph) (c : ℕ → Color) (γ : Color) (e : ℕ) : Color :=
 theorem capCol_old {P : FinGraph} {c : ℕ → Color} {γ : Color} {e : ℕ} (he : e ∈ P.Es) :
     capCol P c γ e = c e := by
   unfold capCol
-  rw [if_neg (fun h ↦ freshE_notMem (h ▸ he))]
+  rw [ite_eq_right (fun h ↦ freshE_notMem (h ▸ he))]
 
 theorem capCol_new (P : FinGraph) (c : ℕ → Color) (γ : Color) : capCol P c γ (freshE P) = γ := by
-  unfold capCol; rw [if_pos rfl]
+  unfold capCol; rw [ite_eq_left rfl]
 
 /-- **Cap colouring.** -/
 theorem cap_colouring {c : ℕ → Color} (hc : (Δ.pole W).IsColouring c) {Z₀ S : Finset ℕ}

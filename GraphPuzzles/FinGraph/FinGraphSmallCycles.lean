@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphCycles
-import GraphPuzzles.FinGraph.FinGraphColouring
+module
+
+public import GraphPuzzles.FinGraph.FinGraphCycles
+public import GraphPuzzles.FinGraph.FinGraphColouring
+
+@[expose] public section
 
 /-!
 # Short cycles violate girth `5`

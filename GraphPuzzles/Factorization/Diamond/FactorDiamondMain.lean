@@ -1,4 +1,8 @@
-import GraphPuzzles.Factorization.Diamond.FactorDiamond
+module
+
+public import GraphPuzzles.Factorization.Diamond.FactorDiamond
+
+@[expose] public section
 
 /-!
 # The diamond for a non-associated cut (Chladný–Škoviera, Lemma 10.1)

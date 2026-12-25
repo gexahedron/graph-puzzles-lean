@@ -1,6 +1,10 @@
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoClass
-import GraphPuzzles.Factorization.Permutation.FactorPermClosure
-import GraphPuzzles.Factorization.Hypohamiltonian.DotProduct
+module
+
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoClass
+public import GraphPuzzles.Factorization.Permutation.FactorPermClosure
+public import GraphPuzzles.Factorization.Hypohamiltonian.DotProduct
+
+@[expose] public section
 
 /-!
 # Factorisations of hypohamiltonian and permutation snarks

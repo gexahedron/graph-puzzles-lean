@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+module
+
+public import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+
+@[expose] public section
 
 /-! Replacing one side of a perfect matching while retaining every boundary label. -/
 

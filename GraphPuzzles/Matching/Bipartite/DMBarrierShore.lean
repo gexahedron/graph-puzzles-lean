@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Bipartite.DulmageMendelsohn
-import GraphPuzzles.Cuts.InadmissibleCut
+module
+
+public import GraphPuzzles.Matching.Bipartite.DulmageMendelsohn
+public import GraphPuzzles.Cuts.InadmissibleCut
+
+@[expose] public section
 
 /-!
 # The DM-barrier shore lemma

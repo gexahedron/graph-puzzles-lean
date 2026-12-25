@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.MatchingInduced
-import GraphPuzzles.Matching.Barriers.MatchingBarrier
+module
+
+public import GraphPuzzles.Matching.MatchingInduced
+public import GraphPuzzles.Matching.Barriers.MatchingBarrier
+
+@[expose] public section
 
 /-! Refining one component of a separator by a second component family. -/
 

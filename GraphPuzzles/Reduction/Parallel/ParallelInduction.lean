@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Parallel.ParallelSimplification
-import GraphPuzzles.Reduction.Parallel.ParallelPetersenTransport
-import GraphPuzzles.Reduction.Induction.NearBrickInduction
+module
+
+public import GraphPuzzles.Reduction.Parallel.ParallelSimplification
+public import GraphPuzzles.Reduction.Parallel.ParallelPetersenTransport
+public import GraphPuzzles.Reduction.Induction.NearBrickInduction
+
+@[expose] public section
 
 /-! The parallel-label reduction in the near-brick induction. -/
 

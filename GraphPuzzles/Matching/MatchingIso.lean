@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.TightCutTransport
+module
+
+public import GraphPuzzles.Cuts.TightCutTransport
+
+@[expose] public section
 
 /-! Matching-covered graphs, bipartiteness and tight cuts are invariant under relabelling. -/
 

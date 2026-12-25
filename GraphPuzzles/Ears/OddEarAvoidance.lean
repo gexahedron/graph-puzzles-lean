@@ -1,6 +1,10 @@
-import GraphPuzzles.Ears.MaximalOddEar
-import GraphPuzzles.Ears.OddEarInduced
-import GraphPuzzles.Reduction.Removable.DependentAvoidance
+module
+
+public import GraphPuzzles.Ears.MaximalOddEar
+public import GraphPuzzles.Ears.OddEarInduced
+public import GraphPuzzles.Reduction.Removable.DependentAvoidance
+
+@[expose] public section
 
 /-! The maximal-index setup and the singleton-ear case of the odd-wheel theorem. -/
 

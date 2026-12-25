@@ -1,5 +1,9 @@
-import GraphPuzzles.Circuits.OrdinaryCircuit
-import Mathlib.GroupTheory.Perm.Cycle.Type
+module
+
+public import GraphPuzzles.Circuits.OrdinaryCircuit
+public import Mathlib.GroupTheory.Perm.Cycle.Type
+
+@[expose] public section
 
 /-!
 # Euler tours of ordinary circuits
@@ -178,7 +182,7 @@ private theorem card_circuitHalfEdge :
 private theorem sign_otherPerm :
     Equiv.Perm.sign C.otherPerm = (-1) ^ C.edges.card := by
   rw [Equiv.Perm.sign_of_pow_two_eq_one C.otherPerm_sq]
-  haveI : IsEmpty (Function.fixedPoints C.otherPerm) :=
+  have : IsEmpty (Function.fixedPoints C.otherPerm) :=
     ⟨fun h ↦ C.other_ne h.1 (Function.mem_fixedPoints_iff.mp h.2)⟩
   rw [C.card_circuitHalfEdge]
   simp
@@ -186,7 +190,7 @@ private theorem sign_otherPerm :
 private theorem sign_edgeFlip :
     Equiv.Perm.sign C.edgeFlip = (-1) ^ C.edges.card := by
   rw [Equiv.Perm.sign_of_pow_two_eq_one C.edgeFlip_sq]
-  haveI : IsEmpty (Function.fixedPoints C.edgeFlip) :=
+  have : IsEmpty (Function.fixedPoints C.edgeFlip) :=
     ⟨fun h ↦ C.edgeFlip_ne h.1 (Function.mem_fixedPoints_iff.mp h.2)⟩
   rw [C.card_circuitHalfEdge]
   simp
@@ -338,7 +342,7 @@ private theorem sameCycle_all_of_edgeFlip {h : CircuitHalfEdge C}
   have hstart_root : Relation.ReflTransGen R h.1.1 root := by
     exact Relation.ReflTransGen.mono (r := Function.swap R) (p := R)
       (fun _ _ hba ↦ ⟨hba.2.1, hba.1, edgeAdjacent_symm (H := H) hba.2.2⟩)
-      hroot_start.swap
+      _ _ hroot_start.swap
   have hx_mem : x.1.1 ∈ C.edges := (Finset.mem_product.mp x.2).1
   have hpath : Relation.ReflTransGen R h.1.1 x.1.1 :=
     hstart_root.trans (hconnected x.1.1 hx_mem)
@@ -363,9 +367,9 @@ private theorem not_sameCycle_edgeFlip (h : CircuitHalfEdge C) :
     have heq : h = C.edgeFlip h := hflip.eq_of_left hfixed
     exact C.edgeFlip_ne h heq.symm
   have hcycle : C.successor.IsCycle := ⟨h, hmove, fun _ _ ↦ hall _⟩
-  have hsupport : C.successor.support = Finset.univ := by
+  have hsupport : C.successor.supportFinset = Finset.univ := by
     ext x
-    simp only [Equiv.Perm.mem_support, Finset.mem_univ, iff_true]
+    simp only [Equiv.Perm.mem_supportFinset_iff, Finset.mem_univ, iff_true]
     intro hfixed
     exact hmove ((hall x).apply_eq_self_iff.mpr hfixed)
   have hsign := hcycle.sign
@@ -448,7 +452,7 @@ private theorem inTwoOrbits_all (h x : CircuitHalfEdge C) : C.InTwoOrbits h x :=
   have hstart_root : Relation.ReflTransGen R h.1.1 root := by
     exact Relation.ReflTransGen.mono (r := Function.swap R) (p := R)
       (fun _ _ hba ↦ ⟨hba.2.1, hba.1, edgeAdjacent_symm (H := H) hba.2.2⟩)
-      hroot_start.swap
+      _ _ hroot_start.swap
   have hx_mem : x.1.1 ∈ C.edges := (Finset.mem_product.mp x.2).1
   have hpath : Relation.ReflTransGen R h.1.1 x.1.1 :=
     hstart_root.trans (hconnected x.1.1 hx_mem)
@@ -569,7 +573,9 @@ private theorem orbitList_length (h : CircuitHalfEdge C) :
 private theorem orbitList_get (h : CircuitHalfEdge C)
     (i : Fin (C.orbitList h).length) :
     (C.orbitList h).get i = C.successor^[i.1] h := by
-  simp [orbitList]
+  rw [List.get_eq_getElem]
+  unfold orbitList
+  rw [List.getElem_map, List.getElem_range]
 
 private theorem successor_orbitList_get_finRotate (h : CircuitHalfEdge C)
     (i : Fin (C.orbitList h).length) :
@@ -578,7 +584,7 @@ private theorem successor_orbitList_get_finRotate (h : CircuitHalfEdge C)
   rw [C.orbitList_get, C.orbitList_get]
   have hp : 0 < Function.minimalPeriod C.successor h :=
     Function.minimalPeriod_pos_of_mem_periodicPts (C.start_mem_periodicPts h)
-  letI : NeZero (C.orbitList h).length := i.neZero
+  let : NeZero (C.orbitList h).length := i.neZero
   rw [finRotate_apply]
   simp only [Fin.add_def]
   have hmod :

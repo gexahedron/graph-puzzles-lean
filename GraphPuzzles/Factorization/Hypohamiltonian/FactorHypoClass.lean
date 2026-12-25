@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescent
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoUnique
+module
+
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescent
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoUnique
+
+@[expose] public section
 
 /-!
 # Unique factorisation of hypohamiltonian snarks, with hypohamiltonian factors

@@ -1,6 +1,10 @@
-import GraphPuzzles.Reduction.Induction.WitnessInduction
-import GraphPuzzles.Petersen.Minors.TightPetersenNeighborhood
-import GraphPuzzles.Cuts.CrossingTightCut
+module
+
+public import GraphPuzzles.Reduction.Induction.WitnessInduction
+public import GraphPuzzles.Petersen.Minors.TightPetersenNeighborhood
+public import GraphPuzzles.Cuts.CrossingTightCut
+
+@[expose] public section
 
 /-! Section 6, Proposition 6.1: uncrossing a witness into an inner witness or an attachment. -/
 

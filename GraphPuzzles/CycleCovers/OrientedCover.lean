@@ -1,6 +1,10 @@
-import GraphPuzzles.DefectThree.HexagonDisjointFive
-import GraphPuzzles.Core.FiniteCounts
-import Mathlib.Tactic.DeriveFintype
+module
+
+public import GraphPuzzles.DefectThree.HexagonDisjointFive
+public import GraphPuzzles.Core.FiniteCounts
+public import Mathlib.Tactic.DeriveFintype
+
+@[expose] public section
 
 /-!
 # Oriented cycle double covers and the ordered-pair criterion
@@ -74,17 +78,17 @@ theorem labelClass_out (r : Fin 5) (hpq : ∀ e, p e ≠ q e) (x : HalfEdge E) :
   have hne : ref x.1 ≠ Fin.rev (ref x.1) := by
     rcases fin2_cases (ref x.1) with h | h <;> rw [h] <;> decide
   by_cases hp : p x.1 = r
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     by_cases hk : x.2 = ref x.1
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact iff_of_true ⟨Or.inl hp, hk⟩ hp
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact iff_of_false (fun h ↦ hk h.2) (fun h ↦ hpq x.1 (hp.trans h.symm))
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     by_cases hk : x.2 = ref x.1
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact iff_of_false (fun h ↦ hne (hk.symm.trans h.2)) hp
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact ⟨fun h ↦ h.1.resolve_left hp, fun h ↦ ⟨Or.inr h, fin2_ne_iff_rev.mp hk⟩⟩
 
 omit [Fintype E] [DecidableEq E] in
@@ -95,18 +99,18 @@ theorem labelClass_in (r : Fin 5) (hpq : ∀ e, p e ≠ q e) (x : HalfEdge E) :
   have hne : ref x.1 ≠ Fin.rev (ref x.1) := by
     rcases fin2_cases (ref x.1) with h | h <;> rw [h] <;> decide
   by_cases hp : p x.1 = r
-  · rw [if_pos hp]
+  · rw [ite_eq_left hp]
     by_cases hk : x.2 = ref x.1
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact iff_of_false (fun h ↦ h.2 hk) (fun h ↦ hpq x.1 (hp.trans h.symm))
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact iff_of_true ⟨Or.inl hp, hk⟩ hp
-  · rw [if_neg hp]
+  · rw [ite_eq_right hp]
     by_cases hk : x.2 = ref x.1
-    · rw [if_pos hk]
+    · rw [ite_eq_left hk]
       exact ⟨fun h ↦ h.1.resolve_left hp,
         fun h ↦ ⟨Or.inr h, fun h' ↦ hne (hk.symm.trans h')⟩⟩
-    · rw [if_neg hk]
+    · rw [ite_eq_right hk]
       exact iff_of_false (fun h ↦ h.2 (fin2_ne_iff_rev.mp hk)) hp
 
 /-- The label class `r` with the direction induced by the labels. -/
@@ -153,9 +157,9 @@ theorem exists_orientedCover_of_labels (hpq : ∀ e, p e ≠ q e)
       (if p e = j then ref e else Fin.rev (ref e))
     rcases hi with hi | hi <;> rcases hj with hj | hj
     · exact absurd (hi.symm.trans hj) hij
-    · rw [if_pos hi, if_neg (fun h ↦ hpq e (h.trans hj.symm))]
+    · rw [ite_eq_left hi, ite_eq_right (fun h ↦ hpq e (h.trans hj.symm))]
       exact hne
-    · rw [if_neg (fun h ↦ hpq e (h.trans hi.symm)), if_pos hj]
+    · rw [ite_eq_right (fun h ↦ hpq e (h.trans hi.symm)), ite_eq_left hj]
       exact hne.symm
     · exact absurd (hi.symm.trans hj) hij
 
@@ -340,35 +344,35 @@ theorem osgn_eq (a : Fin 3) (x : HalfEdge E) :
     O.osgn a x = if x.2 = 0 then O.sgn a x.1 else (O.sgn a x.1).flip := by
   unfold osgn sgn
   by_cases hK : x.1 ∈ X.K g a
-  · rw [if_pos hK, if_pos hK]
+  · rw [ite_eq_left hK, ite_eq_left hK]
     rcases fin2_cases x.2 with hk | hk <;> rcases fin2_cases (O.o a x.1) with ho | ho <;>
       rw [hk, ho] <;> decide
-  · rw [if_neg hK, if_neg hK]
+  · rw [ite_eq_right hK, ite_eq_right hK]
     split_ifs <;> rfl
 
 omit [DecidableEq V] in
 theorem sgn_ne_zero_iff (a : Fin 3) (e : E) : O.sgn a e ≠ .zero ↔ e ∈ X.K g a := by
   unfold sgn
   by_cases hK : e ∈ X.K g a
-  · rw [if_pos hK]
+  · rw [ite_eq_left hK]
     split_ifs <;> simp [hK]
-  · rw [if_neg hK]
+  · rw [ite_eq_right hK]
     simp [hK]
 
 omit [DecidableEq V] in
 theorem osgn_ne_zero_iff (a : Fin 3) (x : HalfEdge E) : O.osgn a x ≠ .zero ↔ x.1 ∈ X.K g a := by
   unfold osgn
   by_cases hK : x.1 ∈ X.K g a
-  · rw [if_pos hK]
+  · rw [ite_eq_left hK]
     split_ifs <;> simp [hK]
-  · rw [if_neg hK]
+  · rw [ite_eq_right hK]
     simp [hK]
 
 omit [DecidableEq V] in
 theorem osgn_pos_iff (a : Fin 3) (x : HalfEdge E) (hK : x.1 ∈ X.K g a) :
     O.osgn a x = .pos ↔ x.2 = O.o a x.1 := by
   unfold osgn
-  rw [if_pos hK]
+  rw [ite_eq_left hK]
   split_ifs with h <;> simp [h]
 
 omit [DecidableEq V] in
@@ -377,11 +381,11 @@ theorem osgn_flip_of_opposite (a : Fin 3) (x y : HalfEdge E) (hx : x.1 ∈ X.K g
     (hy : y.1 ∈ X.K g a) (h : x.2 = O.o a x.1 ↔ ¬ (y.2 = O.o a y.1)) :
     O.osgn a y = (O.osgn a x).flip := by
   unfold osgn
-  rw [if_pos hx, if_pos hy]
+  rw [ite_eq_left hx, ite_eq_left hy]
   by_cases hx' : x.2 = O.o a x.1
-  · rw [if_pos hx', if_neg (h.mp hx')]
+  · rw [ite_eq_left hx', ite_eq_right (h.mp hx')]
     rfl
-  · rw [if_neg hx', if_pos (by
+  · rw [ite_eq_right hx', ite_eq_left (by
       by_contra hy'
       exact hx' (h.mpr hy'))]
     rfl
@@ -429,8 +433,8 @@ theorem outward_pair (x : HalfEdge E) :
       signTable (O.osgn 0 x) (O.osgn 1 x) (O.osgn 2 x) := by
   unfold otail ohead
   by_cases hk : x.2 = 0
-  · simp only [hk, if_true, O.osgn_eq, plab, qlab]
-  · simp only [hk, if_false, O.osgn_eq, plab, qlab, signTable_flip _ _ _ (O.valid_word x.1)]
+  · simp only [hk, ite_true, O.osgn_eq, plab, qlab]
+  · simp only [hk, ite_false, O.osgn_eq, plab, qlab, signTable_flip _ _ _ (O.valid_word x.1)]
 
 omit [DecidableEq V] in
 theorem outward_tail (x : HalfEdge E) :

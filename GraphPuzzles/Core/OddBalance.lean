@@ -1,6 +1,10 @@
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Logic.Equiv.Prod
+module
+
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Logic.Equiv.Prod
+
+@[expose] public section
 
 open scoped BigOperators
 open Finset
@@ -12,13 +16,13 @@ namespace OddBalance
 abbrev F2 := ZMod 2
 
 lemma F2.indicator_zero (a : F2) : (if a = 0 then 1 else 0) = 1 + a := by
-  fin_cases a <;> decide
+  revert a; decide
 
 lemma F2.mul_self (a : F2) : a * a = a := by
-  fin_cases a <;> decide
+  revert a; decide
 
 lemma F2.add_self (a : F2) : a + a = 0 := by
-  fin_cases a <;> decide
+  revert a; decide
 
 section
 
@@ -509,7 +513,7 @@ theorem cast_solutions_card_eq_one
   · simpa using (sum_one_fin3_assignments (V := V))
   · intro S hSpow hSne
     apply sum_obstruction_product_eq_zero b hsymm hrow S
-    simpa only [Finset.nonempty_iff_ne_empty] using hSne
+    simpa only [Finset.ne_empty_iff_nonempty.symm] using hSne
   · simp
 
 theorem solutions_card_odd

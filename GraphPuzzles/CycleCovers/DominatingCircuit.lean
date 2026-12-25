@@ -1,6 +1,10 @@
-import GraphPuzzles.CycleCovers.DominatingCircuitCore
-import GraphPuzzles.Circuits.CircuitEulerTour
-import GraphPuzzles.Graph.LoopMultigraphIso
+module
+
+public import GraphPuzzles.CycleCovers.DominatingCircuitCore
+public import GraphPuzzles.Circuits.CircuitEulerTour
+public import GraphPuzzles.Graph.LoopMultigraphIso
+
+@[expose] public section
 
 /-!
 # Dominating circuits and bounded cycle double covers
@@ -53,9 +57,7 @@ theorem TraversedCircuit.mem_externalHalfEdges {H : LoopMultigraph V E}
 omit [DecidableEq E] in
 private theorem degreeIn_univ (H : LoopMultigraph V E) (v : V) :
     H.degreeIn Finset.univ v = H.degree v := by
-  simp only [degreeIn, degree, halfEdgesAt, vertex]
-  rw [Fintype.card_subtype]
-  congr 1
+  exact (Fintype.card_subtype (fun h : E × Fin 2 ↦ H.endAt h.1 h.2 = v)).symm
 
 private theorem fin2_eq_rev_of_ne {i j : Fin 2} (h : i ≠ j) : j = Fin.rev i := by
   fin_cases i <;> fin_cases j <;> simp_all [Fin.rev]
@@ -195,7 +197,7 @@ noncomputable def positionVertexEquiv : C.tour.Pos ≃ {v : V // v ∈ C.vertice
         exact congrArg Subtype.val hpq |>.symm⟩
       have hcard := C.occurrence_card_eq_one (C.vertexAt_mem_vertices p)
       have hle : Fintype.card (C.tour.Occurrence (C.tour.vertexAt p)) ≤ 1 := by omega
-      haveI : Subsingleton (C.tour.Occurrence (C.tour.vertexAt p)) :=
+      have : Subsingleton (C.tour.Occurrence (C.tour.vertexAt p)) :=
         ⟨Fintype.card_le_one_iff.mp hle⟩
       exact congrArg Subtype.val (Subsingleton.elim op oq),
     by
@@ -431,8 +433,8 @@ noncomputable def chordOccurrence (c : C.Chord) :
     by
       rintro ⟨p, hp⟩
       let s := (C.slotPositionEquiv hCubic hDom).symm p
-      have hspos : C.slotPositionEquiv hCubic hDom s = p := by
-        simp [s]
+      have hspos : C.slotPositionEquiv hCubic hDom s = p :=
+        (C.slotPositionEquiv hCubic hDom).apply_symm_apply p
       have hcomponent : C.slotComponent s = Sum.inl c := by
         simpa [contractedWord, s] using hp
       cases hs : s with
@@ -471,8 +473,8 @@ noncomputable def hubOccurrence (h : C.Hub) :
     by
       rintro ⟨p, hp⟩
       let s := (C.slotPositionEquiv hCubic hDom).symm p
-      have hspos : C.slotPositionEquiv hCubic hDom s = p := by
-        simp [s]
+      have hspos : C.slotPositionEquiv hCubic hDom s = p :=
+        (C.slotPositionEquiv hCubic hDom).apply_symm_apply p
       have hcomponent : C.slotComponent s = Sum.inr h := by
         simpa [contractedWord, s] using hp
       cases hs : s with
@@ -518,14 +520,16 @@ theorem normalForm_hubPos (h : C.Hub) (j : Fin 3) :
 theorem positionVertex_chordSlot (c : C.Chord) (j : Fin 2) :
     (C.positionVertexEquiv
       (C.slotPositionEquiv hCubic hDom (Sum.inl (c, j)))).1 = H.endAt c.1 j := by
-  simp [slotPositionEquiv, slotBoundaryEquiv, slotToBoundary, positionBoundaryEquiv]
+  simp [slotPositionEquiv, slotBoundaryEquiv, positionBoundaryEquiv]
+  rfl
 
 theorem positionVertex_hubSlot (h : C.Hub) (j : Fin 3) :
     (C.positionVertexEquiv
       (C.slotPositionEquiv hCubic hDom (Sum.inr (h, j)))).1 =
       H.endAt (C.hubEnds hCubic h j).1.1
         (Fin.rev (C.hubEnds hCubic h j).1.2) := by
-  simp [slotPositionEquiv, slotBoundaryEquiv, slotToBoundary, positionBoundaryEquiv]
+  simp [slotPositionEquiv, slotBoundaryEquiv, positionBoundaryEquiv]
+  rfl
 
 end TraversedCircuit
 

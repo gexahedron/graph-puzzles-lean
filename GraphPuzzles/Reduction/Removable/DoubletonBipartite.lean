@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.DeletedBarrierCount
-import GraphPuzzles.Reduction.Removable.RemovableContraction
+module
+
+public import GraphPuzzles.Matching.Barriers.DeletedBarrierCount
+public import GraphPuzzles.Reduction.Removable.RemovableContraction
+
+@[expose] public section
 
 /-! A removable doubleton of a near-brick exposes a bipartition. -/
 

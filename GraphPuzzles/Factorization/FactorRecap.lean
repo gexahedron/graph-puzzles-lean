@@ -1,6 +1,10 @@
-import GraphPuzzles.FinGraph.FinGraphSmallCycles
-import GraphPuzzles.Factorization.Diamond.FactorDblCommon
-import GraphPuzzles.Factorization.FactorGlue
+module
+
+public import GraphPuzzles.FinGraph.FinGraphSmallCycles
+public import GraphPuzzles.Factorization.Diamond.FactorDblCommon
+public import GraphPuzzles.Factorization.FactorGlue
+
+@[expose] public section
 
 /-!
 # Recognising a cap, and colourings of caps
@@ -163,16 +167,16 @@ theorem recap_iso : Nonempty (Iso Γ (cap hP m)) := by
   -- the vertex map on `x` and `y`
   have fvx : recapFv (x := x) (y := y) (d₁ := d₁) hP m x =
       if d₁ ∈ couple₁ hP m then freshV (Γ.pole Z) else freshV (Γ.pole Z) + 1 := by
-    unfold recapFv; rw [if_pos rfl]
+    unfold recapFv; rw [ite_eq_left rfl]
   have fvy : recapFv (x := x) (y := y) (d₁ := d₁) hP m y =
       if d₁ ∈ couple₁ hP m then freshV (Γ.pole Z) + 1 else freshV (Γ.pole Z) := by
-    unfold recapFv; rw [if_neg hxy.symm, if_pos rfl]
+    unfold recapFv; rw [ite_eq_right hxy.symm, ite_eq_left rfl]
   have fvZ : ∀ v ∈ Z, recapFv (x := x) (y := y) (d₁ := d₁) hP m v = v := by
     intro v hv
     have h1 : v ≠ x := fun h ↦ hxZ (h ▸ hv)
     have h2 : v ≠ y := fun h ↦ hyZ (h ▸ hv)
     unfold recapFv
-    rw [if_neg h1, if_neg h2]
+    rw [ite_eq_right h1, ite_eq_right h2]
   -- ends in the cap
   have endsC : ∀ e ∈ (Γ.pole Z).Es, ∀ i, (cap hP m).ends e i =
       if Γ.ends e i ∈ Z then Γ.ends e i
@@ -192,11 +196,11 @@ theorem recap_iso : Nonempty (Iso Γ (cap hP m)) := by
     rw [cap_Vs, pole_Vs, Finset.mem_insert, Finset.mem_insert] at hv
     rcases hv with rfl | rfl | hv
     · by_cases h : d₁ ∈ couple₁ hP m
-      · exact ⟨x, hxV, by rw [fvx, if_pos h]⟩
-      · exact ⟨y, hyV, by rw [fvy, if_neg h]⟩
+      · exact ⟨x, hxV, by rw [fvx, ite_eq_left h]⟩
+      · exact ⟨y, hyV, by rw [fvy, ite_eq_right h]⟩
     · by_cases h : d₁ ∈ couple₁ hP m
-      · exact ⟨y, hyV, by rw [fvy, if_pos h]⟩
-      · exact ⟨x, hxV, by rw [fvx, if_neg h]⟩
+      · exact ⟨y, hyV, by rw [fvy, ite_eq_left h]⟩
+      · exact ⟨x, hxV, by rw [fvx, ite_eq_right h]⟩
     · exact ⟨v, hZV hv, fvZ v hv⟩
   · intro u hu v hv huv
     rw [hV, Finset.mem_insert, Finset.mem_insert] at hu hv
@@ -221,31 +225,31 @@ theorem recap_iso : Nonempty (Iso Γ (cap hP m)) := by
   · intro e he
     rw [cap_Es, Finset.mem_insert]
     by_cases h : e = g
-    · rw [if_pos h]; exact Or.inl rfl
-    · rw [if_neg h]; exact Or.inr ((hEs e he).resolve_left h)
+    · rw [ite_eq_left h]; exact Or.inl rfl
+    · rw [ite_eq_right h]; exact Or.inr ((hEs e he).resolve_left h)
   · intro e he
     rw [cap_Es, Finset.mem_insert] at he
     rcases he with rfl | he
-    · exact ⟨g, hg, by rw [if_pos rfl]⟩
+    · exact ⟨g, hg, by rw [ite_eq_left rfl]⟩
     · have heΓ : e ∈ Γ.Es := by
         rw [pole_Es, Finset.mem_union] at he
         exact he.elim (fun h ↦ edgesIn_subset Z h) (fun h ↦ bd_subset Z h)
       have h' : e ≠ g := fun h ↦ hgP (h ▸ he)
-      exact ⟨e, heΓ, by rw [if_neg h']⟩
+      exact ⟨e, heΓ, by rw [ite_eq_right h']⟩
   · intro d hd e he hde
     by_cases h1 : d = g <;> by_cases h2 : e = g
     · rw [h1, h2]
-    · rw [if_pos h1, if_neg h2] at hde
+    · rw [ite_eq_left h1, ite_eq_right h2] at hde
       exact absurd ((hEs e he).resolve_left h2) (fun h ↦ freshE_notMem (hde ▸ h))
-    · rw [if_neg h1, if_pos h2] at hde
+    · rw [ite_eq_right h1, ite_eq_left h2] at hde
       exact absurd ((hEs d hd).resolve_left h1) (fun h ↦ freshE_notMem (hde.symm ▸ h))
-    · rw [if_neg h1, if_neg h2] at hde; exact hde
+    · rw [ite_eq_right h1, ite_eq_right h2] at hde; exact hde
   · intro e he
     by_cases h : e = g
     · subst h
-      simp only [if_true]
+      simp only [ite_true]
       rw [cap_ends_new, cap_ends_new]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       rcases hgxy with ⟨h0, h1⟩ | ⟨h0, h1⟩ <;> rw [h0, h1, fvx, fvy]
       · split_ifs
         · exact Or.inl ⟨rfl, rfl⟩
@@ -253,15 +257,15 @@ theorem recap_iso : Nonempty (Iso Γ (cap hP m)) := by
       · split_ifs
         · exact Or.inr ⟨rfl, rfl⟩
         · exact Or.inl ⟨rfl, rfl⟩
-    · simp only [if_neg h]
+    · simp only [ite_eq_right h]
       have heP := (hEs e he).resolve_left h
       left
       have fin : ∀ i, (cap hP m).ends e i = recapFv (x := x) (y := y) (d₁ := d₁) hP m (Γ.ends e i) := by
         intro i
         rw [endsC e heP]
         by_cases hZ : Γ.ends e i ∈ Z
-        · rw [if_pos hZ, fvZ _ hZ]
-        · rw [if_neg hZ]
+        · rw [ite_eq_left hZ, fvZ _ hZ]
+        · rw [ite_eq_right hZ]
           have hbd : e ∈ Γ.bd Z := by
             rw [pole_Es, Finset.mem_union] at heP
             rcases heP with heP | heP
@@ -271,13 +275,13 @@ theorem recap_iso : Nonempty (Iso Γ (cap hP m)) := by
           · rw [hxe, fvx]
             have := memc e hbd i hxe
             by_cases h1 : e ∈ couple₁ hP m
-            · rw [if_pos h1, if_pos (this.mp h1)]
-            · rw [if_neg h1, if_neg (fun h' ↦ h1 (this.mpr h'))]
+            · rw [ite_eq_left h1, ite_eq_left (this.mp h1)]
+            · rw [ite_eq_right h1, ite_eq_right (fun h' ↦ h1 (this.mpr h'))]
           · rw [hye, fvy]
             have := memc' e hbd i hye
             by_cases h1 : e ∈ couple₁ hP m
-            · rw [if_pos h1, if_neg (this.mp h1)]
-            · rw [if_neg h1, if_pos (by
+            · rw [ite_eq_left h1, ite_eq_right (this.mp h1)]
+            · rw [ite_eq_right h1, ite_eq_left (by
                 by_contra h'
                 exact h1 (this.mpr h'))]
       exact ⟨fin 0, fin 1⟩
@@ -323,18 +327,18 @@ theorem cap_colourable_of_het {c : ℕ → Color} (hc : P.IsColouring c)
       rcases hm₁ with rfl | ⟨d₁, hd₁, rfl⟩ <;> rcases hm₂ with rfl | ⟨d₂, hd₂, rfl⟩
       · rfl
       · exfalso
-        simp only [if_true, hcne d₂ (hCd d₂ hd₂), if_false] at heq
+        simp only [ite_true, hcne d₂ (hCd d₂ hd₂), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₂
         rcases hd₂ with rfl | rfl <;> rw [hcol] at heq
         · exact hne.2.1 heq
         · exact hne.2.2 heq
       · exfalso
-        simp only [if_true, hcne d₁ (hCd d₁ hd₁), if_false] at heq
+        simp only [ite_true, hcne d₁ (hCd d₁ hd₁), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₁
         rcases hd₁ with rfl | rfl <;> rw [hcol] at heq
         · exact hne.2.1 heq.symm
         · exact hne.2.2 heq.symm
-      · simp only [hcne d₁ (hCd d₁ hd₁), hcne d₂ (hCd d₂ hd₂), if_false] at heq
+      · simp only [hcne d₁ (hCd d₁ hd₁), hcne d₂ (hCd d₂ hd₂), ite_false] at heq
         rw [hC, Finset.mem_insert, Finset.mem_singleton] at hd₁ hd₂
         rcases hd₁ with rfl | rfl <;> rcases hd₂ with rfl | rfl
         · rfl
@@ -352,7 +356,7 @@ theorem cap_colourable_of_het {c : ℕ → Color} (hc : P.IsColouring c)
     · rw [cap_halfEdges_old hP m hv] at h₁m h₂m
       have n₁ : h₁.1 ≠ freshE P := hε _ (mem_halfEdgesIn.mp h₁m).1
       have n₂ : h₂.1 ≠ freshE P := hε _ (mem_halfEdgesIn.mp h₂m).1
-      simp only [n₁, n₂, if_false] at heq
+      simp only [n₁, n₂, ite_false] at heq
       exact hc.unique_halfEdge hv h₁m h₂m heq
 
 /-- A valid boundary vector is isochromatic or heterochromatic for every pairing. -/
@@ -438,20 +442,20 @@ theorem cap_short_cycle : ¬ (cap hP m).Girth5 := by
   by_cases hc : (d₁ ∈ couple₁ hP m ↔ d₂ ∈ couple₁ hP m)
   · -- same fresh vertex: a triangle
     by_cases h1 : d₁ ∈ couple₁ hP m
-    · rw [if_pos h1] at j₁
-      rw [if_pos (hc.mp h1)] at j₂
+    · rw [ite_eq_left h1] at j₁
+      rw [ite_eq_left (hc.mp h1)] at j₂
       exact hg.no_triangle hfE hd₂E hd₁E hfd₂ hfd₁ hne.symm hv hv₂u hv₁u hfC j₂ j₁.symm
-    · rw [if_neg h1] at j₁
-      rw [if_neg (fun h ↦ h1 (hc.mpr h))] at j₂
+    · rw [ite_eq_right h1] at j₁
+      rw [ite_eq_right (fun h ↦ h1 (hc.mpr h))] at j₂
       exact hg.no_triangle hfE hd₂E hd₁E hfd₂ hfd₁ hne.symm hv hv₂w hv₁w hfC j₂ j₁.symm
   · -- different fresh vertices: a quadrilateral through the fresh edge
     by_cases h1 : d₁ ∈ couple₁ hP m
-    · rw [if_pos h1] at j₁
-      rw [if_neg (fun h ↦ hc ⟨fun _ ↦ h, fun _ ↦ h1⟩)] at j₂
+    · rw [ite_eq_left h1] at j₁
+      rw [ite_eq_right (fun h ↦ hc ⟨fun _ ↦ h, fun _ ↦ h1⟩)] at j₂
       exact hg.no_quad hd₁E hnE hd₂E hfE hnd₁.symm hne hfd₁.symm hnd₂ hnf hfd₂.symm
         hv₁u (by omega) hv₂w.symm hv hv₁w hv₂u.symm j₁ hnJ j₂.symm hfC.symm
-    · rw [if_neg h1] at j₁
-      rw [if_pos (by
+    · rw [ite_eq_right h1] at j₁
+      rw [ite_eq_left (by
         by_contra h
         exact hc ⟨fun h' ↦ absurd h' h1, fun h' ↦ absurd h' h⟩)] at j₂
       exact hg.no_quad hd₁E hnE hd₂E hfE hnd₁.symm hne hfd₁.symm hnd₂ hnf hfd₂.symm
@@ -491,23 +495,23 @@ theorem join_parallel (hpd : partner hP m d₁ = d₂) : ¬ (join hP m).Girth5 :
     rcases four_positions m k with rfl | rfl | rfl | rfl
     · refine ⟨freshE (Γ.pole W), Finset.mem_insert_self _ _, Or.inl ?_⟩
       rw [join_ends_new₁, join_ends_new₁]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       rw [hi₁, hpd, hi₂]
       exact ⟨rfl, rfl⟩
     · refine ⟨freshE (Γ.pole W), Finset.mem_insert_self _ _, Or.inr ?_⟩
       rw [join_ends_new₁, join_ends_new₁]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       rw [pairing_involutive] at hpd
       rw [hpd, hi₂, hi₁]
       exact ⟨rfl, rfl⟩
     · refine ⟨freshE (Γ.pole W) + 1, Finset.mem_insert_of_mem (Finset.mem_singleton_self _), Or.inl ?_⟩
       rw [join_ends_new₂, join_ends_new₂]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       rw [hi₁, hpd, hi₂]
       exact ⟨rfl, rfl⟩
     · refine ⟨freshE (Γ.pole W) + 1, Finset.mem_insert_of_mem (Finset.mem_singleton_self _), Or.inr ?_⟩
       rw [join_ends_new₂, join_ends_new₂]
-      simp only [if_true, one_ne_zero, if_false]
+      simp only [ite_true, one_ne_zero, ite_false]
       rw [pairing_involutive] at hpd
       rw [hpd, hi₂, hi₁]
       exact ⟨rfl, rfl⟩

@@ -1,4 +1,8 @@
-import GraphPuzzles.Poles.Pole
+module
+
+public import GraphPuzzles.Poles.Pole
+
+@[expose] public section
 
 /-!
 # Rotating an abstract pole
@@ -39,7 +43,7 @@ theorem ρinv_lt {k q : ℕ} (hk : k ≤ P.n) (hq : q < P.n) : P.ρinv k q < P.n
 
 theorem ρ_self {k : ℕ} : P.ρ k k = 0 := by
   unfold ρ
-  rw [if_neg (lt_irrefl _)]
+  rw [ite_eq_right (lt_irrefl _)]
   omega
 
 theorem ρ_injOn {k p p' : ℕ} (hk : k ≤ P.n) (hp : p < P.n) (hp' : p' < P.n)
@@ -53,11 +57,11 @@ theorem ρ_prev {k p : ℕ} (hk0 : 0 < k) (hk : k < P.n) (hp : p < P.n) :
 
 theorem ρ_of_lt {k p : ℕ} (h : p < k) : P.ρ k p = p + (P.n - k) := by
   unfold ρ
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem ρ_of_le {k p : ℕ} (h : k ≤ p) : P.ρ k p = p - k := by
   unfold ρ
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
 
 /-- The data of a rotation: the spoke `k` moved to `0`, and the new spoke positions. -/
 structure RotData (P : Pole) where

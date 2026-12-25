@@ -1,7 +1,11 @@
-import GraphPuzzles.Petersen.PetersenFiberTransport
-import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
-import GraphPuzzles.Matching.MatchingBoundarySaturation
-import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixOne
+module
+
+public import GraphPuzzles.Petersen.PetersenFiberTransport
+public import GraphPuzzles.Cuts.Shores.DeletedShoreMatching
+public import GraphPuzzles.Matching.MatchingBoundarySaturation
+public import GraphPuzzles.Petersen.CaseSix.PetersenCaseSixOne
+
+@[expose] public section
 
 /-! Assembling the one-expanded-vertex matching in Section 6. -/
 

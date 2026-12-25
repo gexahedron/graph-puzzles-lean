@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.OrientedCover
-import GraphPuzzles.CycleCovers.StrongProperties
+module
+
+public import GraphPuzzles.CycleCovers.OrientedCover
+public import GraphPuzzles.CycleCovers.StrongProperties
+
+@[expose] public section
 
 /-! Existence and direction-forgetting properties of oriented cycle double covers. -/
 

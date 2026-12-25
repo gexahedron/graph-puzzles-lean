@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphColourOpen
+module
+
+public import GraphPuzzles.FinGraph.FinGraphColourOpen
+
+@[expose] public section
 
 /-!
 # Isomorphisms of finite labelled multigraphs

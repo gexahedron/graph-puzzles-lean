@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CohesiveCuts
+module
+
+public import GraphPuzzles.Cuts.CohesiveCuts
+
+@[expose] public section
 
 /-! Bipartiteness and separating-cut contractions. -/
 
@@ -26,7 +30,7 @@ theorem IsBipartite.induced_of_contract {X : Finset V} (hb : (H.contract X).IsBi
   refine ⟨c ∘ contractVertex X, ?_⟩
   intro e h0 h1
   have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-  simpa only [Function.comp_apply, contractVertex, contract_endAt, dif_pos h0, dif_pos h1] using hh
+  simpa only [Function.comp_apply, contractVertex, contract_endAt, dite_eq_left h0, dite_eq_left h1] using hh
 
 /-- Campos--Lucchesi Lemma 2.1: bipartiteness of the induced shore extends to a
 separating-cut contraction. -/
@@ -54,7 +58,7 @@ theorem IsBipartiteOn.contract_of_separating {X : Finset V} (hb : H.IsBipartiteO
     simp only [hM.isFractional.degree, mul_one] at hh
     change s = ∑ f, matchingVector M f * q f at hh
     rw [Finset.sum_eq_single e] at hh
-    · simpa only [matchingVector, if_pos heM, one_mul] using hh.symm
+    · simpa only [matchingVector, ite_eq_left heM, one_mul] using hh.symm
     · intro f _ hf
       by_cases hfM : f ∈ M
       · have hn : f ∉ H.dangling X := by
@@ -71,16 +75,16 @@ theorem IsBipartiteOn.contract_of_separating {X : Finset V} (hb : H.IsBipartiteO
   refine ⟨d, ?_⟩
   intro e
   by_cases h0 : H.endAt e.1 0 ∈ X <;> by_cases h1 : H.endAt e.1 1 ∈ X
-  · simpa only [contract_endAt, dif_pos h0, dif_pos h1, d] using hc e.1 h0 h1
+  · simpa only [contract_endAt, dite_eq_left h0, dite_eq_left h1, d] using hc e.1 h0 h1
   · have he : e.1 ∈ H.dangling X := mem_dangling.mpr (by tauto)
     have hh := hsame e.1 he
-    simp only [q, p, if_pos h0, if_neg h1, add_zero] at hh
-    simp only [contract_endAt, dif_pos h0, dif_neg h1, d]
+    simp only [q, p, ite_eq_left h0, ite_eq_right h1, add_zero] at hh
+    simp only [contract_endAt, dite_eq_left h0, dite_eq_right h1, d]
     cases hc0 : c (H.endAt e.1 0) <;> simp_all; linarith
   · have he : e.1 ∈ H.dangling X := mem_dangling.mpr (by tauto)
     have hh := hsame e.1 he
-    simp only [q, p, if_neg h0, if_pos h1, zero_add] at hh
-    simp only [contract_endAt, dif_neg h0, dif_pos h1, d]
+    simp only [q, p, ite_eq_right h0, ite_eq_left h1, zero_add] at hh
+    simp only [contract_endAt, dite_eq_right h0, dite_eq_left h1, d]
     cases hc1 : c (H.endAt e.1 1) <;> simp_all; linarith
   · obtain ⟨k, hk⟩ := mem_meets.mp e.2
     fin_cases k <;> contradiction
@@ -109,26 +113,26 @@ theorem IsBipartite.of_contracts {X : Finset V} (hL : (H.contract X).IsBipartite
   intro e
   by_cases h0 : H.endAt e 0 ∈ X <;> by_cases h1 : H.endAt e 1 ∈ X
   · have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
-    simpa only [contract_endAt, dif_pos h0, dif_pos h1, g] using hh
+    simpa only [contract_endAt, dite_eq_left h0, dite_eq_left h1, g] using hh
   · have h0' : H.endAt e 0 ∉ Finset.univ \ X := by simp [h0]
     have h1' : H.endAt e 1 ∈ Finset.univ \ X := by simp [h1]
     have hh := hc ⟨e, mem_meets.mpr ⟨0, h0⟩⟩
     have hh' := hd ⟨e, mem_meets.mpr ⟨1, h1'⟩⟩
-    simp only [contract_endAt, dif_pos h0, dif_neg h1] at hh
-    simp only [contract_endAt, dif_neg h0', dif_pos h1'] at hh'
-    simpa only [g, dif_pos h0, dif_neg h1, f, if_neg (Ne.symm hh')] using hh
+    simp only [contract_endAt, dite_eq_left h0, dite_eq_right h1] at hh
+    simp only [contract_endAt, dite_eq_right h0', dite_eq_left h1'] at hh'
+    simpa only [g, dite_eq_left h0, dite_eq_right h1, f, ite_eq_right (Ne.symm hh')] using hh
   · have h0' : H.endAt e 0 ∈ Finset.univ \ X := by simp [h0]
     have h1' : H.endAt e 1 ∉ Finset.univ \ X := by simp [h1]
     have hh := hc ⟨e, mem_meets.mpr ⟨1, h1⟩⟩
     have hh' := hd ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩
-    simp only [contract_endAt, dif_neg h0, dif_pos h1] at hh
-    simp only [contract_endAt, dif_pos h0', dif_neg h1'] at hh'
-    simpa only [g, dif_neg h0, dif_pos h1, f, if_neg hh'] using hh
+    simp only [contract_endAt, dite_eq_right h0, dite_eq_left h1] at hh
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_right h1'] at hh'
+    simpa only [g, dite_eq_right h0, dite_eq_left h1, f, ite_eq_right hh'] using hh
   · have h0' : H.endAt e 0 ∈ Finset.univ \ X := by simp [h0]
     have h1' : H.endAt e 1 ∈ Finset.univ \ X := by simp [h1]
     have hh := hd ⟨e, mem_meets.mpr ⟨0, h0'⟩⟩
-    simp only [contract_endAt, dif_pos h0', dif_pos h1'] at hh
-    simpa only [g, dif_neg h0, dif_neg h1] using hinj _ _ hh
+    simp only [contract_endAt, dite_eq_left h0', dite_eq_left h1'] at hh
+    simpa only [g, dite_eq_right h0, dite_eq_right h1] using hinj _ _ hh
 
 theorem IsSeparatingCut.bipartite_iff {X : Finset V} (hs : H.IsSeparatingCut X) :
     H.IsBipartite ↔ (H.contract X).IsBipartite ∧ (H.contract (Finset.univ \ X)).IsBipartite :=

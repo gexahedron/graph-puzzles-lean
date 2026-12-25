@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CutOrder
+module
+
+public import GraphPuzzles.Cuts.CutOrder
+
+@[expose] public section
 
 /-! Crossing cuts and the four nested orientations of noncrossing cuts. -/
 
@@ -15,7 +19,7 @@ theorem not_cutsCross_iff (X Y : Finset V) : ¬ CutsCross X Y ↔
     X ⊆ Y ∨ X ⊆ Finset.univ \ Y ∨ Finset.univ \ X ⊆ Y ∨
       Finset.univ \ X ⊆ Finset.univ \ Y := by
   classical
-  simp only [CutsCross, Finset.nonempty_iff_ne_empty, not_and_or, not_not]
+  simp only [CutsCross, Finset.ne_empty_iff_nonempty.symm, not_and_or, not_not]
   constructor
   · rintro (h | h | h | h)
     · exact Or.inr (Or.inl (by

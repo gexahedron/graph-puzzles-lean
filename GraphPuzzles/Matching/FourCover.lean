@@ -1,7 +1,11 @@
-import GraphPuzzles.Circuits.CircuitArcs
-import GraphPuzzles.CycleCovers.TwoCircuitFactor
-import GraphPuzzles.Graph.CubicDegrees
-import GraphPuzzles.Core.FiniteCounts
+module
+
+public import GraphPuzzles.Circuits.CircuitArcs
+public import GraphPuzzles.CycleCovers.TwoCircuitFactor
+public import GraphPuzzles.Graph.CubicDegrees
+public import GraphPuzzles.Core.FiniteCounts
+
+@[expose] public section
 
 /-!
 # Four perfect matchings covering a two-circuit snark
@@ -45,9 +49,7 @@ theorem degreeIn_union_of_disjoint {F G : Finset E} (h : Disjoint F G) (v : V) :
 
 omit [DecidableEq E] in
 theorem degreeIn_univ' (v : V) : H.degreeIn Finset.univ v = H.degree v := by
-  simp only [degreeIn, degree, halfEdgesAt, vertex]
-  rw [Fintype.card_subtype]
-  congr 1
+  exact (Fintype.card_subtype (fun h : E × Fin 2 ↦ H.endAt h.1 h.2 = v)).symm
 
 omit [DecidableEq E] in
 theorem degreeIn_eq_zero_of {F : Finset E} {v : V} (h : ∀ e ∈ F, ∀ k, H.endAt e k ≠ v) :
@@ -68,7 +70,7 @@ theorem degreeIn_eq_one_of_halfEdges {G : LoopMultigraph V E}
     (h23 : x₂ ≠ x₃) (hcases : ∀ x : G.halfEdgesAt w, x = x₁ ∨ x = x₂ ∨ x = x₃)
     (h₁ : x₁.1.1 ∈ F) (h₂ : x₂.1.1 ∉ F) (h₃ : x₃.1.1 ∉ F) : G.degreeIn F w = 1 := by
   rw [G.degreeIn_eq_card_halfEdges, card_filter_of_three x₁ x₂ x₃ h12 h13 h23 hcases,
-    if_pos h₁, if_neg h₂, if_neg h₃]
+    ite_eq_left h₁, ite_eq_right h₂, ite_eq_right h₃]
 
 /-- In a cubic graph covered by a perfect matching `S` and three further perfect matchings,
 every edge misses one of the three. -/
@@ -246,28 +248,28 @@ include hN hbd hCe in
 theorem not_mem_N_of_marked {p : C.tour.Pos} (hp : C.Marked (F.W N) p) :
     (C.tour.edge p).1 ∉ N ∧ (C.tour.edge (C.tour.prev p)).1 ∉ N := by
   have h := N_at_position N hCubic hN C p
-  rw [if_pos ((F.marked_iff N hCubic C hbd hCe p).mp hp)] at h
+  rw [ite_eq_left ((F.marked_iff N hCubic C hbd hCe p).mp hp)] at h
   constructor
   · intro h'
-    rw [if_pos h'] at h
+    rw [ite_eq_left h'] at h
     omega
   · intro h'
-    rw [if_pos h'] at h
+    rw [ite_eq_left h'] at h
     omega
 
 include hN hbd hCe in
 theorem mem_N_iff_of_not_marked {p : C.tour.Pos} (hp : ¬ C.Marked (F.W N) p) :
     (C.tour.edge p).1 ∈ N ↔ (C.tour.edge (C.tour.prev p)).1 ∉ N := by
   have h := N_at_position N hCubic hN C p
-  rw [if_neg (fun h' ↦ hp ((F.marked_iff N hCubic C hbd hCe p).mpr h'))] at h
+  rw [ite_eq_right (fun h' ↦ hp ((F.marked_iff N hCubic C hbd hCe p).mpr h'))] at h
   by_cases h1 : (C.tour.edge p).1 ∈ N
-  · rw [if_pos h1] at h
+  · rw [ite_eq_left h1] at h
     refine iff_of_true h1 (fun h2 ↦ ?_)
-    rw [if_pos h2] at h
+    rw [ite_eq_left h2] at h
     omega
-  · rw [if_neg h1] at h
+  · rw [ite_eq_right h1] at h
     refine iff_of_false h1 (fun h2 ↦ ?_)
-    rw [if_neg h2] at h
+    rw [ite_eq_right h2] at h
     omega
 
 omit [DecidableEq E] in
@@ -437,29 +439,29 @@ theorem red_endAt (f : F.RedE N) (k : Fin 2) : (F.red N).endAt f k = F.redEnd N 
 theorem redEnd_sat {f : F.RedE N} (hS : f.1 ∈ F.sat N) (k : Fin 2) :
     (F.redEnd N f k).1 = H.endAt f.1 k := by
   unfold redEnd
-  rw [dif_pos hS]
+  rw [dite_eq_left hS]
 
 theorem redEnd_repA_zero {f : F.RedE N} (hA : f.1 ∈ F.repsA N) :
     (F.redEnd N f 0).1 = F.A.tour.vertexAt (F.posA (F.repsA_subset N hA)) := by
   unfold redEnd
-  rw [dif_neg (F.repsA_notin_sat N hA), dif_pos hA, if_pos rfl]
+  rw [dite_eq_right (F.repsA_notin_sat N hA), dite_eq_left hA, ite_eq_left rfl]
 
 theorem redEnd_repA_one {f : F.RedE N} (hA : f.1 ∈ F.repsA N) :
     (F.redEnd N f 1).1 = F.A.tour.vertexAt (F.A.nextM (F.W N) (F.posA_marked N hA)) := by
   unfold redEnd
-  rw [dif_neg (F.repsA_notin_sat N hA), dif_pos hA, if_neg (by decide)]
+  rw [dite_eq_right (F.repsA_notin_sat N hA), dite_eq_left hA, ite_eq_right (by decide)]
 
 theorem redEnd_repB_zero {f : F.RedE N} (hB : f.1 ∈ F.repsB N) :
     (F.redEnd N f 0).1 = F.B.tour.vertexAt (F.posB (F.repsB_subset N hB)) := by
   unfold redEnd
-  rw [dif_neg (F.repsB_notin_sat N hB), dif_neg (fun hA ↦ F.repsA_notin_repsB N hA hB),
-    if_pos rfl]
+  rw [dite_eq_right (F.repsB_notin_sat N hB), dite_eq_right (fun hA ↦ F.repsA_notin_repsB N hA hB),
+    ite_eq_left rfl]
 
 theorem redEnd_repB_one {f : F.RedE N} (hB : f.1 ∈ F.repsB N) :
     (F.redEnd N f 1).1 = F.B.tour.vertexAt (F.B.nextM (F.W N) (F.posB_marked N hB)) := by
   unfold redEnd
-  rw [dif_neg (F.repsB_notin_sat N hB), dif_neg (fun hA ↦ F.repsA_notin_repsB N hA hB),
-    if_neg (by decide)]
+  rw [dite_eq_right (F.repsB_notin_sat N hB), dite_eq_right (fun hA ↦ F.repsA_notin_repsB N hA hB),
+    ite_eq_right (by decide)]
 
 theorem redEnd_repA_mem {f : F.RedE N} (hA : f.1 ∈ F.repsA N) (k : Fin 2) :
     (F.redEnd N f k).1 ∈ F.A.vertices := by
@@ -1313,11 +1315,11 @@ theorem endsInA_mod_two {e : E} (he : e ∈ F.compl) :
   have hc := F.mem_cross_iff_A he
   rcases Classical.em (H.endAt e 0 ∈ F.A.vertices) with h0 | h0 <;>
     rcases Classical.em (H.endAt e 1 ∈ F.A.vertices) with h1 | h1
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), if_pos h0, if_pos h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h1 (h.mp h0)), if_pos h0, if_neg h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h0 (h.mpr h1)), if_neg h0, if_pos h1]; rfl
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), if_neg h0,
-      if_neg h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), ite_eq_left h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h1 (h.mp h0)), ite_eq_left h0, ite_eq_right h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h0 (h.mpr h1)), ite_eq_right h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), ite_eq_right h0,
+      ite_eq_right h1]; rfl
 
 include hN hloopless in
 theorem card_W_inter_A : (F.W N ∩ F.A.vertices).card = ∑ e ∈ F.sat N, F.endsInA e := by
@@ -1410,11 +1412,11 @@ theorem endsInB_mod_two {e : E} (he : e ∈ F.compl) :
   have hc := F.mem_cross_iff_B he
   rcases Classical.em (H.endAt e 0 ∈ F.B.vertices) with h0 | h0 <;>
     rcases Classical.em (H.endAt e 1 ∈ F.B.vertices) with h1 | h1
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), if_pos h0, if_pos h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h1 (h.mp h0)), if_pos h0, if_neg h1]; rfl
-  · rw [if_pos (hc.mpr fun h ↦ h0 (h.mpr h1)), if_neg h0, if_pos h1]; rfl
-  · rw [if_neg (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), if_neg h0,
-      if_neg h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun _ ↦ h1, fun _ ↦ h0⟩), ite_eq_left h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h1 (h.mp h0)), ite_eq_left h0, ite_eq_right h1]; rfl
+  · rw [ite_eq_left (hc.mpr fun h ↦ h0 (h.mpr h1)), ite_eq_right h0, ite_eq_left h1]; rfl
+  · rw [ite_eq_right (fun h ↦ (hc.mp h) ⟨fun h' ↦ absurd h' h0, fun h' ↦ absurd h' h1⟩), ite_eq_right h0,
+      ite_eq_right h1]; rfl
 
 include hN hloopless in
 theorem card_W_inter_B : (F.W N ∩ F.B.vertices).card = ∑ e ∈ F.sat N, F.endsInB e := by
@@ -1534,7 +1536,7 @@ theorem mem_lift {L : Finset (F.RedE N)} {e : E} :
 theorem lab_sat {L : Finset (F.RedE N)} {e : E} (he : e ∈ F.sat N) :
     F.Lab N hthree L e ↔ ⟨e, Or.inl he⟩ ∈ L := by
   unfold Lab
-  rw [dif_pos he]
+  rw [dite_eq_left he]
 
 theorem lab_A_of_mem {L : Finset (F.RedE N)} (hex : ∃ p, F.A.Marked (F.W N) p) {e : E}
     (he : e ∈ F.A.edges) :
@@ -1542,7 +1544,7 @@ theorem lab_A_of_mem {L : Finset (F.RedE N)} (hex : ∃ p, F.A.Marked (F.W N) p)
       (F.repEdgeA N (F.A.marked_start (F.W N) hex (F.posA he)) ∈ L ↔
         Even (F.A.back (F.W N) hex (F.posA he))) := by
   unfold Lab
-  rw [dif_neg (fun h ↦ F.A_edge_notin_compl _ he (F.sat_subset_compl N h)), dif_pos he]
+  rw [dite_eq_right (fun h ↦ F.A_edge_notin_compl _ he (F.sat_subset_compl N h)), dite_eq_left he]
 
 theorem lab_A {L : Finset (F.RedE N)} (hex : ∃ p, F.A.Marked (F.W N) p) (q : F.A.tour.Pos) :
     F.Lab N hthree L (F.A.tour.edge q).1 ↔
@@ -1556,8 +1558,8 @@ theorem lab_B_of_mem {L : Finset (F.RedE N)} (hex : ∃ p, F.B.Marked (F.W N) p)
       (F.repEdgeB N (F.B.marked_start (F.W N) hex (F.posB he)) ∈ L ↔
         Even (F.B.back (F.W N) hex (F.posB he))) := by
   unfold Lab
-  rw [dif_neg (fun h ↦ F.B_edge_notin_compl _ he (F.sat_subset_compl N h)),
-    dif_neg (F.not_mem_A_of_mem_B he), dif_pos he]
+  rw [dite_eq_right (fun h ↦ F.B_edge_notin_compl _ he (F.sat_subset_compl N h)),
+    dite_eq_right (F.not_mem_A_of_mem_B he), dite_eq_left he]
 
 theorem lab_B {L : Finset (F.RedE N)} (hex : ∃ p, F.B.Marked (F.W N) p) (q : F.B.tour.Pos) :
     F.Lab N hthree L (F.B.tour.edge q).1 ↔
@@ -1568,8 +1570,8 @@ theorem lab_B {L : Finset (F.RedE N)} (hex : ∃ p, F.B.Marked (F.W N) p) (q : F
 theorem not_lab_of_compl {L : Finset (F.RedE N)} {e : E} (he : e ∈ F.compl) (heN : e ∉ N) :
     ¬ F.Lab N hthree L e := by
   unfold Lab
-  rw [dif_neg (fun h ↦ heN (F.sat_subset_N N h)), dif_neg (F.mem_compl_iff.mp he).1,
-    dif_neg (F.mem_compl_iff.mp he).2]
+  rw [dite_eq_right (fun h ↦ heN (F.sat_subset_N N h)), dite_eq_right (F.mem_compl_iff.mp he).1,
+    dite_eq_right (F.mem_compl_iff.mp he).2]
   exact fun h ↦ h
 
 theorem repEdgeA_congr {p p' : F.A.tour.Pos} (hp : F.A.Marked (F.W N) p)
@@ -1645,7 +1647,7 @@ theorem lift_degree_A_unmarked (L : Finset (F.RedE N)) {p : F.A.tour.Pos}
       hp ((F.marked_iff N hCubic F.A (F.boundary_A_mem_compl hCubic)
         F.A_edge_notin_compl p).mpr h)
   rw [degreeIn_at_position hCubic F.A _ p]
-  simp only [e0, e1, if_neg e2]
+  simp only [e0, e1, ite_eq_right e2]
   by_cases hr : F.repEdgeA N (F.A.marked_start (F.W N) hex (p - 1)) ∈ L <;>
     by_cases he : Even (F.A.back (F.W N) hex (p - 1)) <;> simp [hr, he]
 
@@ -1750,7 +1752,7 @@ theorem lift_degree_B_unmarked (L : Finset (F.RedE N)) {p : F.B.tour.Pos}
       hp ((F.marked_iff N hCubic F.B (F.boundary_B_mem_compl hCubic)
         F.B_edge_notin_compl p).mpr h)
   rw [degreeIn_at_position hCubic F.B _ p]
-  simp only [e0, e1, if_neg e2]
+  simp only [e0, e1, ite_eq_right e2]
   by_cases hr : F.repEdgeB N (F.B.marked_start (F.W N) hex (p - 1)) ∈ L <;>
     by_cases he : Even (F.B.back (F.W N) hex (p - 1)) <;> simp [hr, he]
 

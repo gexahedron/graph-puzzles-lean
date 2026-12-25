@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Barriers.BarrierCore
-import GraphPuzzles.Matching.Barriers.ComponentRetention
+module
+
+public import GraphPuzzles.Matching.Barriers.BarrierCore
+public import GraphPuzzles.Matching.Barriers.ComponentRetention
+
+@[expose] public section
 
 /-! Principal barriers selected from the bipartite core by Hall's theorem. -/
 

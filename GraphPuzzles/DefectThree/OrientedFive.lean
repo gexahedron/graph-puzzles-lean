@@ -1,6 +1,10 @@
-import GraphPuzzles.DefectThree.StrongFive
-import GraphPuzzles.DefectThree.HexagonOrientation
-import GraphPuzzles.CycleCovers.OrientedTransport
+module
+
+public import GraphPuzzles.DefectThree.StrongFive
+public import GraphPuzzles.DefectThree.HexagonOrientation
+public import GraphPuzzles.CycleCovers.OrientedTransport
+
+@[expose] public section
 
 /-!
 # Oriented five-cycle double covers with the prescribed defect-three core

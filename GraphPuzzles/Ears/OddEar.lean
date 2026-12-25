@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.PathMatching
+module
+
+public import GraphPuzzles.Matching.PathMatching
+
+@[expose] public section
 
 /-! Odd ears preserve factor-criticality (the extension step of Proposition 5.3). -/
 

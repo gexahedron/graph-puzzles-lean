@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.VertexMatching
-import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
+module
+
+public import GraphPuzzles.Matching.VertexMatching
+public import GraphPuzzles.Matching.Barriers.BarrierInternalEdge
+
+@[expose] public section
 
 /-! Barrier obstructions for matchings with a distinguished hub. -/
 
@@ -38,7 +42,7 @@ theorem IsBarrier.vertexMatching_not_mem (hb : F.IsBarrier) {v : V} {M : Finset 
         have hp : 1 ≤ (M ∩ H.dangling Q).card := by omega
         rw [cutWeight_matchingVector]
         exact_mod_cast hp
-  rw [hd, show matchingVector M e = 1 from if_pos he] at hs
+  rw [hd, show matchingVector M e = 1 from ite_eq_left he] at hs
   rw [show F.odd.card = B.card from hb] at hl
   linarith
 

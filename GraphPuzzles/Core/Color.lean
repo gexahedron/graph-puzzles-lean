@@ -1,6 +1,10 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import GraphPuzzles.Core.Tactics
+module
+
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Algebra.BigOperators.Fin
+public import GraphPuzzles.Core.Tactics
+
+@[expose] public section
 
 /-!
 # The four colours used in the Sabidussi proof

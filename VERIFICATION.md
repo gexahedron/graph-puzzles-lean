@@ -1,43 +1,53 @@
-# Verification of v0.5.0
+# Checking Graph Puzzles in Lean
 
-Prepared on 9 October 2026 for **Graph Puzzles III.3-preview: Oriented
-five-cycle double covers of snarks with colouring defect three**.
+The project uses Lean and Mathlib 4.37.1. The exact revisions are in
+[`lake-manifest.json`](lake-manifest.json). The CDC dependency is a
+[port](https://github.com/gexahedron/cdc-lean/tree/8d3633d799400c4a2e0c2ae4366e533f60966a15) of
+[OpenAI’s development](https://github.com/openai/cdc-lean/tree/577e9d9ea326d520f80672ee69b830bf1d513df5).
 
-The explicit publication manifest contains 373 Lean modules and 410 files.
-The nine new modules form the selected proof's reviewed dependency closure.
-All 362 earlier proof modules outside the two import aggregates, all four
-earlier statement checks, and all earlier papers are byte-for-byte unchanged.
-The aggregate changes only import the new claims and axiom guards.
+## Library and axiom checks
 
-The numerical and prescribed-core endpoints, auxiliary constructions,
-21 new exact standard-axiom guards, and independent statement checks compile
-locally with Lean v4.31.0, one worker and a 4096 MiB Lean heap limit. The
-checks unpack the exact core member, double coverage, opposite directions,
-arbitrary reference directions and independent vertex/edge universes.
-All 108 axiom guards allow exactly `propext`, `Classical.choice`, and
-`Quot.sound`. The production source scan rejects proof placeholders, custom
-axioms, native decision shortcuts and unsafe replacements. The pinned
-OpenAI CDC production dependency passed the same scan. All ten dependency
-source checkouts match their pins; unrelated Finder metadata is ignored.
+```sh
+python3 tools/publication.py check --public-tree
+lake exe cache get
+lake build GraphPuzzles.Audit SabidussiSolution
+for check in checks/*.lean; do lake env lean "$check" || exit 1; done
+```
 
-A separate public build tree reused only the previously verified public
-v0.4.0 project cache and pinned third-party caches. Its full local build
-stopped at the 10 GiB disk floor. No private project cache was copied into
-that tree. The full library, aggregate axiom audit, all five independent
-statement files and the Sabidussi wrapper are enforced by
-[Lean CI](.github/workflows/lean.yml). Comparator independently checks the
-Sabidussi wrapper. The release is tagged only after both workflows pass for
-the exact public commit.
+The audit imports every proof family, including the auxiliary cost and algorithm
+modules for III.4. The guards check the axiom lists of the recorded declarations.
+The only permitted axioms are `propext`, `Quot.sound` and `Classical.choice`.
+The source scan also checks the import closure and rejects proof placeholders
+in the production library and the solutions.
 
-The standalone TeX and five-page PDF were frozen from the current paper
-directory. The source hash matches the successful latexmk build record and
-the adjacent PDF matches the build output. The desktop compiler also
-compiled the frozen source successfully. Structural checks verified both
-printable margin appearances and their unique URI links, page bounds and
-absence of overlaps. Native PDFKit verified text selection and both margin
-link hit tests. Pages 1, 3 and 5 were rendered and inspected.
+## Statement comparisons
 
-The [paper-to-Lean guide](papers/defect-three-oriented-five/README.md)
-describes the exact mathematical scope and the auxiliary construction.
-Unselected research modules are absent from the export. The original
-`gexahedron/sabidussi-lean` repository is preserved independently.
+Each `Challenge.lean` imports only library modules and states the theorems with
+deliberate proof holes. Each `Solution.lean` imports the proofs separately.
+Use a fresh checkout on Linux with Bubblewrap for a sandboxed comparison.
+For example, to check II.3 after obtaining the Mathlib cache, run
+
+```sh
+lake comparator --config Palomar/GP23/comparator.json
+```
+
+The metadata for each comparison is the `formalization.yaml` beside its configuration.
+The project directory is the repository root. The Palomar preflight workflow checks
+each configuration independently against a fixed commit. A successful CI run alone
+does not establish registration.
+
+| Paper | Configuration | Statements checked |
+| --- | --- | --- |
+| II.3 | `Palomar/GP23/comparator.json` | A fixed 64-element set, Seymour’s six-flow theorem and the E₆ extension. |
+| III.4 | `Palomar/GP34/comparator.json` | The line graph results. The program and its cost model have separate axiom checks in the library. |
+| III.5 | `Palomar/GP35/comparator.json` | The six-tree theorem and both connectivity corollaries. |
+| IV.1 | `Palomar/GP41/comparator.json` | Unique multisets of terminal factors in each class and their intersection. |
+| IV.2 | `Palomar/GP42/comparator.json` | The prescribed matching, the exact index and the permutation corollary for proper snarks other than Petersen. |
+| IV.3 | `Palomar/GP43/comparator.json` | The five obstructions, Problem 7.9 and the critical-snark criterion. |
+| V.2 | `Palomar/GP52/comparator.json` | The sharp value, optimal flows up to symmetry and triangle expansions. |
+| V.3 | `Palomar/GP53/comparator.json` | The colouring theorems, the Möbius–Kantor formulation and the configuration counts. |
+| V.4 | `Palomar/GP54/comparator.json` | The lower golden inequality, the planar equality case and divisibility. Strictness for snarks assumes the four-colour theorem in Tait’s form. |
+
+The separate Sabidussi comparison uses `comparator/sabidussi_compatibility.json`.
+The [previous verification record](https://github.com/gexahedron/graph-puzzles-lean/blob/v0.5.0/VERIFICATION.md)
+describes the earlier release.

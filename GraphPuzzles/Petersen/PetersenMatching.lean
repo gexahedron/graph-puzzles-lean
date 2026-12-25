@@ -1,5 +1,9 @@
-import GraphPuzzles.Bricks.Brick
-import GraphPuzzles.Cuts.CutCharacteristic
+module
+
+public import GraphPuzzles.Bricks.Brick
+public import GraphPuzzles.Cuts.CutCharacteristic
+
+@[expose] public section
 
 /-!
 # The six perfect matchings of the labelled Petersen graph

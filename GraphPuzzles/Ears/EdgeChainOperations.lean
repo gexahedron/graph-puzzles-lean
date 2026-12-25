@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.LabeledEar
+module
+
+public import GraphPuzzles.Ears.LabeledEar
+
+@[expose] public section
 
 /-! Splitting, joining and reversing walks with their original edge labels. -/
 

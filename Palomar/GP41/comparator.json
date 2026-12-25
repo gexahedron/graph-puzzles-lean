@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.GP41.Challenge",
+  "solution_module": "Palomar.GP41.Solution",
+  "theorem_names": [
+    "GraphPuzzles.GP41.hypohamiltonian",
+    "GraphPuzzles.GP41.permutation",
+    "GraphPuzzles.GP41.both"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

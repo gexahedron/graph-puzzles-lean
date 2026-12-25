@@ -1,4 +1,8 @@
-import GraphPuzzles.Petersen.PetersenMatching
+module
+
+public import GraphPuzzles.Petersen.PetersenMatching
+
+@[expose] public section
 
 namespace GraphPuzzles.LoopMultigraph
 

@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.LastOddEar
-import GraphPuzzles.Matching.Bipartite.FactorCriticalContraction
+module
+
+public import GraphPuzzles.Ears.LastOddEar
+public import GraphPuzzles.Matching.Bipartite.FactorCriticalContraction
+
+@[expose] public section
 
 /-! The two shores associated with a nontrivial last odd ear. -/
 

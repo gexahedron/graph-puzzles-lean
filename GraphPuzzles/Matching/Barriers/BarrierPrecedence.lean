@@ -1,7 +1,11 @@
-import GraphPuzzles.Matching.Barriers.MatchingBarrier
-import GraphPuzzles.Cuts.CutOrder
-import GraphPuzzles.Cuts.SeparatingCutLift
-import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+module
+
+public import GraphPuzzles.Matching.Barriers.MatchingBarrier
+public import GraphPuzzles.Cuts.CutOrder
+public import GraphPuzzles.Cuts.SeparatingCutLift
+public import GraphPuzzles.Cuts.Contraction.BipartiteExpansion
+
+@[expose] public section
 
 /-!
 # Barriers at a contraction vertex and cut precedence
@@ -49,7 +53,7 @@ theorem IsBarrier.mem_odd_of_mem (hb : F.IsBarrier) (hm : H.IsMatchingCovered)
   have hh := hb.endsIn F hm e
   have hu : e ∈ F.odd.biUnion H.dangling := by
     by_contra hn
-    rw [if_neg hn] at hh
+    rw [ite_eq_right hn] at hh
     omega
   obtain ⟨R, hR, heR⟩ := Finset.mem_biUnion.mp hu
   have hne : Q ≠ R := fun heq ↦ hnQ (heq.symm ▸ hR)

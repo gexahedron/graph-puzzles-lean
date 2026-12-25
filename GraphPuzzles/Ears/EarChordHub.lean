@@ -1,5 +1,9 @@
-import GraphPuzzles.Ears.EarCrossingRerouting
-import GraphPuzzles.Ears.EarInternalDegree
+module
+
+public import GraphPuzzles.Ears.EarCrossingRerouting
+public import GraphPuzzles.Ears.EarInternalDegree
+
+@[expose] public section
 
 /-! A matching-tail chord cuts off an even ear segment containing a hub neighbour. -/
 
@@ -40,7 +44,7 @@ theorem tail_edge_segment_has_hub {v : V}
     ∃ w ∈ m, ∃ a, H.Joins a v w := by
   have hGS : G ⊆ H.edgesIn T := by rw [hT, hG]
   induction hlen : m.length using Nat.strong_induction_on generalizing p m t x y e with
-  | h k ih =>
+  | ind k ih =>
     have hpar := L.tail_edge_even_segment hmax hGS hd he hexy p m t hi
     cases m with
     | nil => norm_num at hpar

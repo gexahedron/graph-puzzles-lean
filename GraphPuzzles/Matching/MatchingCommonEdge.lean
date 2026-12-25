@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.MatchingOn
+module
+
+public import GraphPuzzles.Matching.MatchingOn
+
+@[expose] public section
 
 /-! Gluing local perfect matchings that share one prescribed edge. -/
 

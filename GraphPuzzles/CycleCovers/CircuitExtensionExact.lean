@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+
+@[expose] public section
 
 /-!
 # The exact circuit-extension equivalences
@@ -80,7 +84,7 @@ theorem exists_complementColoring (D : H.CycleDoubleCover 5) (C : H.TraversedCir
     have har : a ≠ r := by intro h; subst a; exact he (hr ▸ ha)
     have hbr : b ≠ r := by intro h; subst b; exact he (hr ▸ hb)
     have hl : label a ≠ label b := by
-      simp only [label, dif_neg har, dif_neg hbr]
+      simp only [label, dite_eq_right har, dite_eq_right hbr]
       intro h
       exact hab (congrArg Subtype.val (other.injective h))
     rw [labelColor, ← Finset.sum_filter, hpair, Finset.sum_pair hab]

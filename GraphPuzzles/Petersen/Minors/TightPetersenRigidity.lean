@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.TightPetersenMinor
-import GraphPuzzles.Cuts.CutCrossing
+module
+
+public import GraphPuzzles.Petersen.Minors.TightPetersenMinor
+public import GraphPuzzles.Cuts.CutCrossing
+
+@[expose] public section
 
 /-! A cut-preserving Petersen certificate cannot contract a cut crossing
 the selected cut. This is the rigidity step used in Section 6, Case 3. -/

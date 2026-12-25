@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Permutation.FactorPermDefs
-import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+module
+
+public import GraphPuzzles.Factorization.Permutation.FactorPermDefs
+public import GraphPuzzles.Factorization.Bicritical.FactorHalfEdgeMap
+
+@[expose] public section
 
 /-!
 # Colouring a pole of a permutation graph
@@ -73,29 +77,29 @@ theorem IsPermGraph.pole_colourable_of_two_colourings {Y : Finset ℕ} (c₁ c�
         · exact Or.inr (Or.inr h')
     rcases hclass f h₁m.1 i h₁m.2 with hf | hf | hf <;>
       rcases hclass g h₂m.1 j h₂m.2 with hg | hg | hg
-    · rw [if_pos hf, if_pos hg] at heq
+    · rw [ite_eq_left hf, ite_eq_left hg] at heq
       exact rim R₁ c₁ V₁ hP.ham₁ hc₁ hf hg heq
     · exfalso
       have hv₁ : v ∈ V₁ := by rw [← h₁m.2]; exact (mem_edgesIn.mp (hP.ham₁.subset hf)).2 i
       have hv₂ : v ∈ V₂ := by rw [← h₂m.2]; exact (mem_edgesIn.mp (hP.ham₂.subset hg)).2 j
       exact Finset.disjoint_left.mp hP.disj hv₁ hv₂
     · exfalso
-      rw [if_pos hf, if_neg (hspoke g hg).1, if_neg (hspoke g hg).2] at heq
+      rw [ite_eq_left hf, ite_eq_right (hspoke g hg).1, ite_eq_right (hspoke g hg).2] at heq
       exact twoColor_ne_third _ heq
     · exfalso
       have hv₁ : v ∈ V₁ := by rw [← h₂m.2]; exact (mem_edgesIn.mp (hP.ham₁.subset hg)).2 j
       have hv₂ : v ∈ V₂ := by rw [← h₁m.2]; exact (mem_edgesIn.mp (hP.ham₂.subset hf)).2 i
       exact Finset.disjoint_left.mp hP.disj hv₁ hv₂
-    · rw [if_neg (fun h ↦ h12 f h hf), if_pos hf, if_neg (fun h ↦ h12 g h hg), if_pos hg] at heq
+    · rw [ite_eq_right (fun h ↦ h12 f h hf), ite_eq_left hf, ite_eq_right (fun h ↦ h12 g h hg), ite_eq_left hg] at heq
       exact rim R₂ c₂ V₂ hP.ham₂ hc₂ hf hg heq
     · exfalso
-      rw [if_neg (fun h ↦ h12 f h hf), if_pos hf, if_neg (hspoke g hg).1, if_neg (hspoke g hg).2] at heq
+      rw [ite_eq_right (fun h ↦ h12 f h hf), ite_eq_left hf, ite_eq_right (hspoke g hg).1, ite_eq_right (hspoke g hg).2] at heq
       exact twoColor_ne_third _ heq
     · exfalso
-      rw [if_neg (hspoke f hf).1, if_neg (hspoke f hf).2, if_pos hg] at heq
+      rw [ite_eq_right (hspoke f hf).1, ite_eq_right (hspoke f hf).2, ite_eq_left hg] at heq
       exact twoColor_ne_third _ heq.symm
     · exfalso
-      rw [if_neg (hspoke f hf).1, if_neg (hspoke f hf).2, if_neg (fun h ↦ h12 g h hg), if_pos hg] at heq
+      rw [ite_eq_right (hspoke f hf).1, ite_eq_right (hspoke f hf).2, ite_eq_right (fun h ↦ h12 g h hg), ite_eq_left hg] at heq
       exact twoColor_ne_third _ heq.symm
     · have := hP.spoke_unique hvV hf hg h₁m.2 h₂m.2
       subst this

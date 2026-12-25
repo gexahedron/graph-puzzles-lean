@@ -1,5 +1,9 @@
-import GraphPuzzles.FinGraph.FinGraphHypoBicritical
-import GraphPuzzles.Factorization.Bicritical.FactorBicriticalClass
+module
+
+public import GraphPuzzles.FinGraph.FinGraphHypoBicritical
+public import GraphPuzzles.Factorization.Bicritical.FactorBicriticalClass
+
+@[expose] public section
 
 /-!
 # Unique factorisation of hypohamiltonian snarks (via bicriticality)

@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.PetersenMatching
-import GraphPuzzles.Cuts.CutWitness
+module
+
+public import GraphPuzzles.Petersen.PetersenMatching
+public import GraphPuzzles.Cuts.CutWitness
+
+@[expose] public section
 
 namespace GraphPuzzles.LoopMultigraph
 

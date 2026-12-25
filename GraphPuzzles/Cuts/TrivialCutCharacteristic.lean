@@ -1,4 +1,8 @@
-import GraphPuzzles.Cuts.CutCharacteristic
+module
+
+public import GraphPuzzles.Cuts.CutCharacteristic
+
+@[expose] public section
 
 /-! Characteristic infinity for trivial and bipartite separating cuts. -/
 

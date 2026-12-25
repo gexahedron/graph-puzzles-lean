@@ -1,5 +1,9 @@
-import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescentCore
-import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+module
+
+public import GraphPuzzles.Factorization.Hypohamiltonian.FactorHypoDescentCore
+public import GraphPuzzles.Factorization.Bicritical.FactorCapBicriticalB
+
+@[expose] public section
 
 /-!
 # Hamilton cycles of a cap from the side part of a cycle
@@ -53,7 +57,7 @@ theorem cap_halfEdgesIn_old {F : Finset ℕ} (hF : F ⊆ (cap hPY m).Es) {y : �
     refine ⟨he.2, ?_⟩
     rw [cap_ends_eq hPY m heP]
     have hin : (Δ.pole Y).ends e i ∈ (Δ.pole Y).Vs := by rw [pole_ends, pole_Vs, hend]; exact hy
-    rw [if_pos hin]
+    rw [ite_eq_left hin]
     exact hend
 
 /-- Half-edges of an edge set of the cap at the first new vertex. -/
@@ -76,7 +80,7 @@ theorem cap_halfEdgesIn_u {F : Finset ℕ} (hF : F ⊆ (cap hPY m).Es) :
     · left
       rw [Prod.mk.injEq] at h
       obtain ⟨rfl, rfl⟩ := h
-      rw [if_pos he]; exact Finset.mem_singleton_self _
+      rw [ite_eq_left he]; exact Finset.mem_singleton_self _
     · right
       rw [Prod.mk.injEq] at hde
       obtain ⟨rfl, rfl⟩ := hde
@@ -112,7 +116,7 @@ theorem cap_halfEdgesIn_w {F : Finset ℕ} (hF : F ⊆ (cap hPY m).Es) :
     · left
       rw [Prod.mk.injEq] at h
       obtain ⟨rfl, rfl⟩ := h
-      rw [if_pos he]; exact Finset.mem_singleton_self _
+      rw [ite_eq_left he]; exact Finset.mem_singleton_self _
     · right
       rw [Prod.mk.injEq] at hde
       obtain ⟨rfl, rfl⟩ := hde
@@ -176,17 +180,17 @@ theorem cap_adjIn_old {F : Finset ℕ} {e f : ℕ} (he : e ∈ F) (hf : f ∈ F)
   rw [cap_ends_eq hPY m heP, cap_ends_eq hPY m hfP]
   have h1 : (Δ.pole Y).ends e i ∈ (Δ.pole Y).Vs := hy
   have h2 : (Δ.pole Y).ends f j ∈ (Δ.pole Y).Vs := by rw [pole_ends, ← hij]; exact hy
-  rw [if_pos h1, if_pos h2]
+  rw [ite_eq_left h1, ite_eq_left h2]
   exact hij
 
 theorem cap_ends_outer_of_couple₁ {d : ℕ} (hd : d ∈ couple₁ hPY m) :
     (cap hPY m).ends d (outerIdx hPY d) = freshV (Δ.pole Y) := by
-  rw [cap_ends_outer hPY m (couple₁_subset_dangling hPY m hd), if_pos hd]
+  rw [cap_ends_outer hPY m (couple₁_subset_dangling hPY m hd), ite_eq_left hd]
 
 theorem cap_ends_outer_of_couple₂ {d : ℕ} (hd : d ∈ couple₂ hPY m) :
     (cap hPY m).ends d (outerIdx hPY d) = freshV (Δ.pole Y) + 1 := by
   rw [cap_ends_outer hPY m (couple₂_subset_dangling hPY m hd),
-    if_neg ((mem_couple₂_iff hPY m (couple₂_subset_dangling hPY m hd)).mp hd)]
+    ite_eq_right ((mem_couple₂_iff hPY m (couple₂_subset_dangling hPY m hd)).mp hd)]
 
 end Adjacency
 
@@ -286,7 +290,7 @@ theorem cap_hamCycle (uw : Bool) {T : Finset ℕ}
       · split_ifs at h with h'
         · exact h'
         · exact absurd h (Finset.notMem_empty _)
-    · intro h; right; rw [if_pos h]; exact Finset.mem_singleton_self _
+    · intro h; right; rw [ite_eq_left h]; exact Finset.mem_singleton_self _
   -- a cut edge of `C` is in one of the two couples
   have hcouple : ∀ k ∈ C ∩ Δ.bd Y, k ∈ couple₁ hPY m ∨ k ∈ couple₂ hPY m := by
     intro k hk
@@ -333,15 +337,15 @@ theorem cap_hamCycle (uw : Bool) {T : Finset ℕ}
       have hne := hT_u.mp ht
       have := hdeg_u hne
       by_cases h : uw = true
-      · rw [if_pos (huwĈ.mpr h)]; rw [if_pos h] at this; omega
+      · rw [ite_eq_left (huwĈ.mpr h)]; rw [ite_eq_left h] at this; omega
       · have h' : uw = false := by simpa using h
-        rw [if_neg (fun h'' ↦ h (huwĈ.mp h''))]; rw [if_neg h] at this; omega
+        rw [ite_eq_right (fun h'' ↦ h (huwĈ.mp h''))]; rw [ite_eq_right h] at this; omega
     · rw [cap_degIn_w hPY m hĈE, hĈ_couple₂]
       have hne := hT_w.mp ht
       have := hdeg_w hne
       by_cases h : uw = true
-      · rw [if_pos (huwĈ.mpr h)]; rw [if_pos h] at this; omega
-      · rw [if_neg (fun h'' ↦ h (huwĈ.mp h''))]; rw [if_neg h] at this; omega
+      · rw [ite_eq_left (huwĈ.mpr h)]; rw [ite_eq_left h] at this; omega
+      · rw [ite_eq_right (fun h'' ↦ h (huwĈ.mp h''))]; rw [ite_eq_right h] at this; omega
     · rw [degIn_eq_card, cap_halfEdgesIn_old hPY m hĈE htY, hĈerase, ← degIn_eq_card]
       have htS : t ∈ S := (hT_old t htY).mp ht
       rw [← hC.deg t htS, degIn_eq_card, degIn_eq_card]
@@ -393,7 +397,7 @@ theorem cap_hamCycle (uw : Bool) {T : Finset ℕ}
           refine ⟨a, haK.1, Relation.ReflTransGen.single ⟨huwĈ.mpr h,
             Finset.mem_union_left _ (mem_sidePart_of_bd hCE (Finset.mem_inter.mp haK.1).1
               (Finset.mem_inter.mp haK.1).2), 0, outerIdx hPY a, ?_⟩⟩
-          rw [cap_ends_new, if_pos rfl, cap_ends_outer_of_couple₁ hPY m haK.2]
+          rw [cap_ends_new, ite_eq_left rfl, cap_ends_outer_of_couple₁ hPY m haK.2]
         · exact absurd he (Finset.notMem_empty _)
     -- cut edges of the same couple are adjacent in the cap
     have hsame₁ : ∀ a ∈ C ∩ Δ.bd Y ∩ couple₁ hPY m, ∀ b ∈ C ∩ Δ.bd Y ∩ couple₁ hPY m,
@@ -430,8 +434,8 @@ theorem cap_hamCycle (uw : Bool) {T : Finset ℕ}
         refine Relation.ReflTransGen.trans (Relation.ReflTransGen.single
           ⟨haĈ, huwĈ.mpr h, outerIdx hPY a, 0, ?_⟩) (Relation.ReflTransGen.single
           ⟨huwĈ.mpr h, hbĈ, 1, outerIdx hPY b, ?_⟩)
-        · rw [cap_ends_outer_of_couple₁ hPY m haK.2, cap_ends_new, if_pos rfl]
-        · rw [cap_ends_outer_of_couple₂ hPY m hbK.2, cap_ends_new, if_neg (by decide)]
+        · rw [cap_ends_outer_of_couple₁ hPY m haK.2, cap_ends_new, ite_eq_left rfl]
+        · rw [cap_ends_outer_of_couple₂ hPY m hbK.2, cap_ends_new, ite_eq_right (by decide)]
       · have h' : uw = false := by simpa using h
         obtain ⟨a₀, ha₀, b₀, hb₀, hab⟩ := hcross h' ⟨a, ha⟩ ⟨b, hb⟩
         exact (Relation.ReflTransGen.single (hsame₁ a ha a₀ ha₀)).trans

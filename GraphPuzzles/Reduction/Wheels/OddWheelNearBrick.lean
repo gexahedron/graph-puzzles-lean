@@ -1,9 +1,13 @@
-import GraphPuzzles.Reduction.Wheels.OddWheelTheorem
-import GraphPuzzles.Reduction.Wheels.OddWheelTriangle
-import GraphPuzzles.Bricks.BraceContraction
-import GraphPuzzles.Bricks.BraceRemovabilityLarge
-import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
-import GraphPuzzles.Reduction.Removable.RemovableClassContraction
+module
+
+public import GraphPuzzles.Reduction.Wheels.OddWheelTheorem
+public import GraphPuzzles.Reduction.Wheels.OddWheelTriangle
+public import GraphPuzzles.Bricks.BraceContraction
+public import GraphPuzzles.Bricks.BraceRemovabilityLarge
+public import GraphPuzzles.Matching.Bipartite.VertexMatchingBipartite
+public import GraphPuzzles.Reduction.Removable.RemovableClassContraction
+
+@[expose] public section
 
 /-! The tight-cut induction for the near-brick odd-wheel theorem. -/
 
@@ -348,7 +352,7 @@ private theorem oddWheel_nearBrick_aux (n : ℕ) :
       H.IsThreeEdgeConnected → ∀ v M, H.IsVertexMatching v M →
       H.IsOddWheel v ∨ ¬ H.IsSolid ∨ H.HasAvoidingRemovableClass v M := by
   induction n using Nat.strong_induction_on with
-  | h n ih =>
+  | ind n ih =>
     intro V E _ _ _ _ H hcard hn h3 v M hM
     by_cases hbrick : H.IsBrick
     · exact hbrick.oddWheel_or_not_solid_or_removable hM

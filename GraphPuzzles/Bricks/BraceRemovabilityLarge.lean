@@ -1,5 +1,9 @@
-import GraphPuzzles.Matching.Bipartite.BipartiteHall
-import GraphPuzzles.Bricks.BraceRemovability
+module
+
+public import GraphPuzzles.Matching.Bipartite.BipartiteHall
+public import GraphPuzzles.Bricks.BraceRemovability
+
+@[expose] public section
 
 /-! Every edge of a brace on at least six vertices is removable (Campos–Lucchesi 2.12). -/
 

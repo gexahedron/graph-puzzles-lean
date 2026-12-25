@@ -1,5 +1,9 @@
-import GraphPuzzles.Petersen.Minors.TightMinorBipartiteFibers
-import GraphPuzzles.Cuts.Shores.DeletedTightShore
+module
+
+public import GraphPuzzles.Petersen.Minors.TightMinorBipartiteFibers
+public import GraphPuzzles.Cuts.Shores.DeletedTightShore
+
+@[expose] public section
 
 /-! The finite family of expansion shores in Section 6, Proposition 6.3. -/
 

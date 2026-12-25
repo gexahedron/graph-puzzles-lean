@@ -1,5 +1,9 @@
-import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
-import GraphPuzzles.Petersen.PetersenCuts
+module
+
+public import GraphPuzzles.Cuts.Shores.UniqueShoreNeighbors
+public import GraphPuzzles.Petersen.PetersenCuts
+
+@[expose] public section
 
 /-! Neighbor uniqueness on a shore that survives a tight Petersen reduction. -/
 

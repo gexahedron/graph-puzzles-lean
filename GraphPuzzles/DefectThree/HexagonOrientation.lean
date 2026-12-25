@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.OrientationParity
-import GraphPuzzles.CycleCovers.OrientedCover
+module
+
+public import GraphPuzzles.CycleCovers.OrientationParity
+public import GraphPuzzles.CycleCovers.OrientedCover
+
+@[expose] public section
 
 /-! The parity and recolouring lemmas for orienting a hexagonal core. -/
 
@@ -136,7 +140,7 @@ omit [DecidableEq V] in
 theorem patchedIndex_h (q : Fin 6 → Fin 3) (a : Fin 3) (c : V → F₂) (i : Fin 6) :
     g.patchedIndex q a c (X.h i) = q i := by
   unfold patchedIndex
-  rw [dif_pos ⟨i, rfl⟩]
+  rw [dite_eq_left ⟨i, rfl⟩]
   congr 1
   exact X.h_injective (Exists.choose_spec (show ∃ j, X.h j = X.h i from ⟨i, rfl⟩))
 
@@ -221,7 +225,7 @@ theorem degree_bLayer_core (hCubic : ∀ v, H.degree v = 3) (a : Fin 3) (i : Fin
   rw [H.degreeIn_eq_card_halfEdges, card_filter_of_three (X.hex0 i) (X.hex1 i) (X.spokeHalf i)
     (X.hex0_ne_hex1 i) (X.hex0_ne_spokeHalf i) (X.hex1_ne_spokeHalf i)
     (X.halfEdge_cases hCubic i)]
-  simp only [hex0, hex1, spokeHalf, g.h_notin_bLayer, if_false, zero_add, g.spoke_mem_bLayer]
+  simp only [hex0, hex1, spokeHalf, g.h_notin_bLayer, ite_false, zero_add, g.spoke_mem_bLayer]
 
 omit [DecidableEq E] in
 /-- Sum a vertex function over exterior vertices and the six core vertices. -/
@@ -257,7 +261,7 @@ omit [DecidableEq E] in
 theorem orientationTarget_core (a : Fin 3) (i : Fin 6) :
     g.orientationTarget a (X.v i) = if isSource g.r a i then 1 else 0 := by
   unfold orientationTarget
-  rw [dif_pos ⟨i, rfl⟩]
+  rw [dite_eq_left ⟨i, rfl⟩]
   have hi := X.v_injective (Exists.choose_spec (show ∃ j, X.v j = X.v i from ⟨i, rfl⟩))
   rw [hi]
 
@@ -300,12 +304,12 @@ theorem orientation_cut_condition (hCubic : ∀ v, H.degree v = 3)
     · exact (hnc (g.colourable_of_bad_terminals hCubic a c hc false (by
         intro i hi
         have hh := congrArg (fun b : Bool ↦ b = true) (h i hi)
-        simpa only [decide_eq_true_eq, selectedTerminal, Bool.false_eq_true, if_false]
+        simpa only [decide_eq_true_eq, selectedTerminal, Bool.false_eq_true, ite_false]
           using Iff.of_eq hh))).elim
     · exact (hnc (g.colourable_of_bad_terminals hCubic a c hc true (by
         intro i hi
         have hh := congrArg (fun b : Bool ↦ b = true) (h i hi)
-        simpa only [decide_eq_true_eq, selectedTerminal, if_true] using Iff.of_eq hh))).elim
+        simpa only [decide_eq_true_eq, selectedTerminal, ite_true] using Iff.of_eq hh))).elim
   have hn : n = m + t / 2 := by omega
   have hs : (s : F₂) = ((t / 2 : ℕ) : F₂) := (ZMod.natCast_eq_natCast_iff' _ _ 2).mpr hpar
   have hoff : (∑ v ∈ Finset.univ \ X.vertexSet, c v * g.orientationTarget a v) = (m : F₂) := by
@@ -368,7 +372,7 @@ omit [DecidableEq V] in
 theorem orientationWithCore_h (a : Fin 3) (tail : E → Fin 2) (i : Fin 6) :
     g.orientationWithCore a tail (X.h i) = coreTail g.r a i := by
   unfold orientationWithCore
-  rw [dif_pos ⟨i, rfl⟩]
+  rw [dite_eq_left ⟨i, rfl⟩]
   congr 1
   exact X.h_injective (Exists.choose_spec (show ∃ j, X.h j = X.h i from ⟨i, rfl⟩))
 
@@ -386,7 +390,7 @@ theorem spoke_out_iff (hCubic : ∀ v, H.degree v = 3) (a : Fin 3) (tail : E →
     card_filter_of_three (X.hex0 i) (X.hex1 i) (X.spokeHalf i)
       (X.hex0_ne_hex1 i) (X.hex0_ne_spokeHalf i) (X.hex1_ne_spokeHalf i)
       (X.halfEdge_cases hCubic i)] at hv
-  simp only [hex0, hex1, spokeHalf, g.h_notin_bLayer, false_and, if_false, zero_add,
+  simp only [hex0, hex1, spokeHalf, g.h_notin_bLayer, false_and, ite_false, zero_add,
     g.spoke_mem_bLayer] at hv
   by_cases hs : X.side i = tail (X.spoke i) <;>
     by_cases ht : isSource g.r a i = true <;> simp_all

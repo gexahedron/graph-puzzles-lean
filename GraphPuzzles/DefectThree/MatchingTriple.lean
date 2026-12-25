@@ -1,4 +1,8 @@
-import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+module
+
+public import GraphPuzzles.CycleCovers.CircuitExtensionCorollaries
+
+@[expose] public section
 
 /-!
 # Matching triples, cores and colouring defect

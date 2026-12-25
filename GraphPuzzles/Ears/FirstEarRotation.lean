@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.EarChordRerouting
+module
+
+public import GraphPuzzles.Ears.EarChordRerouting
+
+@[expose] public section
 
 /-! Re-rooting the first closed ear and excluding matching tails at maximal index one. -/
 

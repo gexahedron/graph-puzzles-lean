@@ -1,4 +1,8 @@
-import GraphPuzzles.Ears.LastOddEar
+module
+
+public import GraphPuzzles.Ears.LastOddEar
+
+@[expose] public section
 
 /-! Moving an old-shore matching edge before the last nonmatching ear raises its index. -/
 

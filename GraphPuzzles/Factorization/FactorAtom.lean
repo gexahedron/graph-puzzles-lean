@@ -1,4 +1,8 @@
-import GraphPuzzles.FinGraph.FinGraphBetween
+module
+
+public import GraphPuzzles.FinGraph.FinGraphBetween
+
+@[expose] public section
 
 /-!
 # Atoms are not crossed by cycle-separating `4`-cuts

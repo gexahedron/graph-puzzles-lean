@@ -1,6 +1,10 @@
-import GraphPuzzles.Matching.Barriers.DeletedBarrierCount
-import GraphPuzzles.Reduction.Removable.EdgeConnectivity
-import GraphPuzzles.Matching.Barriers.MaximalBarrier
+module
+
+public import GraphPuzzles.Matching.Barriers.DeletedBarrierCount
+public import GraphPuzzles.Reduction.Removable.EdgeConnectivity
+public import GraphPuzzles.Matching.Barriers.MaximalBarrier
+
+@[expose] public section
 
 /-! Barriers exposed by mutually dependent edges, without removable deletion. -/
 
@@ -41,7 +45,7 @@ theorem deleted_internal_set_bound {f : E} (F : (H.deleteEdge f).ComponentFamily
         F.pairwise Q (F.mem_odd.mp hQ).1 R (F.mem_odd.mp hR).1 hne) f
       have hc' : (H.boundaryMultiplicity F.odd f : ℚ) ≤ 2 := by exact_mod_cast hc
       have hz : (0 : ℚ) ≤ H.endsIn B f := Nat.cast_nonneg _
-      simp only [if_neg hf, add_zero, if_true]
+      simp only [ite_eq_right hf, add_zero, ite_true]
       linarith
     · by_cases hgI : g ∈ I
       · obtain ⟨h0, h2⟩ := hi g hgI
@@ -51,12 +55,12 @@ theorem deleted_internal_set_bound {f : E} (F : (H.deleteEdge f).ComponentFamily
             H.boundaryMultiplicity F.odd g := by
           simp only [boundaryMultiplicity, deleteEdge, restrictEdges_mem_dangling]
         rw [heq] at hh
-        simp only [if_neg hgI, if_neg hgf, add_zero]
+        simp only [ite_eq_right hgI, ite_eq_right hgf, add_zero]
         exact_mod_cast hh
   have hh := Finset.sum_le_sum (fun g (_ : g ∈ (Finset.univ : Finset E)) ↦
     mul_le_mul_of_nonneg_right (hcoeff g) (hx g))
   simp only [add_mul, Finset.sum_add_distrib, ite_mul, zero_mul] at hh
-  simp only [Finset.sum_ite_eq', Finset.mem_univ, if_true] at hh
+  simp only [Finset.sum_ite_eq', Finset.mem_univ, ite_true] at hh
   simpa only [← Finset.sum_filter, Finset.filter_mem_eq_inter, Finset.univ_inter,
     ← Finset.mul_sum, sum_cutWeight_eq_boundaryMultiplicity, sum_weightedDegree] using hh
 
@@ -78,7 +82,7 @@ theorem IsBarrier.internal_edge_unique {e f : E}
     rcases ha with rfl | rfl <;> fin_cases k <;> assumption) hM.isFractional.nonneg
   simp only [Finset.sum_pair (Ne.symm hge), hM.isFractional.degree,
     Finset.sum_const, nsmul_eq_mul, mul_one] at hs
-  rw [hd.matchingVector_eq hM, show matchingVector M g = 1 from if_pos hgM] at hs
+  rw [hd.matchingVector_eq hM, show matchingVector M g = 1 from ite_eq_left hgM] at hs
   have hl : (B.card : ℚ) ≤ ∑ Q ∈ F.odd, H.cutWeight (matchingVector M) Q := by
     calc
       _ = ∑ _Q ∈ F.odd, (1 : ℚ) := by simp [show F.odd.card = B.card from hb]

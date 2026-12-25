@@ -1,4 +1,8 @@
-import GraphPuzzles.Matching.Barriers.MaximalBarrier
+module
+
+public import GraphPuzzles.Matching.Barriers.MaximalBarrier
+
+@[expose] public section
 
 /-! Retain chosen components at a smaller separator, grouping the remainder in one part. -/
 

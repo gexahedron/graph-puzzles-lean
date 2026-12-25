@@ -1,0 +1,84 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.4 — The lower golden inequality and sharp divisibility for cubic flow polynomials"
+  description: >-
+    Let F be the flow polynomial of a finite bridgeless cubic multigraph with m edges and
+    let φ = (1 + √5)/2. Then F(2 − φ)² ≤ (−φ)ᵐ F(3 − φ), with equality exactly for planar
+    graphs. The conjugate equality, with or without an absolute value, also characterises
+    planarity. For cubic multigraphs without a proper three-edge-colouring, the largest
+    universal divisors of F(0) and F(8) are 240 and 1680 respectively. The number of
+    covering three-dimensional subspaces of the binary cycle space is F(8)/168 and is
+    divisible by ten.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C31, 05C21, 05C10]
+
+sources:
+  - title: "Graph Puzzles V.4-preview: The lower golden inequality and sharp divisibility for cubic flow polynomials"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.04783v1
+    type: paper
+    license: CC-BY-4.0
+    relationship: formalizes
+    location: "The lower golden inequality, the conjugate equality and the divisibility results"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. Hexagon lists Nikolay Ulyanov as
+      contributor. The comparison includes the sharp divisor at eight from the draft dated
+      24 December 2026.
+  - title: "Structure of the flow and Yamada polynomials of cubic graphs"
+    authors: ["Ian Agol", "Vyacheslav Krushkal"]
+    id: https://doi.org/10.1090/pspum/102/01
+    type: paper
+    relationship: background
+    note: >-
+      Source of the golden conjectures and the earlier divisibility bound. The factor of
+      five used in the proof is formalized in this repository.
+  - title: "Tutte polynomials, flow polynomials and chromatic polynomials"
+    authors: ["Gordon Royle"]
+    id: https://symomega.wordpress.com/wp-content/uploads/2016/09/gordon_royle1.pdf
+    type: other
+    relationship: background
+    note: >-
+      Slide 30 states the conjectured divisor at zero.
+
+status:
+  scope: >-
+    For each finite multigraph there is exactly one integer polynomial whose value at the
+    order of every finite abelian group counts nowhere-zero flows over that group.
+    Planarity means the existence of a rotation system of genus zero. The conjugate
+    equality is F(φ + 2) = φᵐ F(φ + 1)². The divisibility and subspace results allow
+    bridges.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    Only the deduction of strictness from the absence of a proper three-edge-colouring
+    assumes Tait’s form of the four-colour theorem. That theorem is an explicit hypothesis
+    and is not proved here. The upper golden inequality remains open. The formalization
+    includes the optimality of the divisor at eight and a direct count of covering
+    subspaces.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of this paper.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents ported the Lean development to the current toolchain and
+        module system, adapted proofs, and prepared the Challenge, Solution and
+        Palomar metadata from the existing formalization and source papers.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The AI credit in the manuscript concerns the mathematical source.
+review:
+  status: unchecked
+  notes: >-
+    No independent human review of the compared Lean statements against the
+    paper is claimed. The repository includes automated statement and axiom
+    checks. Priority and novelty have not been independently assessed.

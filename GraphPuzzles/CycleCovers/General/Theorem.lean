@@ -1,5 +1,9 @@
-import GraphPuzzles.CycleCovers.General.Decomposition
-import GraphPuzzles.CycleCovers.General.Transport
+module
+
+public import GraphPuzzles.CycleCovers.General.Decomposition
+public import GraphPuzzles.CycleCovers.General.Transport
+
+@[expose] public section
 
 /-! The cycle double cover theorem for arbitrary finite endpoint multigraphs. -/
 
