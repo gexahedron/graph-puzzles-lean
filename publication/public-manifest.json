@@ -8,6 +8,7 @@
     "Four perfect matchings retaining the complementary matching of each two-circuit factor of a proper snark other than Petersen; exact matching index four; permutation corollary; proved Campos–Lucchesi and Karabáš–Máčajová ingredients and reviewed prerequisites",
     "Oriented five-cycle double covers of colouring-defect-three snarks, containing every chosen optimal matching triple's entire core; numerical core bridge, auxiliary orientations, ordered-pair criterion and reviewed prerequisites",
     "Graph Puzzles II.3, III.4, III.5, IV.3, V.2, V.3 and V.4 with the auxiliary axiom checks. The strict golden inequality for snarks uses an explicit four-colour hypothesis.",
+    "Graph Puzzles IV.5: the Petersen graph is the only 2-connected primitive snark, with the census of small snarks as an explicit hypothesis",
     "Self-contained Palomar statements and proof adapters for each selected paper."
   ],
   "roots": [
@@ -743,6 +744,47 @@
     "GraphPuzzles.Poles.PoleTheorem",
     "GraphPuzzles.Poles.ThreePole",
     "GraphPuzzles.Poles.ThreePoleTransfer",
+    "GraphPuzzles.PrimitiveSnark.AssemblyBasics",
+    "GraphPuzzles.PrimitiveSnark.AssemblyDecomp",
+    "GraphPuzzles.PrimitiveSnark.AssemblySmallOrder",
+    "GraphPuzzles.PrimitiveSnark.Audit",
+    "GraphPuzzles.PrimitiveSnark.Claims",
+    "GraphPuzzles.PrimitiveSnark.CompletionBasic",
+    "GraphPuzzles.PrimitiveSnark.CompletionClosure",
+    "GraphPuzzles.PrimitiveSnark.CompletionDigons",
+    "GraphPuzzles.PrimitiveSnark.CompletionGlueDefs",
+    "GraphPuzzles.PrimitiveSnark.CompletionGlueProps",
+    "GraphPuzzles.PrimitiveSnark.CompletionHp",
+    "GraphPuzzles.PrimitiveSnark.CompletionMain",
+    "GraphPuzzles.PrimitiveSnark.CompletionOrder",
+    "GraphPuzzles.PrimitiveSnark.CompletionPetersen",
+    "GraphPuzzles.PrimitiveSnark.CompletionPetersenFacts",
+    "GraphPuzzles.PrimitiveSnark.CutBasics",
+    "GraphPuzzles.PrimitiveSnark.CutBranch",
+    "GraphPuzzles.PrimitiveSnark.CutMain",
+    "GraphPuzzles.PrimitiveSnark.CutMovable",
+    "GraphPuzzles.PrimitiveSnark.CutPartition",
+    "GraphPuzzles.PrimitiveSnark.CutRich",
+    "GraphPuzzles.PrimitiveSnark.CutTrees",
+    "GraphPuzzles.PrimitiveSnark.CutUnicyclic",
+    "GraphPuzzles.PrimitiveSnark.Defs",
+    "GraphPuzzles.PrimitiveSnark.IsoMain",
+    "GraphPuzzles.PrimitiveSnark.JunctionBasic",
+    "GraphPuzzles.PrimitiveSnark.JunctionIso",
+    "GraphPuzzles.PrimitiveSnark.JunctionMain",
+    "GraphPuzzles.PrimitiveSnark.JunctionRecog",
+    "GraphPuzzles.PrimitiveSnark.JunctionThread",
+    "GraphPuzzles.PrimitiveSnark.SmallBlanusaCommon",
+    "GraphPuzzles.PrimitiveSnark.SmallBlanusaOne",
+    "GraphPuzzles.PrimitiveSnark.SmallBlanusaTwo",
+    "GraphPuzzles.PrimitiveSnark.SmallBridges",
+    "GraphPuzzles.PrimitiveSnark.SmallCheck",
+    "GraphPuzzles.PrimitiveSnark.SmallData",
+    "GraphPuzzles.PrimitiveSnark.SmallDumbbell",
+    "GraphPuzzles.PrimitiveSnark.SmallMain",
+    "GraphPuzzles.PrimitiveSnark.SmallPetersen",
+    "GraphPuzzles.PrimitiveSnark.StNumBasic",
+    "GraphPuzzles.PrimitiveSnark.StNumMain",
     "GraphPuzzles.Reduction.Induction.DeletedSeparatingCut",
     "GraphPuzzles.Reduction.Induction.EdgeDeletionInduction",
     "GraphPuzzles.Reduction.Induction.NearBrickCrossingInduction",
@@ -3837,6 +3879,174 @@
     {
       "source": "GraphPuzzles/Poles/ThreePoleTransfer.lean",
       "target": "GraphPuzzles/Poles/ThreePoleTransfer.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/AssemblyBasics.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/AssemblyBasics.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/AssemblyDecomp.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/AssemblyDecomp.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/AssemblySmallOrder.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/AssemblySmallOrder.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/Audit.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/Claims.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionBasic.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionClosure.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionClosure.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionDigons.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionDigons.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionGlueDefs.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionGlueDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionGlueProps.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionGlueProps.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionHp.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionHp.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionOrder.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionOrder.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionPetersen.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionPetersen.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CompletionPetersenFacts.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CompletionPetersenFacts.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutBasics.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutBasics.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutBranch.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutBranch.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutMovable.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutMovable.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutPartition.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutPartition.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutRich.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutRich.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutTrees.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutTrees.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/CutUnicyclic.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/CutUnicyclic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/Defs.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/IsoMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/IsoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/JunctionBasic.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/JunctionBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/JunctionIso.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/JunctionIso.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/JunctionMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/JunctionMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/JunctionRecog.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/JunctionRecog.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/JunctionThread.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/JunctionThread.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/README.md",
+      "target": "GraphPuzzles/PrimitiveSnark/README.md"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallBlanusaCommon.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallBlanusaCommon.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallBlanusaOne.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallBlanusaOne.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallBlanusaTwo.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallBlanusaTwo.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallBridges.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallBridges.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallCheck.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallCheck.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallData.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallData.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallDumbbell.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallDumbbell.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/SmallPetersen.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/SmallPetersen.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/StNumBasic.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/StNumBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PrimitiveSnark/StNumMain.lean",
+      "target": "GraphPuzzles/PrimitiveSnark/StNumMain.lean"
     },
     {
       "source": "GraphPuzzles/README.md",

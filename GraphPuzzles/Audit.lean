@@ -6,6 +6,7 @@ public import GraphPuzzles.Audit.SnarkFactorisation
 public import GraphPuzzles.Audit.TwoCircuitFourMatchings
 public import GraphPuzzles.Audit.OrientedFiveCycleDoubleCover
 public import GraphPuzzles.HexagonMathAudit
+public import GraphPuzzles.PrimitiveSnark.Audit
 
 @[expose] public section
 

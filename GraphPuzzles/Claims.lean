@@ -7,6 +7,7 @@ public import GraphPuzzles.Claims.SnarkFactorisation
 public import GraphPuzzles.Claims.TwoCircuitFourMatchings
 public import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
 public import GraphPuzzles.HexagonMathClaims
+public import GraphPuzzles.PrimitiveSnark.Claims
 
 @[expose] public section
 
