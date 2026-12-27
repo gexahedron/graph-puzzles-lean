@@ -1,0 +1,107 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles IV.7 — Removable circuits in cycle permutation graphs and minimal contra pairs"
+  description: >-
+    Fix two disjoint induced circuits, called rims, that cover all vertices of a finite
+    loopless cubic multigraph. Except in the Petersen graph, some circuit has the
+    property that deleting just its rim edges leaves a 2-connected graph. If every
+    spoke joining the rims is doubled, one can delete all edges of a circuit of length
+    at least three and retain 2-connectivity, with the same exception. These results
+    settle Goddyn’s prism conjecture. The weighted result proves the conjecture of
+    Fleischner and Jackson. Among bridgeless cubic graphs with edge weights one and
+    two, the unique minimal contra pair up to isomorphism is the Petersen graph with
+    weight two on a perfect matching and weight one on the two remaining pentagons.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C38, 05C40, 05C70]
+
+sources:
+  - title: "Graph Puzzles IV.7-preview: Removable circuits in cycle permutation graphs and minimal contra pairs"
+    authors: ["Nikolay Ulyanov"]
+    id: "Graph Puzzles IV.7-preview, unpublished manuscript of 27 December 2026"
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1.1 and 1.3 and Corollary 1.2"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. No public copy was available
+      for independent verification at the time of preparation. The comparison includes
+      both forms of Corollary 1.2 and verifies the Petersen exception in each setting.
+  - title: "Removable circuits in multigraphs"
+    authors: ["Luis A. Goddyn", "Jan van den Heuvel", "Sean McGuinness"]
+    id: https://doi.org/10.1006/jctb.1997.1775
+    type: paper
+    relationship: background
+    location: "Conjecture 4.4"
+    note: >-
+      Goddyn’s conjecture asks which prisms have no removable circuit except digons.
+  - title: "Generation of cycle permutation graphs and permutation snarks"
+    authors: ["Jan Goedgebeur", "Jarne Renders", "Steven Van Overberghe"]
+    id: https://arxiv.org/abs/2411.12606v4
+    type: paper
+    relationship: background
+    location: "Conjecture 3"
+    note: >-
+      The display result strengthens the conjecture by allowing the two rims of the
+      permutation 2-factor to be prescribed in advance.
+  - title: "Cycle covers (I) – Minimal contra pairs and Hamilton weights"
+    authors: ["Cun-Quan Zhang"]
+    id: https://doi.org/10.1016/j.jctb.2010.01.001
+    type: paper
+    relationship: background
+    location: "Pages 419–423, Conjecture 1.5 and Lemma 4.1"
+    note: >-
+      Zhang gives the definitions and the formulation of the Fleischner–Jackson
+      conjecture used here. The proof derives the reduction to two rims directly.
+
+status:
+  scope: >-
+    A circuit is a nonempty connected 2-regular subgraph. Two parallel edges can
+    form a rim. Deleting edges retains every vertex. A 2-connected graph has at
+    least three vertices, is connected and stays connected after any one vertex
+    is deleted. Every display of the Petersen graph is isomorphic to its standard
+    display with the outer pentagon and the inner pentagram as rims.
+
+    A faithful cover is a list of circuits using each edge exactly as often as its
+    weight. A minimal contra pair has an admissible weight and no faithful cover.
+    Deleting any one edge of weight two permits a faithful cover, but no circuit
+    can have its weight-one edges deleted while preserving bridgelessness.
+    Bridgelessness allows disconnected graphs. Admissibility requires even total
+    weight on every cut and forbids any edge from carrying more than half the
+    weight of a cut containing it. For weights one and two on a bridgeless graph,
+    the evenness condition suffices.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    Lean encodes a prism by doubling the spokes of a display. For the weighted
+    cover after deletion, assigning weight zero to the deleted edge excludes it
+    from every circuit in the cover. The comparison includes the classification
+    both with admissibility and with the Eulerian condition stated separately.
+    The library also proves the rooted reduction in Theorem 2.1 and the chord
+    diagram result in Corollary 3.4 as intermediate steps outside this comparison.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude"]
+      tool_setup: >-
+        Claude produced the original Lean development of the removable circuit
+        and minimal contra pair results.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents prepared the Palomar Challenge, Solution and metadata from
+        the existing Lean development and the manuscript.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    AI agents helped develop and review the mathematical argument in the manuscript.
+review:
+  status: unchecked
+  notes: >-
+    The earlier manuscript received internal AI review. No independent human
+    review of the compared Lean statements or proofs is claimed. The repository
+    checks the axiom dependencies of the results in RemovableCircuits.Audit.
+    Priority and novelty have not been independently established.

@@ -15,6 +15,7 @@ the source layout, and how to build and check the proofs.
 | Oriented five-cycle double covers of colouring-defect-three snarks, containing each optimal triple's core | `GraphPuzzles.Results.OrientedFiveCycleDoubleCover` |
 | Seven further papers on flows, colourings, decompositions and hexagons | [GraphPuzzles.HexagonMathClaims](HexagonMathClaims.lean) |
 | The Petersen graph is the only 2-connected primitive snark, given the census of small snarks | [GraphPuzzles.PrimitiveSnark.Claims](PrimitiveSnark/Claims.lean) |
+| Removable circuits and the classification of minimal contra pairs | [GraphPuzzles.RemovableCircuits.Claims](RemovableCircuits/Claims.lean) |
 
 The [paper index](../README.md) links the individual statements and solutions.
 
@@ -170,6 +171,7 @@ are defined in `FinGraph/`.
 | `Matching/` | Perfect matchings, Tutte bridge, rational matching polytope and four-cover assembly |
 | `Bricks/`, `Cuts/`, `Ears/`, `Reduction/`, `Petersen/` | Reviewed matching-theory prerequisites for Campos–Lucchesi |
 | `Factorization/` | Atom and diamond arguments, class closure and unique terminal factors |
+| `RemovableCircuits/` | Displays, prisms and weighted circuit covers in [Graph Puzzles IV.7](RemovableCircuits/README.md) |
 | `PrimitiveSnark/` | Junctions, reductions and decompositions of snarks; Graph Puzzles IV.5 ([guide](PrimitiveSnark/README.md)) |
 | `Results/` | Imports for the mathematical results |
 | `Claims/` | Statements with explicit graph hypotheses and conclusions |

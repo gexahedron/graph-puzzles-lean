@@ -44,9 +44,14 @@ does not establish registration.
 | IV.1 | `Palomar/GP41/comparator.json` | Unique multisets of terminal factors in each class and their intersection. |
 | IV.2 | `Palomar/GP42/comparator.json` | The prescribed matching, the exact index and the permutation corollary for proper snarks other than Petersen. |
 | IV.3 | `Palomar/GP43/comparator.json` | The five obstructions, Problem 7.9 and the critical-snark criterion. |
+| IV.7 | `Palomar/GP47/comparator.json` | Removable circuits for displays and prisms, the classification of minimal contra pairs and the weighted Petersen example. |
 | V.2 | `Palomar/GP52/comparator.json` | The sharp value, optimal flows up to symmetry and triangle expansions. |
 | V.3 | `Palomar/GP53/comparator.json` | The colouring theorems, the Möbius–Kantor formulation and the configuration counts. |
 | V.4 | `Palomar/GP54/comparator.json` | The lower golden inequality, the planar equality case and divisibility. Strictness for snarks assumes the four-colour theorem in Tait’s form. |
+
+The library audit for IV.7 also checks the rooted reduction and chord diagram results.
+To run the full Palomar preflight on one paper, select its number in the workflow
+dispatch form. For example, choose `47` for IV.7.
 
 The separate Sabidussi comparison uses `comparator/sabidussi_compatibility.json`.
 The [previous verification record](https://github.com/gexahedron/graph-puzzles-lean/blob/v0.5.0/VERIFICATION.md)

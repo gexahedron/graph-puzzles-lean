@@ -8,6 +8,7 @@ public import GraphPuzzles.Claims.TwoCircuitFourMatchings
 public import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
 public import GraphPuzzles.HexagonMathClaims
 public import GraphPuzzles.PrimitiveSnark.Claims
+public import GraphPuzzles.RemovableCircuits.Claims
 
 @[expose] public section
 

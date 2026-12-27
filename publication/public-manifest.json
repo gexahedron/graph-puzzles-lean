@@ -9,6 +9,7 @@
     "Oriented five-cycle double covers of colouring-defect-three snarks, containing every chosen optimal matching triple's entire core; numerical core bridge, auxiliary orientations, ordered-pair criterion and reviewed prerequisites",
     "Graph Puzzles II.3, III.4, III.5, IV.3, V.2, V.3 and V.4 with the auxiliary axiom checks. The strict golden inequality for snarks uses an explicit four-colour hypothesis.",
     "Graph Puzzles IV.5: the Petersen graph is the only 2-connected primitive snark, with the census of small snarks as an explicit hypothesis",
+    "Graph Puzzles IV.7 — removable circuits in cycle permutation graphs and the classification of minimal contra pairs",
     "Self-contained Palomar statements and proof adapters for each selected paper."
   ],
   "roots": [
@@ -841,6 +842,99 @@
     "GraphPuzzles.Reduction.Wheels.TwoWheelNoncubic",
     "GraphPuzzles.Reduction.Wheels.TwoWheelNoncubicInduction",
     "GraphPuzzles.Reduction.Wheels.TwoWheelRestorationShore",
+    "GraphPuzzles.RemovableCircuits.Audit",
+    "GraphPuzzles.RemovableCircuits.BridgeIso",
+    "GraphPuzzles.RemovableCircuits.BridgeMain",
+    "GraphPuzzles.RemovableCircuits.BridgeModel",
+    "GraphPuzzles.RemovableCircuits.BridgePentagon",
+    "GraphPuzzles.RemovableCircuits.BridgePrism",
+    "GraphPuzzles.RemovableCircuits.BridgeTwoConnected",
+    "GraphPuzzles.RemovableCircuits.ChainDefs",
+    "GraphPuzzles.RemovableCircuits.ChainLocal",
+    "GraphPuzzles.RemovableCircuits.ChainMain",
+    "GraphPuzzles.RemovableCircuits.ChordCover",
+    "GraphPuzzles.RemovableCircuits.ChordMain",
+    "GraphPuzzles.RemovableCircuits.ChordTree",
+    "GraphPuzzles.RemovableCircuits.Claims",
+    "GraphPuzzles.RemovableCircuits.CompressColour",
+    "GraphPuzzles.RemovableCircuits.CompressCore",
+    "GraphPuzzles.RemovableCircuits.CompressGeo",
+    "GraphPuzzles.RemovableCircuits.CompressMain",
+    "GraphPuzzles.RemovableCircuits.CompressPath",
+    "GraphPuzzles.RemovableCircuits.CompressTrack",
+    "GraphPuzzles.RemovableCircuits.Defs",
+    "GraphPuzzles.RemovableCircuits.DistBasic",
+    "GraphPuzzles.RemovableCircuits.DistMain",
+    "GraphPuzzles.RemovableCircuits.DistTree",
+    "GraphPuzzles.RemovableCircuits.GeometryCases",
+    "GraphPuzzles.RemovableCircuits.GeometryExtremes",
+    "GraphPuzzles.RemovableCircuits.GeometryMain",
+    "GraphPuzzles.RemovableCircuits.GeometryPic",
+    "GraphPuzzles.RemovableCircuits.GeometryRegions",
+    "GraphPuzzles.RemovableCircuits.HamBasic",
+    "GraphPuzzles.RemovableCircuits.HamCover",
+    "GraphPuzzles.RemovableCircuits.HamEnum",
+    "GraphPuzzles.RemovableCircuits.HamLink",
+    "GraphPuzzles.RemovableCircuits.HamMain",
+    "GraphPuzzles.RemovableCircuits.InsertDiag",
+    "GraphPuzzles.RemovableCircuits.InsertEnum",
+    "GraphPuzzles.RemovableCircuits.InsertEven",
+    "GraphPuzzles.RemovableCircuits.InsertMain",
+    "GraphPuzzles.RemovableCircuits.InsertOuter",
+    "GraphPuzzles.RemovableCircuits.InsertRim",
+    "GraphPuzzles.RemovableCircuits.InsertRun",
+    "GraphPuzzles.RemovableCircuits.LiftBasic",
+    "GraphPuzzles.RemovableCircuits.LiftLocal",
+    "GraphPuzzles.RemovableCircuits.LiftMain",
+    "GraphPuzzles.RemovableCircuits.LiftSuccess",
+    "GraphPuzzles.RemovableCircuits.LongGraph",
+    "GraphPuzzles.RemovableCircuits.LongMain",
+    "GraphPuzzles.RemovableCircuits.LongPattern",
+    "GraphPuzzles.RemovableCircuits.LongRim",
+    "GraphPuzzles.RemovableCircuits.LongRot",
+    "GraphPuzzles.RemovableCircuits.Main",
+    "GraphPuzzles.RemovableCircuits.MarksBasic",
+    "GraphPuzzles.RemovableCircuits.MarksCount",
+    "GraphPuzzles.RemovableCircuits.MarksHam",
+    "GraphPuzzles.RemovableCircuits.MarksLink",
+    "GraphPuzzles.RemovableCircuits.MarksMain",
+    "GraphPuzzles.RemovableCircuits.MinimalBasic",
+    "GraphPuzzles.RemovableCircuits.MinimalDigon",
+    "GraphPuzzles.RemovableCircuits.MinimalDir",
+    "GraphPuzzles.RemovableCircuits.MinimalMain",
+    "GraphPuzzles.RemovableCircuits.MinimalRestrict",
+    "GraphPuzzles.RemovableCircuits.MinimalSuccess",
+    "GraphPuzzles.RemovableCircuits.NormalConfig",
+    "GraphPuzzles.RemovableCircuits.NormalForm",
+    "GraphPuzzles.RemovableCircuits.NormalGeo",
+    "GraphPuzzles.RemovableCircuits.NormalIso",
+    "GraphPuzzles.RemovableCircuits.NormalMain",
+    "GraphPuzzles.RemovableCircuits.NormalSecond",
+    "GraphPuzzles.RemovableCircuits.NormalSeq",
+    "GraphPuzzles.RemovableCircuits.NormalSuccess",
+    "GraphPuzzles.RemovableCircuits.PathBasic",
+    "GraphPuzzles.RemovableCircuits.PathCover",
+    "GraphPuzzles.RemovableCircuits.PathGraph",
+    "GraphPuzzles.RemovableCircuits.PathMain",
+    "GraphPuzzles.RemovableCircuits.PetersenBasic",
+    "GraphPuzzles.RemovableCircuits.PetersenMain",
+    "GraphPuzzles.RemovableCircuits.PetersenPair",
+    "GraphPuzzles.RemovableCircuits.PetersenUnique",
+    "GraphPuzzles.RemovableCircuits.Rooted",
+    "GraphPuzzles.RemovableCircuits.RootedDefs",
+    "GraphPuzzles.RemovableCircuits.ShortArith",
+    "GraphPuzzles.RemovableCircuits.ShortMain",
+    "GraphPuzzles.RemovableCircuits.TaitColour",
+    "GraphPuzzles.RemovableCircuits.TaitMain",
+    "GraphPuzzles.RemovableCircuits.TreeDefs",
+    "GraphPuzzles.RemovableCircuits.TreeFacts",
+    "GraphPuzzles.RemovableCircuits.TreeMain",
+    "GraphPuzzles.RemovableCircuits.TreeRead",
+    "GraphPuzzles.RemovableCircuits.TreeStep",
+    "GraphPuzzles.RemovableCircuits.WeightedBasic",
+    "GraphPuzzles.RemovableCircuits.WeightedCover",
+    "GraphPuzzles.RemovableCircuits.WeightedMain",
+    "GraphPuzzles.RemovableCircuits.WeightedPath",
     "GraphPuzzles.Results.CycleDoubleCover",
     "GraphPuzzles.Results.OrientedFiveCycleDoubleCover",
     "GraphPuzzles.Results.Sabidussi",
@@ -4277,6 +4371,382 @@
       "target": "GraphPuzzles/Reduction/Wheels/TwoWheelRestorationShore.lean"
     },
     {
+      "source": "GraphPuzzles/RemovableCircuits/Audit.lean",
+      "target": "GraphPuzzles/RemovableCircuits/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgeIso.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgeIso.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgeMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgeModel.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgeModel.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgePentagon.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgePentagon.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgePrism.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgePrism.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/BridgeTwoConnected.lean",
+      "target": "GraphPuzzles/RemovableCircuits/BridgeTwoConnected.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChainDefs.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChainDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChainLocal.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChainLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChainMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChainMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChordCover.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChordCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChordMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChordMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ChordTree.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ChordTree.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/Claims.lean",
+      "target": "GraphPuzzles/RemovableCircuits/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressColour.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressColour.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressCore.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressCore.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressGeo.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressGeo.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressPath.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/CompressTrack.lean",
+      "target": "GraphPuzzles/RemovableCircuits/CompressTrack.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/Defs.lean",
+      "target": "GraphPuzzles/RemovableCircuits/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/DistBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/DistBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/DistMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/DistMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/DistTree.lean",
+      "target": "GraphPuzzles/RemovableCircuits/DistTree.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/GeometryCases.lean",
+      "target": "GraphPuzzles/RemovableCircuits/GeometryCases.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/GeometryExtremes.lean",
+      "target": "GraphPuzzles/RemovableCircuits/GeometryExtremes.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/GeometryMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/GeometryMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/GeometryPic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/GeometryPic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/GeometryRegions.lean",
+      "target": "GraphPuzzles/RemovableCircuits/GeometryRegions.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/HamBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/HamBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/HamCover.lean",
+      "target": "GraphPuzzles/RemovableCircuits/HamCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/HamEnum.lean",
+      "target": "GraphPuzzles/RemovableCircuits/HamEnum.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/HamLink.lean",
+      "target": "GraphPuzzles/RemovableCircuits/HamLink.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/HamMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/HamMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertDiag.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertDiag.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertEnum.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertEnum.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertEven.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertEven.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertOuter.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertOuter.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertRim.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertRim.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/InsertRun.lean",
+      "target": "GraphPuzzles/RemovableCircuits/InsertRun.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LiftBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LiftBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LiftLocal.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LiftLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LiftMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LiftMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LiftSuccess.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LiftSuccess.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LongGraph.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LongGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LongMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LongMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LongPattern.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LongPattern.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LongRim.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LongRim.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/LongRot.lean",
+      "target": "GraphPuzzles/RemovableCircuits/LongRot.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/Main.lean",
+      "target": "GraphPuzzles/RemovableCircuits/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MarksBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MarksBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MarksCount.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MarksCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MarksHam.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MarksHam.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MarksLink.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MarksLink.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MarksMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MarksMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalDigon.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalDigon.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalDir.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalDir.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalRestrict.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalRestrict.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/MinimalSuccess.lean",
+      "target": "GraphPuzzles/RemovableCircuits/MinimalSuccess.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalConfig.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalConfig.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalForm.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalForm.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalGeo.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalGeo.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalIso.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalIso.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalSecond.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalSecond.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalSeq.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalSeq.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/NormalSuccess.lean",
+      "target": "GraphPuzzles/RemovableCircuits/NormalSuccess.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PathBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PathBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PathCover.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PathCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PathGraph.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PathGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PathMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PathMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PetersenBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PetersenBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PetersenMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PetersenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PetersenPair.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PetersenPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/PetersenUnique.lean",
+      "target": "GraphPuzzles/RemovableCircuits/PetersenUnique.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/README.md",
+      "target": "GraphPuzzles/RemovableCircuits/README.md"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/Rooted.lean",
+      "target": "GraphPuzzles/RemovableCircuits/Rooted.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/RootedDefs.lean",
+      "target": "GraphPuzzles/RemovableCircuits/RootedDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ShortArith.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ShortArith.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/ShortMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/ShortMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TaitColour.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TaitColour.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TaitMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TaitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TreeDefs.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TreeDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TreeFacts.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TreeFacts.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TreeMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TreeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TreeRead.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TreeRead.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/TreeStep.lean",
+      "target": "GraphPuzzles/RemovableCircuits/TreeStep.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/WeightedBasic.lean",
+      "target": "GraphPuzzles/RemovableCircuits/WeightedBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/WeightedCover.lean",
+      "target": "GraphPuzzles/RemovableCircuits/WeightedCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/WeightedMain.lean",
+      "target": "GraphPuzzles/RemovableCircuits/WeightedMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/RemovableCircuits/WeightedPath.lean",
+      "target": "GraphPuzzles/RemovableCircuits/WeightedPath.lean"
+    },
+    {
       "source": "GraphPuzzles/Results/CycleDoubleCover.lean",
       "target": "GraphPuzzles/Results/CycleDoubleCover.lean"
     },
@@ -4647,6 +5117,22 @@
     {
       "source": "Palomar/GP43/formalization.yaml",
       "target": "Palomar/GP43/formalization.yaml"
+    },
+    {
+      "source": "Palomar/GP47/Challenge.lean",
+      "target": "Palomar/GP47/Challenge.lean"
+    },
+    {
+      "source": "Palomar/GP47/Solution.lean",
+      "target": "Palomar/GP47/Solution.lean"
+    },
+    {
+      "source": "Palomar/GP47/comparator.json",
+      "target": "Palomar/GP47/comparator.json"
+    },
+    {
+      "source": "Palomar/GP47/formalization.yaml",
+      "target": "Palomar/GP47/formalization.yaml"
     },
     {
       "source": "Palomar/GP52/Challenge.lean",

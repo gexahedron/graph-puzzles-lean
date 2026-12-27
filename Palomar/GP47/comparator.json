@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.GP47.Challenge",
+  "solution_module": "Palomar.GP47.Solution",
+  "theorem_names": [
+    "GraphPuzzles.RemovableCircuits.GP47.theorem_1_1",
+    "GraphPuzzles.RemovableCircuits.GP47.corollary_1_2_prism",
+    "GraphPuzzles.RemovableCircuits.GP47.corollary_1_2_displays",
+    "GraphPuzzles.RemovableCircuits.GP47.theorem_1_3",
+    "GraphPuzzles.RemovableCircuits.GP47.theorem_1_3_eulerian",
+    "GraphPuzzles.RemovableCircuits.GP47.theorem_1_3_petersen"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
