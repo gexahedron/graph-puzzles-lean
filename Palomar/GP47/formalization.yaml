@@ -86,10 +86,10 @@ fidelity:
 automation:
   methods:
     - method: agent
-      models: ["Claude"]
+      models: ["Claude Opus 5.5"]
       tool_setup: >-
-        Claude produced the original Lean development of the removable circuit
-        and minimal contra pair results.
+        Claude Opus 5.5 produced the original Lean development of the removable
+        circuit and minimal contra pair results.
     - method: agent
       models: ["GPT-6"]
       framework: OpenAI Codex
