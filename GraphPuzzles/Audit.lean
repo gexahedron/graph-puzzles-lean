@@ -13,6 +13,7 @@ public import GraphPuzzles.BergeFulkersonPermutation.Audit
 public import GraphPuzzles.PfaffianPermutation.Audit
 public import GraphPuzzles.SignedFlowSix.Audit
 public import GraphPuzzles.FrankPermutation.Audit
+public import GraphPuzzles.FrankNonStrong.Audit
 
 @[expose] public section
 

@@ -14,6 +14,7 @@ public import GraphPuzzles.BergeFulkersonPermutation.Claims
 public import GraphPuzzles.PfaffianPermutation.Claims
 public import GraphPuzzles.SignedFlowSix.Claims
 public import GraphPuzzles.FrankPermutation.Claims
+public import GraphPuzzles.FrankNonStrong.Claims
 
 @[expose] public section
 

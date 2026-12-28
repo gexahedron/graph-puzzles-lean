@@ -15,13 +15,15 @@
     "Self-contained Palomar statements and proof adapters for each selected paper.",
     "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper",
     "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound",
-    "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs"
+    "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs",
+    "Graph Puzzles IV.10 — Frank number of non-strong snarks"
   ],
   "roots": [
     "GraphPuzzles",
     "GraphPuzzles.Audit",
     "GraphPuzzles.FrankPermutation.FrankSanity",
-    "GraphPuzzles.FrankPermutation.MatchingSanity"
+    "GraphPuzzles.FrankPermutation.MatchingSanity",
+    "GraphPuzzles.FrankNonStrong.Sanity"
   ],
   "modules": [
     "GraphPuzzles",
@@ -715,6 +717,122 @@
     "GraphPuzzles.FourColour.Statement",
     "GraphPuzzles.FourColour.Tait",
     "GraphPuzzles.Frank.Defs",
+    "GraphPuzzles.FrankNonStrong.AdjBasic",
+    "GraphPuzzles.FrankNonStrong.AdjCriterion",
+    "GraphPuzzles.FrankNonStrong.AdjExtend",
+    "GraphPuzzles.FrankNonStrong.AdjFactor",
+    "GraphPuzzles.FrankNonStrong.AdjMain",
+    "GraphPuzzles.FrankNonStrong.AdjOdd",
+    "GraphPuzzles.FrankNonStrong.AdjSix",
+    "GraphPuzzles.FrankNonStrong.Audit",
+    "GraphPuzzles.FrankNonStrong.Claims",
+    "GraphPuzzles.FrankNonStrong.CutsBasic",
+    "GraphPuzzles.FrankNonStrong.CutsCenter",
+    "GraphPuzzles.FrankNonStrong.CutsChoice",
+    "GraphPuzzles.FrankNonStrong.CutsEnv",
+    "GraphPuzzles.FrankNonStrong.CutsFive",
+    "GraphPuzzles.FrankNonStrong.CutsGap",
+    "GraphPuzzles.FrankNonStrong.CutsLarge",
+    "GraphPuzzles.FrankNonStrong.CutsMain",
+    "GraphPuzzles.FrankNonStrong.CutsSix",
+    "GraphPuzzles.FrankNonStrong.CutsSplit",
+    "GraphPuzzles.FrankNonStrong.CutsStar",
+    "GraphPuzzles.FrankNonStrong.Defs",
+    "GraphPuzzles.FrankNonStrong.FiniteChain",
+    "GraphPuzzles.FrankNonStrong.FiniteCheck",
+    "GraphPuzzles.FrankNonStrong.FiniteCode",
+    "GraphPuzzles.FrankNonStrong.FiniteGraph",
+    "GraphPuzzles.FrankNonStrong.FiniteMain",
+    "GraphPuzzles.FrankNonStrong.FiniteOrder",
+    "GraphPuzzles.FrankNonStrong.FinitePath",
+    "GraphPuzzles.FrankNonStrong.FiniteShore",
+    "GraphPuzzles.FrankNonStrong.FiniteStates",
+    "GraphPuzzles.FrankNonStrong.FiniteTwentyFive",
+    "GraphPuzzles.FrankNonStrong.FourBasic",
+    "GraphPuzzles.FrankNonStrong.FourConf",
+    "GraphPuzzles.FrankNonStrong.FourCut",
+    "GraphPuzzles.FrankNonStrong.FourCuts",
+    "GraphPuzzles.FrankNonStrong.FourDirect",
+    "GraphPuzzles.FrankNonStrong.FourEqual",
+    "GraphPuzzles.FrankNonStrong.FourFav",
+    "GraphPuzzles.FrankNonStrong.FourFavMain",
+    "GraphPuzzles.FrankNonStrong.FourHole",
+    "GraphPuzzles.FrankNonStrong.FourJoin",
+    "GraphPuzzles.FrankNonStrong.FourMain",
+    "GraphPuzzles.FrankNonStrong.FourPair",
+    "GraphPuzzles.FrankNonStrong.FourPatterns",
+    "GraphPuzzles.FrankNonStrong.FourSeparate",
+    "GraphPuzzles.FrankNonStrong.FourSign",
+    "GraphPuzzles.FrankNonStrong.IntervalSpec",
+    "GraphPuzzles.FrankNonStrong.Main",
+    "GraphPuzzles.FrankNonStrong.OcAssign",
+    "GraphPuzzles.FrankNonStrong.OcBasic",
+    "GraphPuzzles.FrankNonStrong.OcCentral",
+    "GraphPuzzles.FrankNonStrong.OcChord",
+    "GraphPuzzles.FrankNonStrong.OcContact",
+    "GraphPuzzles.FrankNonStrong.OcCover",
+    "GraphPuzzles.FrankNonStrong.OcGap",
+    "GraphPuzzles.FrankNonStrong.OcInv",
+    "GraphPuzzles.FrankNonStrong.OcMain",
+    "GraphPuzzles.FrankNonStrong.OcMark",
+    "GraphPuzzles.FrankNonStrong.OcNbr",
+    "GraphPuzzles.FrankNonStrong.OcPair",
+    "GraphPuzzles.FrankNonStrong.OcRule",
+    "GraphPuzzles.FrankNonStrong.OcTest",
+    "GraphPuzzles.FrankNonStrong.PreBasic",
+    "GraphPuzzles.FrankNonStrong.PreCensus",
+    "GraphPuzzles.FrankNonStrong.PreColour",
+    "GraphPuzzles.FrankNonStrong.PreCritical",
+    "GraphPuzzles.FrankNonStrong.PreCuts",
+    "GraphPuzzles.FrankNonStrong.PreDirect",
+    "GraphPuzzles.FrankNonStrong.PreKempe",
+    "GraphPuzzles.FrankNonStrong.PreMain",
+    "GraphPuzzles.FrankNonStrong.PreReading",
+    "GraphPuzzles.FrankNonStrong.PreStar",
+    "GraphPuzzles.FrankNonStrong.RepairABip",
+    "GraphPuzzles.FrankNonStrong.RepairBip",
+    "GraphPuzzles.FrankNonStrong.RepairBipMain",
+    "GraphPuzzles.FrankNonStrong.RepairCut",
+    "GraphPuzzles.FrankNonStrong.RepairFirst",
+    "GraphPuzzles.FrankNonStrong.RepairFrame",
+    "GraphPuzzles.FrankNonStrong.RepairGirth",
+    "GraphPuzzles.FrankNonStrong.RepairHexOmit",
+    "GraphPuzzles.FrankNonStrong.RepairHexShore",
+    "GraphPuzzles.FrankNonStrong.RepairMain",
+    "GraphPuzzles.FrankNonStrong.RepairPos",
+    "GraphPuzzles.FrankNonStrong.RepairSecond",
+    "GraphPuzzles.FrankNonStrong.RepairSetup",
+    "GraphPuzzles.FrankNonStrong.RepairSigns",
+    "GraphPuzzles.FrankNonStrong.RepairTypes",
+    "GraphPuzzles.FrankNonStrong.RepairValues",
+    "GraphPuzzles.FrankNonStrong.RimBasic",
+    "GraphPuzzles.FrankNonStrong.RimCompress",
+    "GraphPuzzles.FrankNonStrong.RimCut",
+    "GraphPuzzles.FrankNonStrong.RimEnd",
+    "GraphPuzzles.FrankNonStrong.RimFlow",
+    "GraphPuzzles.FrankNonStrong.RimInterval",
+    "GraphPuzzles.FrankNonStrong.RimMain",
+    "GraphPuzzles.FrankNonStrong.RimNear",
+    "GraphPuzzles.FrankNonStrong.RimOdd",
+    "GraphPuzzles.FrankNonStrong.RimPassage",
+    "GraphPuzzles.FrankNonStrong.RimPath",
+    "GraphPuzzles.FrankNonStrong.RimSeq",
+    "GraphPuzzles.FrankNonStrong.RimTest",
+    "GraphPuzzles.FrankNonStrong.RimTransition",
+    "GraphPuzzles.FrankNonStrong.RimTrim",
+    "GraphPuzzles.FrankNonStrong.RimTwo",
+    "GraphPuzzles.FrankNonStrong.Sanity",
+    "GraphPuzzles.FrankNonStrong.SanityPair",
+    "GraphPuzzles.FrankNonStrong.Shared",
+    "GraphPuzzles.FrankNonStrong.StatementsAdj",
+    "GraphPuzzles.FrankNonStrong.StatementsCuts",
+    "GraphPuzzles.FrankNonStrong.StatementsFinite",
+    "GraphPuzzles.FrankNonStrong.StatementsFour",
+    "GraphPuzzles.FrankNonStrong.StatementsMain",
+    "GraphPuzzles.FrankNonStrong.StatementsOc",
+    "GraphPuzzles.FrankNonStrong.StatementsPre",
+    "GraphPuzzles.FrankNonStrong.StatementsRepair",
+    "GraphPuzzles.FrankNonStrong.StatementsRim",
     "GraphPuzzles.FrankPermutation.Audit",
     "GraphPuzzles.FrankPermutation.BalanceCount",
     "GraphPuzzles.FrankPermutation.BalanceMain",
@@ -4211,6 +4329,474 @@
       "target": "GraphPuzzles/Frank/Defs.lean"
     },
     {
+      "source": "GraphPuzzles/FrankNonStrong/AdjBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjCriterion.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjCriterion.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjExtend.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjExtend.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjFactor.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjFactor.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjOdd.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjOdd.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/AdjSix.lean",
+      "target": "GraphPuzzles/FrankNonStrong/AdjSix.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Audit.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Claims.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsCenter.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsCenter.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsChoice.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsChoice.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsEnv.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsEnv.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsFive.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsFive.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsGap.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsGap.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsLarge.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsLarge.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsSix.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsSix.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsSplit.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsSplit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/CutsStar.lean",
+      "target": "GraphPuzzles/FrankNonStrong/CutsStar.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Defs.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteChain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteChain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteCheck.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteCheck.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteCode.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteCode.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteGraph.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteOrder.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteOrder.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FinitePath.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FinitePath.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteShore.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteShore.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteStates.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteStates.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FiniteTwentyFive.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FiniteTwentyFive.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourConf.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourConf.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourCut.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourCuts.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourCuts.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourDirect.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourDirect.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourEqual.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourEqual.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourFav.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourFav.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourFavMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourFavMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourHole.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourHole.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourJoin.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourJoin.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourPair.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourPatterns.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourPatterns.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourSeparate.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourSeparate.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/FourSign.lean",
+      "target": "GraphPuzzles/FrankNonStrong/FourSign.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/IntervalSpec.lean",
+      "target": "GraphPuzzles/FrankNonStrong/IntervalSpec.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Main.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcAssign.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcAssign.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcCentral.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcCentral.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcChord.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcChord.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcContact.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcContact.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcCover.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcGap.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcGap.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcInv.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcInv.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcMark.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcMark.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcNbr.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcNbr.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcPair.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcRule.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcRule.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/OcTest.lean",
+      "target": "GraphPuzzles/FrankNonStrong/OcTest.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreCensus.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreCensus.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreColour.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreColour.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreCritical.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreCritical.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreCuts.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreCuts.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreDirect.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreDirect.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreKempe.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreKempe.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreReading.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreReading.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/PreStar.lean",
+      "target": "GraphPuzzles/FrankNonStrong/PreStar.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/README.md",
+      "target": "GraphPuzzles/FrankNonStrong/README.md"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairABip.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairABip.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairBip.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairBip.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairBipMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairBipMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairCut.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairFirst.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairFirst.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairFrame.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairFrame.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairGirth.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairGirth.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairHexOmit.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairHexOmit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairHexShore.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairHexShore.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairPos.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairPos.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairSecond.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairSecond.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairSetup.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairSetup.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairSigns.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairSigns.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairTypes.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairTypes.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RepairValues.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RepairValues.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimBasic.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimCompress.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimCompress.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimCut.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimEnd.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimEnd.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimFlow.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimFlow.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimInterval.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimInterval.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimNear.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimNear.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimOdd.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimOdd.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimPassage.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimPassage.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimPath.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimSeq.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimSeq.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimTest.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimTest.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimTransition.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimTransition.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimTrim.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimTrim.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/RimTwo.lean",
+      "target": "GraphPuzzles/FrankNonStrong/RimTwo.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Sanity.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Sanity.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/SanityPair.lean",
+      "target": "GraphPuzzles/FrankNonStrong/SanityPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/Shared.lean",
+      "target": "GraphPuzzles/FrankNonStrong/Shared.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsAdj.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsAdj.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsCuts.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsCuts.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsFinite.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsFinite.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsFour.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsFour.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsMain.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsOc.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsOc.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsPre.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsPre.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsRepair.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsRepair.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankNonStrong/StatementsRim.lean",
+      "target": "GraphPuzzles/FrankNonStrong/StatementsRim.lean"
+    },
+    {
       "source": "GraphPuzzles/FrankPermutation/Audit.lean",
       "target": "GraphPuzzles/FrankPermutation/Audit.lean"
     },
@@ -7229,6 +7815,26 @@
     {
       "source": "papers/factorisations/unique_factorisation_snarks.tex",
       "target": "papers/factorisations/unique_factorisation_snarks.tex"
+    },
+    {
+      "source": "papers/gp410/README.md",
+      "target": "papers/gp410/README.md"
+    },
+    {
+      "source": "papers/gp410/RunInterval.lean",
+      "target": "papers/gp410/RunInterval.lean"
+    },
+    {
+      "source": "papers/gp410/interval_lemma.cpp",
+      "target": "papers/gp410/interval_lemma.cpp"
+    },
+    {
+      "source": "papers/gp410/interval_output.txt",
+      "target": "papers/gp410/interval_output.txt"
+    },
+    {
+      "source": "papers/gp410/native.py",
+      "target": "papers/gp410/native.py"
     },
     {
       "source": "papers/gp48/README.md",

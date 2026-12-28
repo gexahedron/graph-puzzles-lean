@@ -21,6 +21,7 @@ the source layout, and how to build and check the proofs.
 | Pfaffian cycle permutation graphs are 3-edge-colourable, given five Boolean checks | [GraphPuzzles.PfaffianPermutation.Claims](PfaffianPermutation/Claims.lean) |
 | Signed cubic graphs with flow number 6 and circular flow number approaching 4 | [GraphPuzzles.SignedFlowSix.Claims](SignedFlowSix/Claims.lean) |
 | Frank number and bipartizing matchings of cycle permutation graphs | [GraphPuzzles.FrankPermutation.Claims](FrankPermutation/Claims.lean) |
+| Frank number of non-strong snarks | [GraphPuzzles.FrankNonStrong.Claims](FrankNonStrong/Claims.lean) |
 
 The [paper index](../README.md) links the individual statements and solutions.
 

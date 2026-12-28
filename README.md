@@ -35,6 +35,10 @@ theorem as an explicit hypothesis.
 proves the Frank number and matching results and their joint version for permutation
 snarks. The linear running times are proved in the paper only.
 
+[IV.10 · Frank number of non-strong snarks](GraphPuzzles/FrankNonStrong/README.md)
+uses the published census through order 36 and one separately evaluated finite
+computation. The [Lean driver and C++17 program](papers/gp410/) check the interval lemma.
+
 ## Computer-assisted results
 
 [IV.8 · Pfaffian orientations of cycle permutation graphs](GraphPuzzles/PfaffianPermutation/README.md)
