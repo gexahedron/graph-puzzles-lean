@@ -8,7 +8,7 @@ on:
         description: Graph Puzzles paper number
         type: choice
         default: all
-        options: [all, '23', '34', '35', '41', '42', '43', '47', '52', '53', '54', '56']
+        options: [all, '12', '23', '34', '35', '41', '42', '43', '47', '52', '53', '54', '56']
 permissions:
   contents: read
 
@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 9
       matrix:
-        number: ${{ fromJSON(inputs.paper && inputs.paper != 'all' && format('[{0}]', inputs.paper) || '[23,34,35,41,42,43,47,52,53,54,56]') }}
+        number: ${{ fromJSON(inputs.paper && inputs.paper != 'all' && format('[{0}]', inputs.paper) || '[12,23,34,35,41,42,43,47,52,53,54,56]') }}
     name: GP${{ matrix.number }}
     uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
     with:

@@ -9,6 +9,7 @@ public import GraphPuzzles.HexagonMathAudit
 public import GraphPuzzles.PrimitiveSnark.Audit
 public import GraphPuzzles.RemovableCircuits.Audit
 public import GraphPuzzles.FiveFlowOddness.Audit
+public import GraphPuzzles.BergeFulkersonPermutation.Audit
 
 @[expose] public section
 

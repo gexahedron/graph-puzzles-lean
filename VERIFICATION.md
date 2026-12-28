@@ -38,6 +38,7 @@ does not establish registration.
 
 | Paper | Configuration | Statements checked |
 | --- | --- | --- |
+| I.2 | `Palomar/GP12/comparator.json` | Six perfect matchings covering each edge twice in every cycle permutation graph, with one of two spoke patterns for either chosen odd rim. |
 | II.3 | `Palomar/GP23/comparator.json` | A fixed 64-element set, Seymour’s six-flow theorem and the E₆ extension. |
 | III.4 | `Palomar/GP34/comparator.json` | The line graph results. The program and its cost model have separate axiom checks in the library. |
 | III.5 | `Palomar/GP35/comparator.json` | The six-tree theorem and both connectivity corollaries. |

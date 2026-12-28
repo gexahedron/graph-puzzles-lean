@@ -12,6 +12,7 @@ The paper links identify the versions used for the statements.
 
 | Paper | Formalization | Comparison |
 | --- | --- | --- |
+| I.2 · Berge–Fulkerson covers of cycle permutation graphs | [Proofs](GraphPuzzles/BergeFulkersonPermutation/Claims.lean) | [Statement](Palomar/GP12/Challenge.lean) · [Solution](Palomar/GP12/Solution.lean) · [Scope](Palomar/GP12/formalization.yaml) |
 | [II.3 · S⁵-flows on bridgeless graphs](https://hexagonmath.org/2612.04260v2) | [Proofs](GraphPuzzles/UniversalFlow/Claims.lean) | [Statement](Palomar/GP23/Challenge.lean) · [Solution](Palomar/GP23/Solution.lean) · [Scope](Palomar/GP23/formalization.yaml) |
 | [III.4 · Strong even-cycle decompositions of cubic line graphs](https://hexagonmath.org/2612.02524v1) | [Proofs](GraphPuzzles/EvenCycles/Claims.lean) | [Statement](Palomar/GP34/Challenge.lean) · [Solution](Palomar/GP34/Solution.lean) · [Scope](Palomar/GP34/formalization.yaml) |
 | [III.5 · Compatible circuit decompositions from six spanning trees](https://hexagonmath.org/2612.06116v2) | [Proofs](GraphPuzzles/CompatibleDecompositions/Claims.lean) | [Statement](Palomar/GP35/Challenge.lean) · [Solution](Palomar/GP35/Solution.lean) · [Scope](Palomar/GP35/formalization.yaml) |

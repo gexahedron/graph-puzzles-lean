@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Palomar.GP12.Challenge",
+  "solution_module": "Palomar.GP12.Solution",
+  "theorem_names": [
+    "GraphPuzzles.BergeFulkersonPermutation.GP12.theorem_1",
+    "GraphPuzzles.BergeFulkersonPermutation.GP12.theorem_2"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

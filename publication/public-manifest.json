@@ -11,6 +11,7 @@
     "Graph Puzzles IV.5: the Petersen graph is the only 2-connected primitive snark, with the census of small snarks as an explicit hypothesis",
     "Graph Puzzles IV.7 — removable circuits in cycle permutation graphs and the classification of minimal contra pairs",
     "Graph Puzzles V.6 — nowhere-zero 5-flows on bridgeless cubic graphs of weak oddness at most four",
+    "Graph Puzzles I.2 — Berge–Fulkerson covers of cycle permutation graphs and the spoke patterns of two matchings on a chosen odd rim",
     "Self-contained Palomar statements and proof adapters for each selected paper."
   ],
   "roots": [
@@ -48,6 +49,82 @@
     "GraphPuzzles.Audit.SnarkFactorisation",
     "GraphPuzzles.Audit.StrongFiveCycleDoubleCover",
     "GraphPuzzles.Audit.TwoCircuitFourMatchings",
+    "GraphPuzzles.BergeFulkersonPermutation.AdjMain",
+    "GraphPuzzles.BergeFulkersonPermutation.Audit",
+    "GraphPuzzles.BergeFulkersonPermutation.BinMain",
+    "GraphPuzzles.BergeFulkersonPermutation.BinSystem",
+    "GraphPuzzles.BergeFulkersonPermutation.BinaryMain",
+    "GraphPuzzles.BergeFulkersonPermutation.Claims",
+    "GraphPuzzles.BergeFulkersonPermutation.CoverDegree",
+    "GraphPuzzles.BergeFulkersonPermutation.CoverMain",
+    "GraphPuzzles.BergeFulkersonPermutation.Defs",
+    "GraphPuzzles.BergeFulkersonPermutation.DisplayOdd",
+    "GraphPuzzles.BergeFulkersonPermutation.DoubleBase",
+    "GraphPuzzles.BergeFulkersonPermutation.DoubleContact",
+    "GraphPuzzles.BergeFulkersonPermutation.DoubleMain",
+    "GraphPuzzles.BergeFulkersonPermutation.DoublePair",
+    "GraphPuzzles.BergeFulkersonPermutation.EndMain",
+    "GraphPuzzles.BergeFulkersonPermutation.EndRuns",
+    "GraphPuzzles.BergeFulkersonPermutation.EndSeven",
+    "GraphPuzzles.BergeFulkersonPermutation.ExtLocal",
+    "GraphPuzzles.BergeFulkersonPermutation.ExtMain",
+    "GraphPuzzles.BergeFulkersonPermutation.ExtOrbit",
+    "GraphPuzzles.BergeFulkersonPermutation.ExtPair",
+    "GraphPuzzles.BergeFulkersonPermutation.FiveBase",
+    "GraphPuzzles.BergeFulkersonPermutation.FiveMain",
+    "GraphPuzzles.BergeFulkersonPermutation.FivePlusBase",
+    "GraphPuzzles.BergeFulkersonPermutation.FivePlusMain",
+    "GraphPuzzles.BergeFulkersonPermutation.FivePlusPath",
+    "GraphPuzzles.BergeFulkersonPermutation.FivePlusWord",
+    "GraphPuzzles.BergeFulkersonPermutation.FiveTrial",
+    "GraphPuzzles.BergeFulkersonPermutation.FlankBase",
+    "GraphPuzzles.BergeFulkersonPermutation.FlankMain",
+    "GraphPuzzles.BergeFulkersonPermutation.FlankTrial",
+    "GraphPuzzles.BergeFulkersonPermutation.FrameBasic",
+    "GraphPuzzles.BergeFulkersonPermutation.FrameMain",
+    "GraphPuzzles.BergeFulkersonPermutation.GenCycle",
+    "GraphPuzzles.BergeFulkersonPermutation.GenMain",
+    "GraphPuzzles.BergeFulkersonPermutation.Main",
+    "GraphPuzzles.BergeFulkersonPermutation.NoFourBase",
+    "GraphPuzzles.BergeFulkersonPermutation.NoFourDoublet",
+    "GraphPuzzles.BergeFulkersonPermutation.NoFourMain",
+    "GraphPuzzles.BergeFulkersonPermutation.NoFourPrep",
+    "GraphPuzzles.BergeFulkersonPermutation.NoFourRun",
+    "GraphPuzzles.BergeFulkersonPermutation.NoLowBase",
+    "GraphPuzzles.BergeFulkersonPermutation.NoLowFourBase",
+    "GraphPuzzles.BergeFulkersonPermutation.NoLowFourMain",
+    "GraphPuzzles.BergeFulkersonPermutation.NoLowMain",
+    "GraphPuzzles.BergeFulkersonPermutation.NoLowTrials",
+    "GraphPuzzles.BergeFulkersonPermutation.ParityGap",
+    "GraphPuzzles.BergeFulkersonPermutation.ParityGroups",
+    "GraphPuzzles.BergeFulkersonPermutation.ParityMain",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadChain",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadCode",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadMain",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadMarks",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadMult",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadPair",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadTrav",
+    "GraphPuzzles.BergeFulkersonPermutation.QuadWord",
+    "GraphPuzzles.BergeFulkersonPermutation.RainBase",
+    "GraphPuzzles.BergeFulkersonPermutation.RainExists",
+    "GraphPuzzles.BergeFulkersonPermutation.RainMain",
+    "GraphPuzzles.BergeFulkersonPermutation.RainWord",
+    "GraphPuzzles.BergeFulkersonPermutation.RulesMain",
+    "GraphPuzzles.BergeFulkersonPermutation.RunFiveBasic",
+    "GraphPuzzles.BergeFulkersonPermutation.RunFiveMain",
+    "GraphPuzzles.BergeFulkersonPermutation.RunFiveTrial",
+    "GraphPuzzles.BergeFulkersonPermutation.SmallMain",
+    "GraphPuzzles.BergeFulkersonPermutation.SsMain",
+    "GraphPuzzles.BergeFulkersonPermutation.Statements",
+    "GraphPuzzles.BergeFulkersonPermutation.TableBasic",
+    "GraphPuzzles.BergeFulkersonPermutation.TableMain",
+    "GraphPuzzles.BergeFulkersonPermutation.ThreeMain",
+    "GraphPuzzles.BergeFulkersonPermutation.TransferMain",
+    "GraphPuzzles.BergeFulkersonPermutation.TransferPairing",
+    "GraphPuzzles.BergeFulkersonPermutation.TravMain",
+    "GraphPuzzles.BergeFulkersonPermutation.TravMult",
+    "GraphPuzzles.BergeFulkersonPermutation.TravRim",
     "GraphPuzzles.Bricks.BicriticalSplicing",
     "GraphPuzzles.Bricks.BraceContraction",
     "GraphPuzzles.Bricks.BraceRemovability",
@@ -1195,6 +1272,314 @@
     {
       "source": "GraphPuzzles/Audit/TwoCircuitFourMatchings.lean",
       "target": "GraphPuzzles/Audit/TwoCircuitFourMatchings.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/AdjMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/AdjMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Audit.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/BinMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/BinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/BinSystem.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/BinSystem.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/BinaryMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/BinaryMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Claims.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/CoverDegree.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/CoverDegree.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/CoverMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/CoverMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Defs.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/DisplayOdd.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/DisplayOdd.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/DoubleBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/DoubleBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/DoubleContact.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/DoubleContact.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/DoubleMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/DoubleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/DoublePair.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/DoublePair.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/EndMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/EndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/EndRuns.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/EndRuns.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/EndSeven.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/EndSeven.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ExtLocal.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ExtLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ExtMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ExtMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ExtOrbit.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ExtOrbit.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ExtPair.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ExtPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FiveBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FiveBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FiveMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FiveMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FivePlusBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FivePlusBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FivePlusMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FivePlusMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FivePlusPath.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FivePlusPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FivePlusWord.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FivePlusWord.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FiveTrial.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FiveTrial.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FlankBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FlankBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FlankMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FlankMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FlankTrial.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FlankTrial.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FrameBasic.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FrameBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/FrameMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/FrameMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/GenCycle.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/GenCycle.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/GenMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/GenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Main.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoFourBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoFourBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoFourDoublet.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoFourDoublet.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoFourMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoFourMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoFourPrep.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoFourPrep.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoFourRun.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoFourRun.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoLowBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoLowBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoLowFourBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoLowFourBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoLowFourMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoLowFourMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoLowMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoLowMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/NoLowTrials.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/NoLowTrials.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ParityGap.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ParityGap.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ParityGroups.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ParityGroups.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ParityMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ParityMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadChain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadChain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadCode.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadCode.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadMarks.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadMarks.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadMult.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadMult.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadPair.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadTrav.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadTrav.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/QuadWord.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/QuadWord.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/README.md",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/README.md"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RainBase.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RainBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RainExists.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RainExists.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RainMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RainMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RainWord.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RainWord.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RulesMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RulesMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RunFiveBasic.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RunFiveBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RunFiveMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RunFiveMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/RunFiveTrial.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/RunFiveTrial.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/SmallMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/SmallMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/SsMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/SsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Statements.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TableBasic.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TableBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TableMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TableMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/ThreeMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/ThreeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TransferMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TransferMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TransferPairing.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TransferPairing.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TravMain.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TravMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TravMult.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TravMult.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/TravRim.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/TravRim.lean"
     },
     {
       "source": "GraphPuzzles/Bricks/BicriticalSplicing.lean",
@@ -5271,6 +5656,22 @@
     {
       "source": "LICENSE",
       "target": "LICENSE"
+    },
+    {
+      "source": "Palomar/GP12/Challenge.lean",
+      "target": "Palomar/GP12/Challenge.lean"
+    },
+    {
+      "source": "Palomar/GP12/Solution.lean",
+      "target": "Palomar/GP12/Solution.lean"
+    },
+    {
+      "source": "Palomar/GP12/comparator.json",
+      "target": "Palomar/GP12/comparator.json"
+    },
+    {
+      "source": "Palomar/GP12/formalization.yaml",
+      "target": "Palomar/GP12/formalization.yaml"
     },
     {
       "source": "Palomar/GP23/Challenge.lean",
