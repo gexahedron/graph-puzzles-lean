@@ -11,6 +11,7 @@ public import GraphPuzzles.RemovableCircuits.Audit
 public import GraphPuzzles.FiveFlowOddness.Audit
 public import GraphPuzzles.BergeFulkersonPermutation.Audit
 public import GraphPuzzles.PfaffianPermutation.Audit
+public import GraphPuzzles.SignedFlowSix.Audit
 
 @[expose] public section
 

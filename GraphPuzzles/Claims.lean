@@ -12,6 +12,7 @@ public import GraphPuzzles.RemovableCircuits.Claims
 public import GraphPuzzles.FiveFlowOddness.Claims
 public import GraphPuzzles.BergeFulkersonPermutation.Claims
 public import GraphPuzzles.PfaffianPermutation.Claims
+public import GraphPuzzles.SignedFlowSix.Claims
 
 @[expose] public section
 

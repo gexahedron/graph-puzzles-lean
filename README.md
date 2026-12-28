@@ -37,6 +37,14 @@ The Lean proof takes five finite computations as explicit hypotheses.
 [Programs and replay instructions](papers/gp48/README.md) include their compiled Lean
 evaluation and the independent C++ and Python checks.
 
+## Signed cubic graphs
+
+[V.7 · Signed cubic graphs with flow number 6 and circular flow number close to 4](GraphPuzzles/SignedFlowSix/README.md)
+gives counterexamples to both conjectures of Kompišová and Máčajová.
+[The formal statements](GraphPuzzles/SignedFlowSix/Claims.lean) include the large-girth
+construction and the count of irreducible examples. Only the upper bound for
+the supremum uses the six-flow theorem of Han, Li, Lu and Luo as a premise.
+
 ## Further results
 
 - [Sabidussi’s compatibility conjecture with four colours](papers/sabidussi/sabidussi_proof.pdf)

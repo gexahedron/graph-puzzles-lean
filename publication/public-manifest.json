@@ -13,7 +13,8 @@
     "Graph Puzzles V.6 — nowhere-zero 5-flows on bridgeless cubic graphs of weak oddness at most four",
     "Graph Puzzles I.2 — Berge–Fulkerson covers of cycle permutation graphs and the spoke patterns of two matchings on a chosen odd rim",
     "Self-contained Palomar statements and proof adapters for each selected paper.",
-    "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper"
+    "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper",
+    "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound"
   ],
   "roots": [
     "GraphPuzzles",
@@ -1182,6 +1183,38 @@
     "GraphPuzzles.Results.SnarkFactorisation",
     "GraphPuzzles.Results.StrongFiveCycleDoubleCover",
     "GraphPuzzles.Results.TwoCircuitFourMatchings",
+    "GraphPuzzles.SignedFlowSix.Assembly",
+    "GraphPuzzles.SignedFlowSix.Audit",
+    "GraphPuzzles.SignedFlowSix.CircMain",
+    "GraphPuzzles.SignedFlowSix.CircPieces",
+    "GraphPuzzles.SignedFlowSix.Claims",
+    "GraphPuzzles.SignedFlowSix.CountMain",
+    "GraphPuzzles.SignedFlowSix.Defs",
+    "GraphPuzzles.SignedFlowSix.ExtBasic",
+    "GraphPuzzles.SignedFlowSix.ExtCover",
+    "GraphPuzzles.SignedFlowSix.ExtExtension",
+    "GraphPuzzles.SignedFlowSix.ExtMain",
+    "GraphPuzzles.SignedFlowSix.ExtRing",
+    "GraphPuzzles.SignedFlowSix.GirthCover",
+    "GraphPuzzles.SignedFlowSix.GirthEven",
+    "GraphPuzzles.SignedFlowSix.GirthMain",
+    "GraphPuzzles.SignedFlowSix.Main",
+    "GraphPuzzles.SignedFlowSix.PieceFlows",
+    "GraphPuzzles.SignedFlowSix.PieceMain",
+    "GraphPuzzles.SignedFlowSix.PieceSums",
+    "GraphPuzzles.SignedFlowSix.ReplFlowMain",
+    "GraphPuzzles.SignedFlowSix.ReplStructBasic",
+    "GraphPuzzles.SignedFlowSix.ReplStructCopy",
+    "GraphPuzzles.SignedFlowSix.ReplStructMain",
+    "GraphPuzzles.SignedFlowSix.RingNumMain",
+    "GraphPuzzles.SignedFlowSix.RoundCubic",
+    "GraphPuzzles.SignedFlowSix.RoundMain",
+    "GraphPuzzles.SignedFlowSix.Statements",
+    "GraphPuzzles.SignedFlowSix.StructBasic",
+    "GraphPuzzles.SignedFlowSix.StructMain",
+    "GraphPuzzles.SignedFlowSix.WordCode",
+    "GraphPuzzles.SignedFlowSix.WordFrame",
+    "GraphPuzzles.SignedFlowSix.WordMain",
     "GraphPuzzles.SixFlow.Basic",
     "GraphPuzzles.SixFlow.Closure",
     "GraphPuzzles.SixFlow.Cuts",
@@ -5974,6 +6007,138 @@
     {
       "source": "GraphPuzzles/Results/TwoCircuitFourMatchings.lean",
       "target": "GraphPuzzles/Results/TwoCircuitFourMatchings.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Assembly.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Assembly.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Audit.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/CircMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/CircMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/CircPieces.lean",
+      "target": "GraphPuzzles/SignedFlowSix/CircPieces.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Claims.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/CountMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/CountMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Defs.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ExtBasic.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ExtBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ExtCover.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ExtCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ExtExtension.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ExtExtension.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ExtMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ExtMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ExtRing.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ExtRing.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/GirthCover.lean",
+      "target": "GraphPuzzles/SignedFlowSix/GirthCover.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/GirthEven.lean",
+      "target": "GraphPuzzles/SignedFlowSix/GirthEven.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/GirthMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/GirthMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Main.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/PieceFlows.lean",
+      "target": "GraphPuzzles/SignedFlowSix/PieceFlows.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/PieceMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/PieceMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/PieceSums.lean",
+      "target": "GraphPuzzles/SignedFlowSix/PieceSums.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/README.md",
+      "target": "GraphPuzzles/SignedFlowSix/README.md"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ReplFlowMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ReplFlowMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ReplStructBasic.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ReplStructBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ReplStructCopy.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ReplStructCopy.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/ReplStructMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/ReplStructMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/RingNumMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/RingNumMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/RoundCubic.lean",
+      "target": "GraphPuzzles/SignedFlowSix/RoundCubic.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/RoundMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/RoundMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/Statements.lean",
+      "target": "GraphPuzzles/SignedFlowSix/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/StructBasic.lean",
+      "target": "GraphPuzzles/SignedFlowSix/StructBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/StructMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/StructMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/WordCode.lean",
+      "target": "GraphPuzzles/SignedFlowSix/WordCode.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/WordFrame.lean",
+      "target": "GraphPuzzles/SignedFlowSix/WordFrame.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedFlowSix/WordMain.lean",
+      "target": "GraphPuzzles/SignedFlowSix/WordMain.lean"
     },
     {
       "source": "GraphPuzzles/SixFlow/Basic.lean",
