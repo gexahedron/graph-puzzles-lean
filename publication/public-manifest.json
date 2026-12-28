@@ -7669,6 +7669,22 @@
       "target": "Palomar/GP47/formalization.yaml"
     },
     {
+      "source": "Palomar/GP49/Challenge.lean",
+      "target": "Palomar/GP49/Challenge.lean"
+    },
+    {
+      "source": "Palomar/GP49/Solution.lean",
+      "target": "Palomar/GP49/Solution.lean"
+    },
+    {
+      "source": "Palomar/GP49/comparator.json",
+      "target": "Palomar/GP49/comparator.json"
+    },
+    {
+      "source": "Palomar/GP49/formalization.yaml",
+      "target": "Palomar/GP49/formalization.yaml"
+    },
+    {
       "source": "Palomar/GP52/Challenge.lean",
       "target": "Palomar/GP52/Challenge.lean"
     },

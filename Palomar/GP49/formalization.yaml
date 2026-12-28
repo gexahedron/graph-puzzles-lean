@@ -1,0 +1,135 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs"
+  description: >-
+    A cycle permutation graph is a finite simple cubic graph whose vertices
+    partition into two induced circuits. Every such graph other than the
+    Petersen graph has Frank number two. It admits two strong orientations
+    such that each edge can be deleted in at least one of them while preserving
+    strong connectivity. No single orientation suffices.
+
+    On 2n vertices the graph also has a matching of size n − 1 whose deletion
+    leaves a bipartite graph with a perfect matching. The Petersen graph admits
+    no such deletion. For non-Petersen graphs in this class without a proper 3-edge-colouring,
+    the two uncovered vertices lie on separate odd circuits of the complementary
+    2-factor. The oddness is exactly two. A joint choice of the matchings and
+    signed edge weights gives both a Frank pair and an orientable 2-bisection.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C20, 05C70, 05C15]
+
+sources:
+  - title: "Graph Puzzles IV.9-preview: Frank number and bipartizing matchings of cycle permutation graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.10671v1
+    license: CC-BY-4.0
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1.2, 1.4 and 1.7 and Corollaries 1.5 and 1.8"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. The comparison
+      covers the mathematical assertions of these results, excluding the
+      running times in Theorems 1.2 and 1.4.
+  - title: "Connectivity of orientations of 3-edge-connected graphs"
+    authors: ["Florian Hörsch", "Zoltán Szigeti"]
+    id: https://doi.org/10.1016/j.ejc.2020.103292
+    type: paper
+    relationship: background
+    note: >-
+      This paper defines the Frank number and proves that the Petersen graph
+      has Frank number three. The comparison excludes that graph from the
+      assertion about Frank number two.
+  - title: "Quest for graphs of Frank number 3"
+    authors: ["János Barát", "Zoltán L. Blázsik"]
+    id: https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p052.pdf
+    type: paper
+    relationship: background
+    location: "Question 8.5"
+    note: >-
+      The question concerns the Frank number of permutation snarks.
+  - title: "The Frank number and nowhere-zero flows on graphs"
+    authors: ["Jan Goedgebeur", "Edita Máčajová", "Jarne Renders"]
+    id: https://arxiv.org/abs/2305.02133v4
+    type: paper
+    relationship: background
+    location: "Theorem 2 and Conjecture 1"
+    note: >-
+      The earlier result applies to 3-edge-colourable cubic graphs with
+      edge connectivity at least three. The present comparison covers
+      cycle permutation graphs regardless of their edge-colourability.
+
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/8feaca79bf7176d5778aafd2bef260143c1bd5c4/GraphPuzzles/RemovableCircuits
+    relationship: builds-on
+    note: >-
+      The GP IV.7 library supplies the definition of a display and the
+      representation by two cyclically numbered rims and a permutation.
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/17ffe63e876c513b1ba1597749b95958ace5b008/GraphPuzzles/FiveFlowOddness
+    relationship: builds-on
+    note: >-
+      The GP V.6 library supplies the definition of odd components in a
+      spanning subgraph and auxiliary results on subgraphs of cubic graphs.
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/a5d2a55201c93bc223e0c1e9aefe9db79cf2c61c/GraphPuzzles/BergeFulkersonPermutation
+    relationship: builds-on
+    note: >-
+      The GP I.2 library provides results on perfect matchings and the
+      parity of the two rims in a display.
+
+status:
+  scope: >-
+    Each edge has two numbered ends. Isomorphisms may reverse individual
+    edges. A display consists of two disjoint induced circuits covering all
+    vertices. The theorems assume degree three and exclude loops and parallel
+    edges. The Petersen obstruction for matchings is a separate statement
+    about a specified labelled graph.
+
+    A bipartizing matching M misses two vertices. A perfect matching L
+    disjoint from M leaves a 2-factor. For a graph without a proper
+    3-edge-colouring, every such L gives two odd circuits, each containing
+    one missed vertex. The minimum over all 2-factors is two.
+
+    The joint theorem for these permutation snarks supplies M, L, a
+    bipartition of G − M and signed assignments F and U. F directs the
+    circuits of G − L cyclically. U directs the edges of L from black to
+    white and the remaining edges of G − M from white to black. For each
+    of F + 2U and 2F − U at least two units of weight leave every nonempty
+    proper vertex set. The two orientations form a Frank pair. The second
+    has outdegree one at black vertices and two at white vertices, and the
+    colours give a 2-bisection.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The two linear-time guarantees are outside this formalization.
+    The comparison treats the matching existence statement and the Petersen
+    obstruction as separate theorems. In a cubic graph the complement of a
+    perfect matching is a 2-factor, so the oddness statement quantifies over
+    perfect matchings. Zero divergence of F expresses the cyclic orientation
+    of each circuit. Applying the outgoing weight bound to both shores of a
+    cut gives the two directional bounds. The general conjectures beyond
+    cycle permutation graphs lie outside the comparison.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus"]
+      tool_setup: >-
+        The project used parallel Opus agents to develop the Lean proofs
+        from the manuscript and shared statement files.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex prepared the comparison modules and metadata and checked the
+        correspondence of the main statements with the manuscript.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+review:
+  status: self-assessed
+  notes: >-
+    The project audit compared six graph-level statements with the paper.
+    The Lean audit contains axiom guards for those results and three more
+    results on a permutation model. No independent human review of the
+    formalization is claimed.

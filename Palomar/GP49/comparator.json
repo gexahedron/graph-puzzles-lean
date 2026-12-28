@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Palomar.GP49.Challenge",
+  "solution_module": "Palomar.GP49.Solution",
+  "theorem_names": [
+    "GraphPuzzles.FrankPermutation.GP49.theorem_1_2",
+    "GraphPuzzles.FrankPermutation.GP49.theorem_1_4",
+    "GraphPuzzles.FrankPermutation.GP49.theorem_1_4_petersen",
+    "GraphPuzzles.FrankPermutation.GP49.corollary_1_5",
+    "GraphPuzzles.FrankPermutation.GP49.theorem_1_7",
+    "GraphPuzzles.FrankPermutation.GP49.corollary_1_8"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
