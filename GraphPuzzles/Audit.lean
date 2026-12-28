@@ -8,6 +8,7 @@ public import GraphPuzzles.Audit.OrientedFiveCycleDoubleCover
 public import GraphPuzzles.HexagonMathAudit
 public import GraphPuzzles.PrimitiveSnark.Audit
 public import GraphPuzzles.RemovableCircuits.Audit
+public import GraphPuzzles.FiveFlowOddness.Audit
 
 @[expose] public section
 

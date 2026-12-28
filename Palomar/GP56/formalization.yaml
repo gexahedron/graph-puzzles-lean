@@ -1,0 +1,141 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.6 — Nowhere-zero 5-flows on cubic graphs of weak oddness at most 4"
+  description: >-
+    Every finite bridgeless cubic multigraph with a spanning even subgraph
+    having at most four components of odd order admits a nowhere-zero integer
+    5-flow. Each isolated vertex of the subgraph counts as one odd component.
+    In particular, a 2-factor with at most four odd circuits suffices. Neither
+    result requires a lower bound on cyclic edge-connectivity. The proof shows
+    that in a hypothetical counterexample with the fewest vertices, every cut
+    with a circuit on each side would have at least six edges.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C21, 05C40, 05C70]
+
+sources:
+  - title: "Graph Puzzles V.6-preview: Nowhere-zero 5-flows on cubic graphs of weak oddness at most 4"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.09768v1
+    type: paper
+    relationship: formalizes
+    location: "Theorem 1.1, Corollary 1.2 and Proposition 5.1"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. The project records
+      submission to Hexagon on 28 December 2026. The public page was unavailable
+      when this entry was prepared, so the comparison uses the manuscript dated
+      28 December 2026.
+  - title: "Weak oddness as an approximation of oddness and resistance in cubic graphs"
+    authors: ["Robert Lukoťka", "Ján Mazák"]
+    id: https://doi.org/10.1016/j.dam.2018.02.021
+    type: paper
+    relationship: background
+    note: >-
+      Weak oddness minimizes the number of odd-order components over all
+      spanning even subgraphs, including those with isolated vertices.
+  - title: "Parity subgraphs with few common edges and nowhere-zero 5-flow"
+    authors: ["Jiaao Li", "Xinmin Hou", "Zhen-Mu Hong", "Xiaofeng Ding"]
+    id: https://doi.org/10.1007/s00373-014-1464-7
+    type: paper
+    relationship: background
+    location: "Lemma 2.4"
+    note: >-
+      The lemma covers even factors with zero or two odd components.
+  - title: "Nowhere-zero 5-flows on cubic graphs with oddness 4"
+    authors: ["Giuseppe Mazzuoccolo", "Eckhard Steffen"]
+    id: https://doi.org/10.1002/jgt.22065
+    type: paper
+    relationship: adapts
+    location: "Theorem 1.2"
+    note: >-
+      The earlier result assumes ordinary oddness at most four and cyclic
+      edge-connectivity at least six. The proof adapts the two sign assignments
+      and the argument with intersecting cuts to the weak oddness bound.
+  - title: "Reduction of the 5-flow conjecture to cyclically 6-edge-connected snarks"
+    authors: ["Martin Kochol"]
+    id: https://doi.org/10.1016/S0095-8956(03)00080-7
+    type: paper
+    relationship: adapts
+    location: "Lemma 2 and Theorem 3"
+    note: >-
+      The reduction at small cuts uses counts of flows with prescribed cut
+      values. Here the smaller graphs must also retain the weak oddness bound.
+  - title: "Balanced valuations and flows in multigraphs"
+    authors: ["François Jaeger"]
+    id: https://doi.org/10.1090/S0002-9939-1976-0427156-5
+    type: paper
+    relationship: background
+    location: "Proposition 4"
+    note: >-
+      The proof uses the balanced valuation criterion for 5-flows on cubic graphs.
+  - title: "A contribution to the theory of chromatic polynomials"
+    authors: ["William T. Tutte"]
+    id: https://doi.org/10.4153/CJM-1954-010-9
+    type: paper
+    relationship: background
+    note: >-
+      Tutte’s theorem allows passage from flows modulo five to integer 5-flows.
+      The unrestricted 5-flow conjecture is outside the scope of this submission.
+
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/3a17497414e2aa18176ef56f2232b29169047b1d/GraphPuzzles/SixFlow
+    relationship: builds-on
+    note: >-
+      The proof reuses the repository’s earlier Lean proofs of Hoffman’s integral
+      circulation theorem and Tutte’s lifting theorem for modular flows.
+
+status:
+  scope: >-
+    The graphs may be disconnected. Parallel edges are distinct, and a loop
+    contributes twice to the degree. A loop in a cubic graph would force the
+    third incident edge to be a bridge. The empty graph admits the empty flow.
+    For Theorem 1.1 the given spanning subgraph has degree zero or two at
+    every vertex. Corollary 1.2 requires degree two everywhere. Signed integer
+    values of magnitude one to four give a flow relative to fixed edge
+    directions, with equal incoming and outgoing totals at each vertex.
+
+    Proposition 5.1 is an intermediate step in the proof of Theorem 1.1.
+    It assumes minimality by vertex count among all counterexamples to that
+    theorem and makes no assertion that a counterexample exists. Each side
+    of a cyclic cut must contain a nonempty even edge set, equivalently a
+    circuit in this setting.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The three compared statements use integer flows. The proof of the cut
+    reduction works modulo five internally. Lean proves the conversions in
+    both directions, the needed case of Jaeger’s criterion and Kochol’s
+    counting formula for cuts of size at most five. In the small-cut
+    reductions Lean inserts degree-two vertices and then suppresses them.
+    It proves the auxiliary tree and path constructions only for a side
+    with no odd components of the factor, the case needed for the three
+    compared results. The manuscript allows up to three in those lemmas.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude Opus 5.5"]
+      tool_setup: >-
+        Claude Opus 5.5 produced the original Lean formalization of the
+        five-flow results for graphs of weak oddness at most four.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex agents prepared the Palomar Challenge, Solution and metadata
+        from the existing Lean development and the manuscript.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The project credits Codex for the mathematical proof dated 27 December 2026.
+review:
+  status: self-assessed
+  notes: >-
+    The project’s 28 December 2026 audit compared the three main statements
+    with the Lean development and checked the reductions and intersecting-cut
+    argument. Separate Python checks of finite arithmetic supply no assumptions
+    to Lean. FiveFlowOddness.Audit checks the axiom dependencies of the results.
+    No independent human review is claimed. Priority and novelty have not
+    been independently established.

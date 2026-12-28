@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Palomar.GP56.Challenge",
+  "solution_module": "Palomar.GP56.Solution",
+  "theorem_names": [
+    "GraphPuzzles.FiveFlowOddness.GP56.theorem_1_1",
+    "GraphPuzzles.FiveFlowOddness.GP56.corollary_1_2",
+    "GraphPuzzles.FiveFlowOddness.GP56.proposition_5_1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

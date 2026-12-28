@@ -22,6 +22,7 @@ The paper links identify the versions used for the statements.
 | [V.2 · The complex flow number of the Petersen graph](https://hexagonmath.org/2612.01302v1) | [Proofs](GraphPuzzles/ComplexFlow/Claims.lean) | [Statement](Palomar/GP52/Challenge.lean) · [Solution](Palomar/GP52/Solution.lean) · [Scope](Palomar/GP52/formalization.yaml) |
 | [V.3 · ℤ₃ × ℤ₃-colourings of bridgeless cubic graphs](https://hexagonmath.org/2612.03568v1) | [Proofs](GraphPuzzles/GroupColourings/Claims.lean) | [Statement](Palomar/GP53/Challenge.lean) · [Solution](Palomar/GP53/Solution.lean) · [Scope](Palomar/GP53/formalization.yaml) |
 | [V.4 · Golden inequalities and snark flow polynomials](https://hexagonmath.org/2612.04783v1) | [Proofs](GraphPuzzles/FlowPolynomial/Final.lean) | [Statement](Palomar/GP54/Challenge.lean) · [Solution](Palomar/GP54/Solution.lean) · [Scope](Palomar/GP54/formalization.yaml) |
+| [V.6 · Nowhere-zero 5-flows on cubic graphs of weak oddness at most 4](https://hexagonmath.org/2612.09768v1) | [Proofs](GraphPuzzles/FiveFlowOddness/Claims.lean) | [Statement](Palomar/GP56/Challenge.lean) · [Solution](Palomar/GP56/Solution.lean) · [Scope](Palomar/GP56/formalization.yaml) |
 
 For V.4 the lower golden inequality and its planar equality criterion are unconditional.
 The implication from non-three-edge-colourability to strictness takes the four-colour

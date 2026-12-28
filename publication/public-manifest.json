@@ -10,6 +10,7 @@
     "Graph Puzzles II.3, III.4, III.5, IV.3, V.2, V.3 and V.4 with the auxiliary axiom checks. The strict golden inequality for snarks uses an explicit four-colour hypothesis.",
     "Graph Puzzles IV.5: the Petersen graph is the only 2-connected primitive snark, with the census of small snarks as an explicit hypothesis",
     "Graph Puzzles IV.7 — removable circuits in cycle permutation graphs and the classification of minimal contra pairs",
+    "Graph Puzzles V.6 — nowhere-zero 5-flows on bridgeless cubic graphs of weak oddness at most four",
     "Self-contained Palomar statements and proof adapters for each selected paper."
   ],
   "roots": [
@@ -533,6 +534,55 @@
     "GraphPuzzles.FinGraph.FinGraphPaths",
     "GraphPuzzles.FinGraph.FinGraphSmallCycles",
     "GraphPuzzles.FinGraph.FinGraphTypes",
+    "GraphPuzzles.FiveFlowOddness.Arith4Main",
+    "GraphPuzzles.FiveFlowOddness.Arith5Main",
+    "GraphPuzzles.FiveFlowOddness.Audit",
+    "GraphPuzzles.FiveFlowOddness.CapBasic",
+    "GraphPuzzles.FiveFlowOddness.CapMain",
+    "GraphPuzzles.FiveFlowOddness.Claims",
+    "GraphPuzzles.FiveFlowOddness.ConnMain",
+    "GraphPuzzles.FiveFlowOddness.CornerAMain",
+    "GraphPuzzles.FiveFlowOddness.CornerBBasic",
+    "GraphPuzzles.FiveFlowOddness.CornerBMain",
+    "GraphPuzzles.FiveFlowOddness.CountAMain",
+    "GraphPuzzles.FiveFlowOddness.CountBFamily",
+    "GraphPuzzles.FiveFlowOddness.CountBMain",
+    "GraphPuzzles.FiveFlowOddness.D23Main",
+    "GraphPuzzles.FiveFlowOddness.D4ABasic",
+    "GraphPuzzles.FiveFlowOddness.D4AMain",
+    "GraphPuzzles.FiveFlowOddness.D4Main",
+    "GraphPuzzles.FiveFlowOddness.D5ACap",
+    "GraphPuzzles.FiveFlowOddness.D5AMain",
+    "GraphPuzzles.FiveFlowOddness.D5BMain",
+    "GraphPuzzles.FiveFlowOddness.D5Basic",
+    "GraphPuzzles.FiveFlowOddness.D5Main",
+    "GraphPuzzles.FiveFlowOddness.Defs",
+    "GraphPuzzles.FiveFlowOddness.EndgameMain",
+    "GraphPuzzles.FiveFlowOddness.FactBasic",
+    "GraphPuzzles.FiveFlowOddness.FactCap",
+    "GraphPuzzles.FiveFlowOddness.FactCore",
+    "GraphPuzzles.FiveFlowOddness.FactMain",
+    "GraphPuzzles.FiveFlowOddness.FactPartner",
+    "GraphPuzzles.FiveFlowOddness.ForestMain",
+    "GraphPuzzles.FiveFlowOddness.FrameArc",
+    "GraphPuzzles.FiveFlowOddness.FrameBasic",
+    "GraphPuzzles.FiveFlowOddness.FrameChoice",
+    "GraphPuzzles.FiveFlowOddness.FrameMain",
+    "GraphPuzzles.FiveFlowOddness.FrameTerminal",
+    "GraphPuzzles.FiveFlowOddness.IsoBasic",
+    "GraphPuzzles.FiveFlowOddness.IsoMain",
+    "GraphPuzzles.FiveFlowOddness.IsoSwitch",
+    "GraphPuzzles.FiveFlowOddness.Main",
+    "GraphPuzzles.FiveFlowOddness.ShoreFlowMain",
+    "GraphPuzzles.FiveFlowOddness.ShoreMain",
+    "GraphPuzzles.FiveFlowOddness.SignMain",
+    "GraphPuzzles.FiveFlowOddness.SmallMain",
+    "GraphPuzzles.FiveFlowOddness.Statements",
+    "GraphPuzzles.FiveFlowOddness.SuppressBasic",
+    "GraphPuzzles.FiveFlowOddness.SuppressComp",
+    "GraphPuzzles.FiveFlowOddness.SuppressMain",
+    "GraphPuzzles.FiveFlowOddness.ValBasic",
+    "GraphPuzzles.FiveFlowOddness.ValMain",
     "GraphPuzzles.FlowPolynomial.Audit",
     "GraphPuzzles.FlowPolynomial.Best",
     "GraphPuzzles.FlowPolynomial.Blanusa",
@@ -3107,6 +3157,206 @@
       "target": "GraphPuzzles/FinGraph/FinGraphTypes.lean"
     },
     {
+      "source": "GraphPuzzles/FiveFlowOddness/Arith4Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Arith4Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Arith5Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Arith5Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Audit.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CapBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CapBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CapMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CapMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Claims.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ConnMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ConnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CornerAMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CornerAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CornerBBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CornerBBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CornerBMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CornerBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CountAMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CountAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CountBFamily.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CountBFamily.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/CountBMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/CountBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D23Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D23Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D4ABasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D4ABasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D4AMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D4AMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D4Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D4Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D5ACap.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D5ACap.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D5AMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D5AMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D5BMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D5BMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D5Basic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D5Basic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/D5Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/D5Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Defs.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/EndgameMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/EndgameMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FactBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FactBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FactCap.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FactCap.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FactCore.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FactCore.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FactMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FactMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FactPartner.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FactPartner.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ForestMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ForestMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FrameArc.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FrameArc.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FrameBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FrameBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FrameChoice.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FrameChoice.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FrameMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FrameMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/FrameTerminal.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/FrameTerminal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/IsoBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/IsoBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/IsoMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/IsoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/IsoSwitch.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/IsoSwitch.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Main.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/README.md",
+      "target": "GraphPuzzles/FiveFlowOddness/README.md"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ShoreFlowMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ShoreFlowMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ShoreMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ShoreMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/SignMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/SignMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/SmallMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/SmallMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/Statements.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/SuppressBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/SuppressBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/SuppressComp.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/SuppressComp.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/SuppressMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/SuppressMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ValBasic.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ValBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FiveFlowOddness/ValMain.lean",
+      "target": "GraphPuzzles/FiveFlowOddness/ValMain.lean"
+    },
+    {
       "source": "GraphPuzzles/FlowPolynomial/Audit.lean",
       "target": "GraphPuzzles/FlowPolynomial/Audit.lean"
     },
@@ -5181,6 +5431,22 @@
     {
       "source": "Palomar/GP54/formalization.yaml",
       "target": "Palomar/GP54/formalization.yaml"
+    },
+    {
+      "source": "Palomar/GP56/Challenge.lean",
+      "target": "Palomar/GP56/Challenge.lean"
+    },
+    {
+      "source": "Palomar/GP56/Solution.lean",
+      "target": "Palomar/GP56/Solution.lean"
+    },
+    {
+      "source": "Palomar/GP56/comparator.json",
+      "target": "Palomar/GP56/comparator.json"
+    },
+    {
+      "source": "Palomar/GP56/formalization.yaml",
+      "target": "Palomar/GP56/formalization.yaml"
     },
     {
       "source": "README.md",

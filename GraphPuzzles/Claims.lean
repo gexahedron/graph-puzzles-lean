@@ -9,6 +9,7 @@ public import GraphPuzzles.Claims.OrientedFiveCycleDoubleCover
 public import GraphPuzzles.HexagonMathClaims
 public import GraphPuzzles.PrimitiveSnark.Claims
 public import GraphPuzzles.RemovableCircuits.Claims
+public import GraphPuzzles.FiveFlowOddness.Claims
 
 @[expose] public section
 
