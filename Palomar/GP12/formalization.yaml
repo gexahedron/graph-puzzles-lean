@@ -20,12 +20,14 @@ classification:
 sources:
   - title: "Graph Puzzles I.2-preview: Berge–Fulkerson covers of cycle permutation graphs"
     authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.10000v1
+    license: CC-BY-4.0
     type: paper
     relationship: formalizes
-    location: "Manuscript dated 28 December 2026, Theorems 1.1 and 1.2"
+    location: "Theorems 1.1 and 1.2"
     note: >-
-      The manuscript credits “Nikolay Ulyanov + AI-Slop”. No public identifier
-      was available when this entry was prepared.
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. The comparison
+      uses the version submitted to Hexagon on 28 December 2026.
   - title: "Blocking and anti-blocking pairs of polyhedra"
     authors: ["Delbert R. Fulkerson"]
     id: https://doi.org/10.1007/BF01584085
@@ -134,9 +136,10 @@ automation:
   notes: >-
     Nikolay Ulyanov directs the project and maintains the formalization.
 review:
-  status: unchecked
+  status: self-assessed
   notes: >-
-    BergeFulkersonPermutation.Audit checks the axiom dependencies of the two
-    results and four supporting declarations. No independent human review of
-    the manuscript or formalization is claimed. Priority and novelty have
-    not been independently established.
+    The project’s submission audit compared Theorems 1.1 and 1.2 with the
+    Lean statements. BergeFulkersonPermutation.Audit checks the axiom
+    dependencies of both results and four supporting declarations.
+    No independent human review of the formalization is claimed.
+    Priority and novelty have not been independently established.
