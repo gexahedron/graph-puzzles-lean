@@ -1,0 +1,25 @@
+$ python3 common.py
+geometries: 214
+choices (geometry,q): 572
+$ python3 second_stars.py
+{'L': 268, 'std': 244, 'M': 60} total 572 sizes R [(11, 7), (12, 66), (13, 111), (14, 90), (15, 48), (16, 6)] starts 1214 pairs (iii) 663
+type J with Sigma without walls: 0 of 16
+$ clang++ -O2 -std=c++17 second_rows.cpp -o second_rows
+$ ./second_rows
+rows 572719104
+(i) equality: choices (star,p,t,eps,X cap R) 1790, with both ends of a wall 214; rows with arms 1790
+(ii) exceptional rows 108265472
+(iv) rows spare>=mu 13449
+(v) m exists 5896, matching 5218
+(vi) c+m=3 973, target start 96, of these p in X 16
+max of 2*value-pi for rec: 4 (1790 rows)
+max of 2*value-pi for rec, exceptional: 0 (685 rows)
+max of 2*value-pi for rec': 2 (5630 rows)
+failures: none
+$ python3 hom_cases.py
+cases {'E1': 407, 'E2': 89, 'E3': 89, 'E4': 89} total 674 excluded 137 {'E1': 86, 'E2': 9, 'E3': 21, 'E4': 21} left 537 movable (non-excluded) {16: 365, 20: 68, 17: 104}
+$ clang++ -O2 -std=c++17 hom_sets.cpp -o hom_sets
+$ ./hom_sets > sets.txt
+cases 537: bound<=5 468, second criterion 69, none 0;  min bound: 0:2 2:56 3:157 4:100 5:153 6:42 7:27
+$ python3 verify_sets.py
+{'bound<=5': 468, 'second': 69} {('E1', 'bound'): 284, ('E1', 'second'): 37, ('E2', 'bound'): 80, ('E3', 'bound'): 68, ('E4', 'second'): 32, ('E4', 'bound'): 36}

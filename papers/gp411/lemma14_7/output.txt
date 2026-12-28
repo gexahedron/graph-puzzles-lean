@@ -1,0 +1,23 @@
+$ python3 stages.py
+labelled patterns 12365 classes 1195
+good 224
+remaining patterns 162
+placed Counter({'K': 1532, 'J': 804, 'I': 785}) geometries 6867 Counter({'K': 5496, 'I': 839, 'J': 532})
+after wall test 1700 Counter({'K': 1190, 'I': 348, 'J': 162})
+$ python3 layouts.py
+assignments 45944 layouts 295493 possible 64559 first failures {'D1': 211367, 'D3': 2737, 'D2': 10604, 'D4': 6226} max vertices 47
+$ clang++ -O2 -std=c++17 direct.cpp -o direct
+$ ./direct > residual.txt
+possible 64559 direct 61372 (first success with omega<=5: 23725) remaining 3187; max isolates 8
+$ python3 table.py
+layouts 3187 geometries 215
+1 8 1 29 38
+2 5 1 11 17
+3 4 2 18 24
+4 8 3 35 46
+5 8 3 19 30
+6 8 3 20 31
+7 7 3 18 28
+sum 48 16 150 214
+OUTSIDE TABLE exception pattern ('K', (('B', 0, 4), ('B', 1, 5), ('B', 2, 4), ('B', 3, 5), ('E', 0, 3), ('E', 1, 2)), (), (('w', False, True), ('r', True, True), ('r', True, True), ('r', True, True), ('hw', True, False), ('r', True, True))) layouts 1
+unordered double links: 202

@@ -1,0 +1,7 @@
+$ python3 words_families.py
+table entries 26
+orbits distinct: yes; words with non-zero score 257
+admissible words 10872 with all k nonzero 27 violations of (i) 0
+families (labelled) 60736
+families up to the exchange group 9233
+admissible 5597 positive total 547 first alternative 502 second only 45 violations 0

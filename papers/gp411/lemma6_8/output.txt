@@ -1,0 +1,11 @@
+$ python3 words.py
+table entries 177 {5: 1, 6: 6, 8: 45, 9: 125}
+5 admissible 30 least sum 2 pattern classes 15 positive 1
+6 admissible 120 least sum 2 pattern classes 60 positive 2
+8 admissible 1386 least sum 2 pattern classes 529 positive 29
+9 admissible 4410 least sum 3 pattern classes 1663 positive 103
+$ python3 patterns.py
+5 positive 1 protected 1 direct not protected 0 both 0 neither 0
+6 positive 2 protected 2 direct not protected 0 both 0 neither 0
+8 positive 29 protected 15 direct not protected 14 both 2 neither 0
+9 positive 103 protected 67 direct not protected 36 both 22 neither 0

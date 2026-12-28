@@ -16,7 +16,8 @@
     "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper",
     "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound",
     "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs",
-    "Graph Puzzles IV.10 — Frank number of non-strong snarks"
+    "Graph Puzzles IV.10 — Frank number of non-strong snarks",
+    "Graph Puzzles IV.11 — Seven finite checks for orientable 2-bisections of snarks of oddness 2 (Python and C++17)"
   ],
   "roots": [
     "GraphPuzzles",
@@ -7851,6 +7852,102 @@
     {
       "source": "papers/gp410/native.py",
       "target": "papers/gp410/native.py"
+    },
+    {
+      "source": "papers/gp411/README.md",
+      "target": "papers/gp411/README.md"
+    },
+    {
+      "source": "papers/gp411/lemma10_6/output.txt",
+      "target": "papers/gp411/lemma10_6/output.txt"
+    },
+    {
+      "source": "papers/gp411/lemma10_6/rows.py",
+      "target": "papers/gp411/lemma10_6/rows.py"
+    },
+    {
+      "source": "papers/gp411/lemma14_7/direct.cpp",
+      "target": "papers/gp411/lemma14_7/direct.cpp"
+    },
+    {
+      "source": "papers/gp411/lemma14_7/layouts.py",
+      "target": "papers/gp411/lemma14_7/layouts.py"
+    },
+    {
+      "source": "papers/gp411/lemma14_7/output.txt",
+      "target": "papers/gp411/lemma14_7/output.txt"
+    },
+    {
+      "source": "papers/gp411/lemma14_7/stages.py",
+      "target": "papers/gp411/lemma14_7/stages.py"
+    },
+    {
+      "source": "papers/gp411/lemma14_7/table.py",
+      "target": "papers/gp411/lemma14_7/table.py"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/common.py",
+      "target": "papers/gp411/lemma15_9_16_2/common.py"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/hom_cases.py",
+      "target": "papers/gp411/lemma15_9_16_2/hom_cases.py"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/hom_sets.cpp",
+      "target": "papers/gp411/lemma15_9_16_2/hom_sets.cpp"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/output.txt",
+      "target": "papers/gp411/lemma15_9_16_2/output.txt"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/second_rows.cpp",
+      "target": "papers/gp411/lemma15_9_16_2/second_rows.cpp"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/second_stars.py",
+      "target": "papers/gp411/lemma15_9_16_2/second_stars.py"
+    },
+    {
+      "source": "papers/gp411/lemma15_9_16_2/verify_sets.py",
+      "target": "papers/gp411/lemma15_9_16_2/verify_sets.py"
+    },
+    {
+      "source": "papers/gp411/lemma6_8/output.txt",
+      "target": "papers/gp411/lemma6_8/output.txt"
+    },
+    {
+      "source": "papers/gp411/lemma6_8/patterns.py",
+      "target": "papers/gp411/lemma6_8/patterns.py"
+    },
+    {
+      "source": "papers/gp411/lemma6_8/weights.txt",
+      "target": "papers/gp411/lemma6_8/weights.txt"
+    },
+    {
+      "source": "papers/gp411/lemma6_8/words.py",
+      "target": "papers/gp411/lemma6_8/words.py"
+    },
+    {
+      "source": "papers/gp411/lemma8_4/output.txt",
+      "target": "papers/gp411/lemma8_4/output.txt"
+    },
+    {
+      "source": "papers/gp411/lemma8_4/weights.txt",
+      "target": "papers/gp411/lemma8_4/weights.txt"
+    },
+    {
+      "source": "papers/gp411/lemma8_4/words_families.py",
+      "target": "papers/gp411/lemma8_4/words_families.py"
+    },
+    {
+      "source": "papers/gp411/section5/output.txt",
+      "target": "papers/gp411/section5/output.txt"
+    },
+    {
+      "source": "papers/gp411/section5/patterns.py",
+      "target": "papers/gp411/section5/patterns.py"
     },
     {
       "source": "papers/gp48/README.md",

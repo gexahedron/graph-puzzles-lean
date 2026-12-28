@@ -48,6 +48,10 @@ The Lean proof takes five finite computations as explicit hypotheses.
 [Programs and replay instructions](papers/gp48/README.md) include their compiled Lean
 evaluation and the independent C++ and Python checks.
 
+[IV.11 · Orientable 2-bisections of snarks of oddness 2](papers/gp411/)
+provides the Python and C++17 programs, instructions and expected counts for all
+seven finite checks. No Lean proof is claimed for this paper.
+
 ## Signed cubic graphs
 
 [V.7 · Signed cubic graphs with flow number 6 and circular flow number close to 4](GraphPuzzles/SignedFlowSix/README.md)

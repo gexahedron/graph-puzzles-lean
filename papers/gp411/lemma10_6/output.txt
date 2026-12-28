@@ -1,0 +1,2 @@
+$ python3 rows.py
+tables 10 rows 344064 equality in (i) 67 {'iii': 482, 'iv': 247, 'vi': 229, 'vii': 17} violations 0 []

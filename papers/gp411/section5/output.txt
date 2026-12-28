@@ -1,0 +1,100 @@
+$ python3 patterns.py
+patterns 21900  distinct 21900
+arrangements Counter({((0, 3), (4, 1, 2, 5)): 6480, ((0, 3), (4, 2, 1, 5)): 4500, ((0, 1, 3), (4, 2, 5)): 3000, ((0, 2, 3), (4, 1, 5)): 3000, ((0, 2, 1, 3), (4, 5)): 3000, ((0, 1, 2, 3), (4, 5)): 1920})
+six properties: 79
+  omitting 1 : 79   alone: 21534
+  omitting 2 : 4294   alone: 2450
+  omitting 3 : 348   alone: 15225
+  omitting 4 : 293   alone: 16472
+  omitting 5 : 124   alone: 20920
+  omitting 6 : 447   alone: 9778
+  set invariant under the symmetry
+test succeeds: 67  fails: 12
+  residual set invariant under the symmetry
+Counter({'R3 one sign': 8, 'R3 both signs': 2, 'R2': 1, 'R1': 1})
+   R2   03:OO 41:A 12:XX 25:A  | nonrim A: -
+   R3 both signs   03:OX 41:A 12:XX 25:A  | nonrim A: 03
+   R3 both signs   03:XO 41:A 12:XX 25:A  | nonrim A: 03
+   R3 one sign   03:OX 41:OX 12:A 25:OX  | nonrim A: 05,43
+   R3 one sign   03:XO 41:XO 12:A 25:XO  | nonrim A: 05,43
+   R1   03:A 41:A 12:A 25:A  | nonrim A: 05,43
+   R3 one sign   01:OX 12:A 23:OX 45:OX  | nonrim A: 05,43
+   R3 one sign   01:XO 12:A 23:XO 45:XO  | nonrim A: 05,43
+   R3 one sign   03:OX 42:OO 21:A 15:XX  | nonrim A: 05,43
+   R3 one sign   03:XO 42:XX 21:A 15:OO  | nonrim A: 05,43
+   R3 one sign   02:OO 21:A 13:XX 45:OX  | nonrim A: 05,43
+   R3 one sign   02:XX 21:A 13:OO 45:XO  | nonrim A: 05,43
+one-sign residuals with nonrim {05,43}: 8
+-- succeeding patterns with a smallest C, a filling (signs of the arms of the rows 0,1,2; centre; walls)
+   03:OO 41:XO 12:A 25:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   03:OO 41:XX 12:A 25:OX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   03:OX 41:OO 12:A 25:XX  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   03:OX 41:A 12:XX 25:XX  | nonrim A: 05,43   C= [2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   03:OX 41:A 12:A 25:XX  | nonrim A: 05,43   C= [1, 2, 4] ((1, -1, -1), 1, 2)  #C: 4
+   03:XO 41:XX 12:XX 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 3
+   03:XO 41:XX 12:A 25:OO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   03:XO 41:XX 12:A 25:A  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 2)  #C: 4
+   03:XX 41:OO 12:A 25:XO  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   03:XX 41:OX 12:XX 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 4
+   03:XX 41:OX 12:A 25:OO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   03:XX 41:OX 12:A 25:A  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 2)  #C: 4
+   03:XX 41:A 12:XX 25:XO  | nonrim A: 05,43   C= [2, 3] ((1, 1, 1), -1, 4)  #C: 4
+   03:XX 41:A 12:XX 25:A  | nonrim A: 05,43   C= [0, 1, 4] ((-1, -1, -1), 1, 2)  #C: 4
+   03:XX 41:A 12:A 25:XO  | nonrim A: 05,43   C= [1, 2, 4] ((1, -1, -1), 1, 2)  #C: 4
+   03:XX 41:A 12:A 25:A  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 2)  #C: 2
+   03:A 41:XO 12:A 25:XX  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 4
+   03:A 41:XX 12:XX 25:A  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 2)  #C: 4
+   03:A 41:XX 12:A 25:OX  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 4
+   03:A 41:XX 12:A 25:A  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 2
+   03:A 41:A 12:XX 25:XX  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 4)  #C: 4
+   03:A 41:A 12:XX 25:A  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 2)  #C: 2
+   03:A 41:A 12:A 25:XX  | nonrim A: 05,43   C= [0, 3, 5] ((-1, 1, 1), -1, 2)  #C: 2
+   01:XX 13:XO 42:XX 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 3
+   01:XX 13:XO 42:B 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 5
+   01:XX 13:XX 42:OX 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 4
+   01:XX 13:B 42:OX 25:A  | nonrim A: 05,43   C= [0, 1] ((-1, -1, -1), 1, 4)  #C: 5
+   01:OO 12:A 23:XO 45:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   01:OO 12:A 23:XX 45:OX  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   01:OX 12:A 23:OO 45:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   01:XO 12:A 23:XX 45:OO  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   01:XX 12:A 23:OO 45:XO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   01:XX 12:A 23:OX 45:OO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   03:OO 42:XO 21:A 15:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   03:OO 42:XO 21:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 5
+   03:OO 42:XX 21:A 15:OX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   03:OO 42:B 21:XX 15:B  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 4)  #C: 11
+   03:OO 42:B 21:A 15:OX  | nonrim A: 05,43   C= [2, 4] ((-1, -1, -1), 1, 2)  #C: 5
+   03:OO 42:B 21:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 7
+   03:OO 42:B 21:E 15:B  | nonrim A: 05,43   C= [0, 3, 4, 5] ((-1, 1, 1), -1, 6)  #C: 1
+   03:OX 42:OO 21:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 2
+   03:OX 42:OX 21:A 15:OX  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   03:XO 42:XO 21:A 15:XO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   03:XO 42:B 21:A 15:OO  | nonrim A: 05,43   C= [2, 4] ((-1, -1, -1), 1, 2)  #C: 2
+   03:XX 42:OO 21:A 15:XO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   03:XX 42:OX 21:A 15:OO  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   03:A 42:XO 21:A 15:XX  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 4
+   03:A 42:XO 21:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 7
+   03:A 42:XX 21:A 15:OX  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 4
+   03:A 42:B 21:XX 15:B  | nonrim A: 05,43   C= [0, 2, 5] ((-1, -1, 1), 1, 4)  #C: 9
+   03:A 42:B 21:A 15:OX  | nonrim A: 05,43   C= [2, 4] ((-1, -1, -1), 1, 2)  #C: 7
+   03:A 42:B 21:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 9
+   03:A 42:B 21:E 15:B  | nonrim A: 05,43   C= [0, 3, 4] ((-1, 1, -1), 1, 2)  #C: 3
+   02:OX 23:XX 41:A 15:XX  | nonrim A: 05,43   C= [2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   02:OX 23:XX 41:A 15:B  | nonrim A: 05,43   C= [1, 5] ((1, 1, 1), -1, 2)  #C: 5
+   02:XX 23:XX 41:A 15:XO  | nonrim A: 05,43   C= [2, 3] ((1, 1, 1), -1, 4)  #C: 4
+   02:B 23:XX 41:A 15:XO  | nonrim A: 05,43   C= [2, 3] ((1, 1, 1), -1, 4)  #C: 5
+   02:OO 21:A 13:XO 45:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   02:OO 21:A 13:B 45:OX  | nonrim A: 05,43   C= [1, 3] ((1, 1, 1), -1, 2)  #C: 2
+   02:OX 21:A 13:OO 45:XX  | nonrim A: 05,43   C= [0, 4, 5] ((-1, -1, -1), 1, 4)  #C: 3
+   02:OX 21:A 13:OX 45:OX  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   02:XO 21:A 13:XO 45:XO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   02:XO 21:A 13:XX 45:OO  | nonrim A: 05,43   C= [0, 1, 2] ((-1, -1, -1), 1, 4)  #C: 3
+   02:XO 21:A 13:B 45:OO  | nonrim A: 05,43   C= [1, 3] ((1, 1, 1), -1, 2)  #C: 5
+   02:XX 21:A 13:OX 45:OO  | nonrim A: 05,43   C= [1, 2, 3] ((1, 1, 1), -1, 4)  #C: 3
+   02:B 21:A 13:OO 45:XO  | nonrim A: 05,43   C= [0, 2] ((-1, -1, -1), 1, 2)  #C: 2
+   02:B 21:A 13:OX 45:OO  | nonrim A: 05,43   C= [0, 2] ((-1, -1, -1), 1, 2)  #C: 5
+-- number of succeeding patterns when one condition is dropped
+  without T1 67
+  without T2 69
+  without T3 67
+  without T5 67
