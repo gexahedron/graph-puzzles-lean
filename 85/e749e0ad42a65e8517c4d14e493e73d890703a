@@ -1,0 +1,69 @@
+README.md
+  s_f6562450adbfb0::t_c83ca4d928f04d 51-54
+papers/gp411/README.md
+  s_f6562450adbfb0::t_19ab76b48856d9 1-111
+papers/gp411/lemma10_6/output.txt
+  s_f6562450adbfb0::t_4917d41959cca8 1-2
+papers/gp411/lemma10_6/rows.py
+  s_f6562450adbfb0::t_28fd9a9b3afd73 1-109
+papers/gp411/lemma14_7/direct.cpp
+  s_f6562450adbfb0::t_c10d1c89b779d2 1-63
+papers/gp411/lemma14_7/layouts.py
+  s_f6562450adbfb0::t_dde766b35b09ec 1-189
+papers/gp411/lemma14_7/output.txt
+  s_f6562450adbfb0::t_af97cc9de59922 1-23
+papers/gp411/lemma14_7/stages.py
+  s_f6562450adbfb0::t_3fe794b27d6351 1-215
+papers/gp411/lemma14_7/table.py
+  s_f6562450adbfb0::t_bd1bad96cc47d3 1-38
+papers/gp411/lemma15_9_16_2/common.py
+  s_f6562450adbfb0::t_2efc0b91c1a0e7 1-49
+papers/gp411/lemma15_9_16_2/hom_cases.py
+  s_f6562450adbfb0::t_a9a9294326cff8 1-92
+papers/gp411/lemma15_9_16_2/hom_sets.cpp
+  s_f6562450adbfb0::t_1e988e1219e345 1-46
+papers/gp411/lemma15_9_16_2/output.txt
+  s_f6562450adbfb0::t_947d18692a8b25 1-25
+papers/gp411/lemma15_9_16_2/second_rows.cpp
+  s_f6562450adbfb0::t_e089ce4797a3c6 1-59
+papers/gp411/lemma15_9_16_2/second_stars.py
+  s_f6562450adbfb0::t_760f414a7cbc90 1-125
+papers/gp411/lemma15_9_16_2/verify_sets.py
+  s_f6562450adbfb0::t_bc1c782fdc8d5e 1-57
+papers/gp411/lemma6_8/output.txt
+  s_f6562450adbfb0::t_ee3ecd7a02b1ff 1-11
+papers/gp411/lemma6_8/patterns.py
+  s_f6562450adbfb0::t_659ddd041cedea 1-188
+papers/gp411/lemma6_8/weights.txt
+  s_f6562450adbfb0::t_36c6fb834b3bad 1-177
+papers/gp411/lemma6_8/words.py
+  s_f6562450adbfb0::t_fc33e1343ef748 1-80
+papers/gp411/lemma8_4/output.txt
+  s_f6562450adbfb0::t_eec0e3119be821 1-7
+papers/gp411/lemma8_4/weights.txt
+  s_f6562450adbfb0::t_d57933b61dae72 1-26
+papers/gp411/lemma8_4/words_families.py
+  s_f6562450adbfb0::t_693e56b150e1db 1-130
+papers/gp411/section5/output.txt
+  s_f6562450adbfb0::t_cc805525701fb9 1-100
+papers/gp411/section5/patterns.py
+  s_f6562450adbfb0::t_193eb9dd227de6 1-172
+publication/public-manifest.json
+  s_f6562450adbfb0::t_39bb98dfb6c2e3 19-20,7856-7951
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "85e749e0ad42a65e8517c4d14e493e73d890703a",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
