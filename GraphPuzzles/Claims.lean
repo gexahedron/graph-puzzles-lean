@@ -13,6 +13,7 @@ public import GraphPuzzles.FiveFlowOddness.Claims
 public import GraphPuzzles.BergeFulkersonPermutation.Claims
 public import GraphPuzzles.PfaffianPermutation.Claims
 public import GraphPuzzles.SignedFlowSix.Claims
+public import GraphPuzzles.FrankPermutation.Claims
 
 @[expose] public section
 

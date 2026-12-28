@@ -12,6 +12,7 @@ public import GraphPuzzles.FiveFlowOddness.Audit
 public import GraphPuzzles.BergeFulkersonPermutation.Audit
 public import GraphPuzzles.PfaffianPermutation.Audit
 public import GraphPuzzles.SignedFlowSix.Audit
+public import GraphPuzzles.FrankPermutation.Audit
 
 @[expose] public section
 

@@ -14,11 +14,14 @@
     "Graph Puzzles I.2 — Berge–Fulkerson covers of cycle permutation graphs and the spoke patterns of two matchings on a chosen odd rim",
     "Self-contained Palomar statements and proof adapters for each selected paper.",
     "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper",
-    "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound"
+    "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound",
+    "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs"
   ],
   "roots": [
     "GraphPuzzles",
-    "GraphPuzzles.Audit"
+    "GraphPuzzles.Audit",
+    "GraphPuzzles.FrankPermutation.FrankSanity",
+    "GraphPuzzles.FrankPermutation.MatchingSanity"
   ],
   "modules": [
     "GraphPuzzles",
@@ -711,6 +714,117 @@
     "GraphPuzzles.FourColour.Claims",
     "GraphPuzzles.FourColour.Statement",
     "GraphPuzzles.FourColour.Tait",
+    "GraphPuzzles.Frank.Defs",
+    "GraphPuzzles.FrankPermutation.Audit",
+    "GraphPuzzles.FrankPermutation.BalanceCount",
+    "GraphPuzzles.FrankPermutation.BalanceMain",
+    "GraphPuzzles.FrankPermutation.ChargeMain",
+    "GraphPuzzles.FrankPermutation.Claims",
+    "GraphPuzzles.FrankPermutation.EasyMain",
+    "GraphPuzzles.FrankPermutation.EasyPetersen",
+    "GraphPuzzles.FrankPermutation.FAddBasic",
+    "GraphPuzzles.FrankPermutation.FAddMain",
+    "GraphPuzzles.FrankPermutation.FAssembleMain",
+    "GraphPuzzles.FrankPermutation.FBridgeBasic",
+    "GraphPuzzles.FrankPermutation.FBridgeMain",
+    "GraphPuzzles.FrankPermutation.FColourDirection",
+    "GraphPuzzles.FrankPermutation.FColourMain",
+    "GraphPuzzles.FrankPermutation.FCutsForest",
+    "GraphPuzzles.FrankPermutation.FCutsMain",
+    "GraphPuzzles.FrankPermutation.FCutsRim",
+    "GraphPuzzles.FrankPermutation.FEndMain",
+    "GraphPuzzles.FrankPermutation.FFlowMain",
+    "GraphPuzzles.FrankPermutation.FMarksBasic",
+    "GraphPuzzles.FrankPermutation.FMarksLocal",
+    "GraphPuzzles.FrankPermutation.FMarksMain",
+    "GraphPuzzles.FrankPermutation.FMarksStar",
+    "GraphPuzzles.FrankPermutation.FMoveBasic",
+    "GraphPuzzles.FrankPermutation.FMoveMain",
+    "GraphPuzzles.FrankPermutation.FMoveMark",
+    "GraphPuzzles.FrankPermutation.FMoveRoot",
+    "GraphPuzzles.FrankPermutation.FOrientMain",
+    "GraphPuzzles.FrankPermutation.FShiftBasic",
+    "GraphPuzzles.FrankPermutation.FShiftMain",
+    "GraphPuzzles.FrankPermutation.FStepAMain",
+    "GraphPuzzles.FrankPermutation.FStepBCase",
+    "GraphPuzzles.FrankPermutation.FStepBCut",
+    "GraphPuzzles.FrankPermutation.FStepBLocal",
+    "GraphPuzzles.FrankPermutation.FStepBMain",
+    "GraphPuzzles.FrankPermutation.FStepBRim",
+    "GraphPuzzles.FrankPermutation.FStepBStep",
+    "GraphPuzzles.FrankPermutation.FTurnBasic",
+    "GraphPuzzles.FrankPermutation.FTurnMain",
+    "GraphPuzzles.FrankPermutation.FrankSanity",
+    "GraphPuzzles.FrankPermutation.FrankStatements",
+    "GraphPuzzles.FrankPermutation.FrankStatementsBridge",
+    "GraphPuzzles.FrankPermutation.FrankStatementsJoint",
+    "GraphPuzzles.FrankPermutation.FrankStatementsRoot",
+    "GraphPuzzles.FrankPermutation.GlobalMain",
+    "GraphPuzzles.FrankPermutation.GridLift",
+    "GraphPuzzles.FrankPermutation.GridMain",
+    "GraphPuzzles.FrankPermutation.InjectBasic",
+    "GraphPuzzles.FrankPermutation.InjectMain",
+    "GraphPuzzles.FrankPermutation.JApartBasic",
+    "GraphPuzzles.FrankPermutation.JApartMain",
+    "GraphPuzzles.FrankPermutation.JBlockBasic",
+    "GraphPuzzles.FrankPermutation.JBlockCuts",
+    "GraphPuzzles.FrankPermutation.JBlockMain",
+    "GraphPuzzles.FrankPermutation.JBlockNormal",
+    "GraphPuzzles.FrankPermutation.JBlockSplit",
+    "GraphPuzzles.FrankPermutation.JCommonCert",
+    "GraphPuzzles.FrankPermutation.JCommonMain",
+    "GraphPuzzles.FrankPermutation.JEndMain",
+    "GraphPuzzles.FrankPermutation.JExtendMain",
+    "GraphPuzzles.FrankPermutation.JLocalBasic",
+    "GraphPuzzles.FrankPermutation.JLocalMain",
+    "GraphPuzzles.FrankPermutation.JPairBlock",
+    "GraphPuzzles.FrankPermutation.JPairColour",
+    "GraphPuzzles.FrankPermutation.JPairDir",
+    "GraphPuzzles.FrankPermutation.JPairGlue",
+    "GraphPuzzles.FrankPermutation.JPairLocal",
+    "GraphPuzzles.FrankPermutation.JPairMain",
+    "GraphPuzzles.FrankPermutation.JPairOrbit",
+    "GraphPuzzles.FrankPermutation.JPairPath",
+    "GraphPuzzles.FrankPermutation.JPairSigns",
+    "GraphPuzzles.FrankPermutation.JThetaInterval",
+    "GraphPuzzles.FrankPermutation.JThetaMain",
+    "GraphPuzzles.FrankPermutation.JThetaPaths",
+    "GraphPuzzles.FrankPermutation.ListsMain",
+    "GraphPuzzles.FrankPermutation.LocalBasic",
+    "GraphPuzzles.FrankPermutation.LocalMain",
+    "GraphPuzzles.FrankPermutation.Main",
+    "GraphPuzzles.FrankPermutation.MatchingAssembleMain",
+    "GraphPuzzles.FrankPermutation.MatchingSanity",
+    "GraphPuzzles.FrankPermutation.MatchingStatements",
+    "GraphPuzzles.FrankPermutation.MatchingStatementsGrid",
+    "GraphPuzzles.FrankPermutation.MatchingStatementsPath",
+    "GraphPuzzles.FrankPermutation.ModelStatements",
+    "GraphPuzzles.FrankPermutation.OddnessMain",
+    "GraphPuzzles.FrankPermutation.PathInitBasic",
+    "GraphPuzzles.FrankPermutation.PathInitMain",
+    "GraphPuzzles.FrankPermutation.PathStopHorizontal",
+    "GraphPuzzles.FrankPermutation.PathStopLists",
+    "GraphPuzzles.FrankPermutation.PathStopMain",
+    "GraphPuzzles.FrankPermutation.PathStopRow",
+    "GraphPuzzles.FrankPermutation.PathStopVertical",
+    "GraphPuzzles.FrankPermutation.RuleArcs",
+    "GraphPuzzles.FrankPermutation.RuleMain",
+    "GraphPuzzles.FrankPermutation.SecondMain",
+    "GraphPuzzles.FrankPermutation.SignsFixBasic",
+    "GraphPuzzles.FrankPermutation.SignsFixMain",
+    "GraphPuzzles.FrankPermutation.SignsLoopCharge",
+    "GraphPuzzles.FrankPermutation.SignsLoopLink",
+    "GraphPuzzles.FrankPermutation.SignsLoopList",
+    "GraphPuzzles.FrankPermutation.SignsLoopMain",
+    "GraphPuzzles.FrankPermutation.SignsLoopPath",
+    "GraphPuzzles.FrankPermutation.SignsLoopPrefix",
+    "GraphPuzzles.FrankPermutation.Statements",
+    "GraphPuzzles.FrankPermutation.ThreeCyc",
+    "GraphPuzzles.FrankPermutation.ThreeMain",
+    "GraphPuzzles.FrankPermutation.TurnMain",
+    "GraphPuzzles.FrankPermutation.UniformMain",
+    "GraphPuzzles.FrankPermutation.UniformRule",
+    "GraphPuzzles.FrankPermutation.WindowMain",
     "GraphPuzzles.GoldenIdentity.Audit",
     "GraphPuzzles.GoldenIdentity.Basic",
     "GraphPuzzles.GoldenIdentity.Bridge",
@@ -4091,6 +4205,454 @@
     {
       "source": "GraphPuzzles/FourColour/Tait.lean",
       "target": "GraphPuzzles/FourColour/Tait.lean"
+    },
+    {
+      "source": "GraphPuzzles/Frank/Defs.lean",
+      "target": "GraphPuzzles/Frank/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/Audit.lean",
+      "target": "GraphPuzzles/FrankPermutation/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/BalanceCount.lean",
+      "target": "GraphPuzzles/FrankPermutation/BalanceCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/BalanceMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/BalanceMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/ChargeMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/ChargeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/Claims.lean",
+      "target": "GraphPuzzles/FrankPermutation/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/EasyMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/EasyMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/EasyPetersen.lean",
+      "target": "GraphPuzzles/FrankPermutation/EasyPetersen.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FAddBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FAddBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FAddMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FAddMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FAssembleMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FAssembleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FBridgeBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FBridgeBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FBridgeMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FBridgeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FColourDirection.lean",
+      "target": "GraphPuzzles/FrankPermutation/FColourDirection.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FColourMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FColourMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FCutsForest.lean",
+      "target": "GraphPuzzles/FrankPermutation/FCutsForest.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FCutsMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FCutsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FCutsRim.lean",
+      "target": "GraphPuzzles/FrankPermutation/FCutsRim.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FEndMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FEndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FFlowMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FFlowMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMarksBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMarksBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMarksLocal.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMarksLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMarksMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMarksMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMarksStar.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMarksStar.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMoveBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMoveBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMoveMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMoveMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMoveMark.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMoveMark.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FMoveRoot.lean",
+      "target": "GraphPuzzles/FrankPermutation/FMoveRoot.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FOrientMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FOrientMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FShiftBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FShiftBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FShiftMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FShiftMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepAMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBCase.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBCase.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBCut.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBLocal.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBRim.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBRim.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FStepBStep.lean",
+      "target": "GraphPuzzles/FrankPermutation/FStepBStep.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FTurnBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/FTurnBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FTurnMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/FTurnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FrankSanity.lean",
+      "target": "GraphPuzzles/FrankPermutation/FrankSanity.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FrankStatements.lean",
+      "target": "GraphPuzzles/FrankPermutation/FrankStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FrankStatementsBridge.lean",
+      "target": "GraphPuzzles/FrankPermutation/FrankStatementsBridge.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FrankStatementsJoint.lean",
+      "target": "GraphPuzzles/FrankPermutation/FrankStatementsJoint.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/FrankStatementsRoot.lean",
+      "target": "GraphPuzzles/FrankPermutation/FrankStatementsRoot.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/GlobalMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/GlobalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/GridLift.lean",
+      "target": "GraphPuzzles/FrankPermutation/GridLift.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/GridMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/GridMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/InjectBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/InjectBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/InjectMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/InjectMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JApartBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/JApartBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JApartMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JApartMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JBlockBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/JBlockBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JBlockCuts.lean",
+      "target": "GraphPuzzles/FrankPermutation/JBlockCuts.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JBlockMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JBlockMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JBlockNormal.lean",
+      "target": "GraphPuzzles/FrankPermutation/JBlockNormal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JBlockSplit.lean",
+      "target": "GraphPuzzles/FrankPermutation/JBlockSplit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JCommonCert.lean",
+      "target": "GraphPuzzles/FrankPermutation/JCommonCert.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JCommonMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JCommonMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JEndMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JEndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JExtendMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JExtendMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JLocalBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/JLocalBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JLocalMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JLocalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairBlock.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairBlock.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairColour.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairColour.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairDir.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairDir.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairGlue.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairGlue.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairLocal.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairLocal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairOrbit.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairOrbit.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairPath.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JPairSigns.lean",
+      "target": "GraphPuzzles/FrankPermutation/JPairSigns.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JThetaInterval.lean",
+      "target": "GraphPuzzles/FrankPermutation/JThetaInterval.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JThetaMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/JThetaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/JThetaPaths.lean",
+      "target": "GraphPuzzles/FrankPermutation/JThetaPaths.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/ListsMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/ListsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/LocalBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/LocalBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/LocalMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/LocalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/Main.lean",
+      "target": "GraphPuzzles/FrankPermutation/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/MatchingAssembleMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/MatchingAssembleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/MatchingSanity.lean",
+      "target": "GraphPuzzles/FrankPermutation/MatchingSanity.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/MatchingStatements.lean",
+      "target": "GraphPuzzles/FrankPermutation/MatchingStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/MatchingStatementsGrid.lean",
+      "target": "GraphPuzzles/FrankPermutation/MatchingStatementsGrid.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/MatchingStatementsPath.lean",
+      "target": "GraphPuzzles/FrankPermutation/MatchingStatementsPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/ModelStatements.lean",
+      "target": "GraphPuzzles/FrankPermutation/ModelStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/OddnessMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/OddnessMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathInitBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathInitBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathInitMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathInitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathStopHorizontal.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathStopHorizontal.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathStopLists.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathStopLists.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathStopMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathStopMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathStopRow.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathStopRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/PathStopVertical.lean",
+      "target": "GraphPuzzles/FrankPermutation/PathStopVertical.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/README.md",
+      "target": "GraphPuzzles/FrankPermutation/README.md"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/RuleArcs.lean",
+      "target": "GraphPuzzles/FrankPermutation/RuleArcs.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/RuleMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/RuleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SecondMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/SecondMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsFixBasic.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsFixBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsFixMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsFixMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopCharge.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopCharge.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopLink.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopLink.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopList.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopList.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopPath.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/SignsLoopPrefix.lean",
+      "target": "GraphPuzzles/FrankPermutation/SignsLoopPrefix.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/Statements.lean",
+      "target": "GraphPuzzles/FrankPermutation/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/ThreeCyc.lean",
+      "target": "GraphPuzzles/FrankPermutation/ThreeCyc.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/ThreeMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/ThreeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/TurnMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/TurnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/UniformMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/UniformMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/UniformRule.lean",
+      "target": "GraphPuzzles/FrankPermutation/UniformRule.lean"
+    },
+    {
+      "source": "GraphPuzzles/FrankPermutation/WindowMain.lean",
+      "target": "GraphPuzzles/FrankPermutation/WindowMain.lean"
     },
     {
       "source": "GraphPuzzles/GoldenIdentity/Audit.lean",

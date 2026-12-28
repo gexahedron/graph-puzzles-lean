@@ -20,6 +20,7 @@ the source layout, and how to build and check the proofs.
 | Nowhere-zero 5-flows on bridgeless cubic graphs of weak oddness at most four | [GraphPuzzles.FiveFlowOddness.Claims](FiveFlowOddness/Claims.lean) |
 | Pfaffian cycle permutation graphs are 3-edge-colourable, given five Boolean checks | [GraphPuzzles.PfaffianPermutation.Claims](PfaffianPermutation/Claims.lean) |
 | Signed cubic graphs with flow number 6 and circular flow number approaching 4 | [GraphPuzzles.SignedFlowSix.Claims](SignedFlowSix/Claims.lean) |
+| Frank number and bipartizing matchings of cycle permutation graphs | [GraphPuzzles.FrankPermutation.Claims](FrankPermutation/Claims.lean) |
 
 The [paper index](../README.md) links the individual statements and solutions.
 

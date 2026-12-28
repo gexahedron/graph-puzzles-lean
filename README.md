@@ -29,6 +29,12 @@ For V.4 the lower golden inequality and its planar equality criterion are uncond
 The implication from non-three-edge-colourability to strictness takes the four-colour
 theorem as an explicit hypothesis.
 
+## Frank number
+
+[IV.9 · Frank number and bipartizing matchings of cycle permutation graphs](GraphPuzzles/FrankPermutation/README.md)
+proves the Frank number and matching results and their joint version for permutation
+snarks. The linear running times are proved in the paper only.
+
 ## Computer-assisted results
 
 [IV.8 · Pfaffian orientations of cycle permutation graphs](GraphPuzzles/PfaffianPermutation/README.md)
