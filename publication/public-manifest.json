@@ -12,7 +12,8 @@
     "Graph Puzzles IV.7 — removable circuits in cycle permutation graphs and the classification of minimal contra pairs",
     "Graph Puzzles V.6 — nowhere-zero 5-flows on bridgeless cubic graphs of weak oddness at most four",
     "Graph Puzzles I.2 — Berge–Fulkerson covers of cycle permutation graphs and the spoke patterns of two matchings on a chosen odd rim",
-    "Self-contained Palomar statements and proof adapters for each selected paper."
+    "Self-contained Palomar statements and proof adapters for each selected paper.",
+    "Graph Puzzles IV.8 — Pfaffian orientations of cycle permutation graphs, with five explicit computation results, their compiled evaluation and the checks for the paper"
   ],
   "roots": [
     "GraphPuzzles",
@@ -834,6 +835,119 @@
     "GraphPuzzles.Petersen.PetersenOneExpansionMatching",
     "GraphPuzzles.Petersen.PetersenTwoExpansionMatching",
     "GraphPuzzles.Petersen.PetersenTwoRestoredFibers",
+    "GraphPuzzles.PfaffianPermutation.AssembleMain",
+    "GraphPuzzles.PfaffianPermutation.Audit",
+    "GraphPuzzles.PfaffianPermutation.BasicAgree",
+    "GraphPuzzles.PfaffianPermutation.BasicMain",
+    "GraphPuzzles.PfaffianPermutation.BasicMatch",
+    "GraphPuzzles.PfaffianPermutation.BridgeMain",
+    "GraphPuzzles.PfaffianPermutation.CircuitMain",
+    "GraphPuzzles.PfaffianPermutation.CircuitRow",
+    "GraphPuzzles.PfaffianPermutation.CircuitWalk",
+    "GraphPuzzles.PfaffianPermutation.Claims",
+    "GraphPuzzles.PfaffianPermutation.CutsExchange",
+    "GraphPuzzles.PfaffianPermutation.CutsFrame",
+    "GraphPuzzles.PfaffianPermutation.CutsMain",
+    "GraphPuzzles.PfaffianPermutation.CutsRow",
+    "GraphPuzzles.PfaffianPermutation.CutsTables",
+    "GraphPuzzles.PfaffianPermutation.CutsWord",
+    "GraphPuzzles.PfaffianPermutation.Defs",
+    "GraphPuzzles.PfaffianPermutation.EasyMain",
+    "GraphPuzzles.PfaffianPermutation.Examples",
+    "GraphPuzzles.PfaffianPermutation.FifteenBasic",
+    "GraphPuzzles.PfaffianPermutation.FifteenCore",
+    "GraphPuzzles.PfaffianPermutation.FifteenMain",
+    "GraphPuzzles.PfaffianPermutation.Final",
+    "GraphPuzzles.PfaffianPermutation.KotzigBasic",
+    "GraphPuzzles.PfaffianPermutation.KotzigCut",
+    "GraphPuzzles.PfaffianPermutation.KotzigMain",
+    "GraphPuzzles.PfaffianPermutation.Main",
+    "GraphPuzzles.PfaffianPermutation.MissingMain",
+    "GraphPuzzles.PfaffianPermutation.MissingRow",
+    "GraphPuzzles.PfaffianPermutation.RecCopyMain",
+    "GraphPuzzles.PfaffianPermutation.RecCopyRow",
+    "GraphPuzzles.PfaffianPermutation.RecLenLex",
+    "GraphPuzzles.PfaffianPermutation.RecLenMain",
+    "GraphPuzzles.PfaffianPermutation.RecLenRow",
+    "GraphPuzzles.PfaffianPermutation.RecMain",
+    "GraphPuzzles.PfaffianPermutation.RecRoundMain",
+    "GraphPuzzles.PfaffianPermutation.RecSpecMain",
+    "GraphPuzzles.PfaffianPermutation.RecStateMain",
+    "GraphPuzzles.PfaffianPermutation.RecStatements",
+    "GraphPuzzles.PfaffianPermutation.RecTripleList",
+    "GraphPuzzles.PfaffianPermutation.RecTripleMain",
+    "GraphPuzzles.PfaffianPermutation.ReductionMain",
+    "GraphPuzzles.PfaffianPermutation.RestrictMain",
+    "GraphPuzzles.PfaffianPermutation.SCandGraph",
+    "GraphPuzzles.PfaffianPermutation.SCandList",
+    "GraphPuzzles.PfaffianPermutation.SCandMain",
+    "GraphPuzzles.PfaffianPermutation.SChildrenDeduce",
+    "GraphPuzzles.PfaffianPermutation.SChildrenExample",
+    "GraphPuzzles.PfaffianPermutation.SChildrenMain",
+    "GraphPuzzles.PfaffianPermutation.SChildrenPlace",
+    "GraphPuzzles.PfaffianPermutation.SChildrenRow",
+    "GraphPuzzles.PfaffianPermutation.SChildrenSplit",
+    "GraphPuzzles.PfaffianPermutation.SCoverMain",
+    "GraphPuzzles.PfaffianPermutation.SCoverPattern",
+    "GraphPuzzles.PfaffianPermutation.SCoverView",
+    "GraphPuzzles.PfaffianPermutation.SEndsComplete",
+    "GraphPuzzles.PfaffianPermutation.SEndsInit",
+    "GraphPuzzles.PfaffianPermutation.SEndsMain",
+    "GraphPuzzles.PfaffianPermutation.SEndsVector",
+    "GraphPuzzles.PfaffianPermutation.SPointsMain",
+    "GraphPuzzles.PfaffianPermutation.SPointsRow",
+    "GraphPuzzles.PfaffianPermutation.STestsMain",
+    "GraphPuzzles.PfaffianPermutation.STestsRow",
+    "GraphPuzzles.PfaffianPermutation.SUniqueMain",
+    "GraphPuzzles.PfaffianPermutation.SearchMain",
+    "GraphPuzzles.PfaffianPermutation.SearchSpec",
+    "GraphPuzzles.PfaffianPermutation.SearchStatements",
+    "GraphPuzzles.PfaffianPermutation.SignMain",
+    "GraphPuzzles.PfaffianPermutation.SignModel",
+    "GraphPuzzles.PfaffianPermutation.SignPairs",
+    "GraphPuzzles.PfaffianPermutation.SignRows",
+    "GraphPuzzles.PfaffianPermutation.SmallMain",
+    "GraphPuzzles.PfaffianPermutation.SquareCount",
+    "GraphPuzzles.PfaffianPermutation.SquareMain",
+    "GraphPuzzles.PfaffianPermutation.Statements",
+    "GraphPuzzles.PfaffianPermutation.StatementsCircuit",
+    "GraphPuzzles.PfaffianPermutation.StatementsGap",
+    "GraphPuzzles.PfaffianPermutation.StatementsKotzig",
+    "GraphPuzzles.PfaffianPermutation.StatementsTri",
+    "GraphPuzzles.PfaffianPermutation.TriAssembleMain",
+    "GraphPuzzles.PfaffianPermutation.TriFiveMain",
+    "GraphPuzzles.PfaffianPermutation.TriFivePlace",
+    "GraphPuzzles.PfaffianPermutation.TriFiveRow",
+    "GraphPuzzles.PfaffianPermutation.TriFiveSearch",
+    "GraphPuzzles.PfaffianPermutation.TriFiveSound",
+    "GraphPuzzles.PfaffianPermutation.TriFiveStatements",
+    "GraphPuzzles.PfaffianPermutation.TriIndepMain",
+    "GraphPuzzles.PfaffianPermutation.TriIndepSet",
+    "GraphPuzzles.PfaffianPermutation.TriIndepWalk",
+    "GraphPuzzles.PfaffianPermutation.TriLongMain",
+    "GraphPuzzles.PfaffianPermutation.TriMain",
+    "GraphPuzzles.PfaffianPermutation.TriOrdersMain",
+    "GraphPuzzles.PfaffianPermutation.TriOrdersSearch",
+    "GraphPuzzles.PfaffianPermutation.TriSevenBasic",
+    "GraphPuzzles.PfaffianPermutation.TriSevenMain",
+    "GraphPuzzles.PfaffianPermutation.VariantMain",
+    "GraphPuzzles.PfaffianPermutation.WinExtList",
+    "GraphPuzzles.PfaffianPermutation.WinExtMain",
+    "GraphPuzzles.PfaffianPermutation.WinGraphClasses",
+    "GraphPuzzles.PfaffianPermutation.WinGraphColour",
+    "GraphPuzzles.PfaffianPermutation.WinGraphMain",
+    "GraphPuzzles.PfaffianPermutation.WinMain",
+    "GraphPuzzles.PfaffianPermutation.WinReadMain",
+    "GraphPuzzles.PfaffianPermutation.WinReadRow",
+    "GraphPuzzles.PfaffianPermutation.WinRowsMain",
+    "GraphPuzzles.PfaffianPermutation.WinSpecBase",
+    "GraphPuzzles.PfaffianPermutation.WinSpecEasy",
+    "GraphPuzzles.PfaffianPermutation.WinSpecLength",
+    "GraphPuzzles.PfaffianPermutation.WinSpecRecords",
+    "GraphPuzzles.PfaffianPermutation.WinStatements",
+    "GraphPuzzles.PfaffianPermutation.WinSuppMain",
+    "GraphPuzzles.PfaffianPermutation.WinSuppRow",
+    "GraphPuzzles.PfaffianPermutation.WinSuppSign",
     "GraphPuzzles.Planarity.Alternation",
     "GraphPuzzles.Planarity.Arrange",
     "GraphPuzzles.Planarity.Audit",
@@ -4454,6 +4568,462 @@
       "target": "GraphPuzzles/Petersen/PetersenTwoRestoredFibers.lean"
     },
     {
+      "source": "GraphPuzzles/PfaffianPermutation/AssembleMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/AssembleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Audit.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/BasicAgree.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/BasicAgree.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/BasicMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/BasicMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/BasicMatch.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/BasicMatch.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/BridgeMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/BridgeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CircuitMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CircuitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CircuitRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CircuitRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CircuitWalk.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CircuitWalk.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Claims.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsExchange.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsExchange.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsFrame.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsFrame.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsTables.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsTables.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/CutsWord.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/CutsWord.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Defs.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/EasyMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/EasyMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Examples.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Examples.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/FifteenBasic.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/FifteenBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/FifteenCore.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/FifteenCore.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/FifteenMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/FifteenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Final.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Final.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/KotzigBasic.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/KotzigBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/KotzigCut.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/KotzigCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/KotzigMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/KotzigMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Main.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/MissingMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/MissingMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/MissingRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/MissingRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/README.md",
+      "target": "GraphPuzzles/PfaffianPermutation/README.md"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecCopyMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecCopyMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecCopyRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecCopyRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecLenLex.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecLenLex.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecLenMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecLenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecLenRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecLenRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecRoundMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecRoundMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecSpecMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecSpecMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecStateMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecStateMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecStatements.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecTripleList.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecTripleList.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RecTripleMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RecTripleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/ReductionMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/ReductionMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/RestrictMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/RestrictMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCandGraph.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCandGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCandList.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCandList.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCandMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCandMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenDeduce.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenDeduce.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenExample.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenExample.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenPlace.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenPlace.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SChildrenSplit.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SChildrenSplit.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCoverMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCoverMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCoverPattern.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCoverPattern.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SCoverView.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SCoverView.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SEndsComplete.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SEndsComplete.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SEndsInit.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SEndsInit.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SEndsMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SEndsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SEndsVector.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SEndsVector.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SPointsMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SPointsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SPointsRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SPointsRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/STestsMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/STestsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/STestsRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/STestsRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SUniqueMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SUniqueMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SearchMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SearchMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SearchSpec.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SearchSpec.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SearchStatements.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SearchStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SignMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SignMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SignModel.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SignModel.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SignPairs.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SignPairs.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SignRows.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SignRows.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SmallMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SmallMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SquareCount.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SquareCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/SquareMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/SquareMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/Statements.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/StatementsCircuit.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/StatementsCircuit.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/StatementsGap.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/StatementsGap.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/StatementsKotzig.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/StatementsKotzig.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/StatementsTri.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/StatementsTri.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriAssembleMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriAssembleMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFiveMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFiveMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFivePlace.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFivePlace.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFiveRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFiveRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFiveSearch.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFiveSearch.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFiveSound.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFiveSound.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriFiveStatements.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriFiveStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriIndepMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriIndepMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriIndepSet.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriIndepSet.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriIndepWalk.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriIndepWalk.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriLongMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriLongMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriOrdersMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriOrdersMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriOrdersSearch.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriOrdersSearch.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriSevenBasic.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriSevenBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/TriSevenMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/TriSevenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/VariantMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/VariantMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinExtList.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinExtList.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinExtMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinExtMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinGraphClasses.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinGraphClasses.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinGraphColour.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinGraphColour.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinGraphMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinGraphMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinReadMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinReadMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinReadRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinReadRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinRowsMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinRowsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSpecBase.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSpecBase.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSpecEasy.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSpecEasy.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSpecLength.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSpecLength.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSpecRecords.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSpecRecords.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinStatements.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinStatements.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSuppMain.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSuppMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSuppRow.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSuppRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/PfaffianPermutation/WinSuppSign.lean",
+      "target": "GraphPuzzles/PfaffianPermutation/WinSuppSign.lean"
+    },
+    {
       "source": "GraphPuzzles/Planarity/Alternation.lean",
       "target": "GraphPuzzles/Planarity/Alternation.lean"
     },
@@ -5932,6 +6502,78 @@
     {
       "source": "papers/factorisations/unique_factorisation_snarks.tex",
       "target": "papers/factorisations/unique_factorisation_snarks.tex"
+    },
+    {
+      "source": "papers/gp48/README.md",
+      "target": "papers/gp48/README.md"
+    },
+    {
+      "source": "papers/gp48/RunSearch.lean",
+      "target": "papers/gp48/RunSearch.lean"
+    },
+    {
+      "source": "papers/gp48/RunWin.lean",
+      "target": "papers/gp48/RunWin.lean"
+    },
+    {
+      "source": "papers/gp48/check.sh",
+      "target": "papers/gp48/check.sh"
+    },
+    {
+      "source": "papers/gp48/native.py",
+      "target": "papers/gp48/native.py"
+    },
+    {
+      "source": "papers/gp48/programs/core.hpp",
+      "target": "papers/gp48/programs/core.hpp"
+    },
+    {
+      "source": "papers/gp48/programs/cuts.py",
+      "target": "papers/gp48/programs/cuts.py"
+    },
+    {
+      "source": "papers/gp48/programs/holes.py",
+      "target": "papers/gp48/programs/holes.py"
+    },
+    {
+      "source": "papers/gp48/programs/second_core.hpp",
+      "target": "papers/gp48/programs/second_core.hpp"
+    },
+    {
+      "source": "papers/gp48/programs/second_easy.cpp",
+      "target": "papers/gp48/programs/second_easy.cpp"
+    },
+    {
+      "source": "papers/gp48/programs/second_search.cpp",
+      "target": "papers/gp48/programs/second_search.cpp"
+    },
+    {
+      "source": "papers/gp48/programs/second_windows.cpp",
+      "target": "papers/gp48/programs/second_windows.cpp"
+    },
+    {
+      "source": "papers/gp48/programs/small.cpp",
+      "target": "papers/gp48/programs/small.cpp"
+    },
+    {
+      "source": "papers/gp48/programs/supports.cpp",
+      "target": "papers/gp48/programs/supports.cpp"
+    },
+    {
+      "source": "papers/gp48/programs/terminal.py",
+      "target": "papers/gp48/programs/terminal.py"
+    },
+    {
+      "source": "papers/gp48/programs/triangle.py",
+      "target": "papers/gp48/programs/triangle.py"
+    },
+    {
+      "source": "papers/gp48/programs/verify.py",
+      "target": "papers/gp48/programs/verify.py"
+    },
+    {
+      "source": "papers/gp48/programs/windows.cpp",
+      "target": "papers/gp48/programs/windows.cpp"
     },
     {
       "source": "papers/sabidussi/sabidussi_proof.pdf",

@@ -11,6 +11,7 @@ public import GraphPuzzles.PrimitiveSnark.Claims
 public import GraphPuzzles.RemovableCircuits.Claims
 public import GraphPuzzles.FiveFlowOddness.Claims
 public import GraphPuzzles.BergeFulkersonPermutation.Claims
+public import GraphPuzzles.PfaffianPermutation.Claims
 
 @[expose] public section
 

@@ -29,6 +29,14 @@ For V.4 the lower golden inequality and its planar equality criterion are uncond
 The implication from non-three-edge-colourability to strictness takes the four-colour
 theorem as an explicit hypothesis.
 
+## Computer-assisted results
+
+[IV.8 · Pfaffian orientations of cycle permutation graphs](GraphPuzzles/PfaffianPermutation/README.md)
+proves that every Pfaffian cycle permutation graph is 3-edge-colourable.
+The Lean proof takes five finite computations as explicit hypotheses.
+[Programs and replay instructions](papers/gp48/README.md) include their compiled Lean
+evaluation and the independent C++ and Python checks.
+
 ## Further results
 
 - [Sabidussi’s compatibility conjecture with four colours](papers/sabidussi/sabidussi_proof.pdf)
