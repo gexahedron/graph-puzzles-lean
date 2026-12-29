@@ -9,7 +9,7 @@ public import GraphPuzzles.Core.Tactics
 /-!
 # Signed permutation snarks: Case 3 of the proof of Lemma 8.6
 
-The display of `T|K` is exceptional. For the rows (46) (`eq:blk:pent`) with `j ≠ 0` both rims are
+The display of `T|K` is exceptional. For the rows (45) (`eq:blk:pent`) with `j ≠ 0` both rims are
 cut so that the labels outside `K` come first, and Lemma 7.4 (b) applies. The case `j = 0` is
 reduced to `j = 2` by reversing both rows.
 -/
@@ -85,7 +85,7 @@ theorem restrict_erase {R K : Finset ι} (h : K ⊆ T.labels \ R) :
 
 /-! ## The case `j ≠ 0` -/
 
-/-- Case 3 of the proof of Lemma 8.6 for the rows (46) (`eq:blk:pent`) with `j ≠ 0`. -/
+/-- Case 3 of the proof of Lemma 8.6 for the rows (45) (`eq:blk:pent`) with `j ≠ 0`. -/
 theorem s8CaseThreeRotStatement (hSame : S7SameStatement) (hMoves : S7MovesStatement)
     (hPent : S7PentEvenStatement) (hCut : S8CutStatement) (hBits : S8BitsStatement)
     (hJumps : S8JumpsStatement) : S8CaseThreeRotStatement := by
@@ -293,7 +293,7 @@ theorem flipB_rows (hSame : S7SameStatement) (hRev : S8ReverseStatement) {E R K 
 
 /-! ## Case 3 -/
 
-/-- Case 3 for the rows (46) (`eq:blk:pent`) and any `j`. -/
+/-- Case 3 for the rows (45) (`eq:blk:pent`) and any `j`. -/
 theorem closed_of_rows (hSame : S7SameStatement) (hRot : S8CaseThreeRotStatement)
     (hMax : S8MaxStatement) (hAd : S8AdaptedStatement) (hRev : S8ReverseStatement)
     (hBack : S8BackStatement) (hFlip : S8FlipBStatement) {E R K : Finset ι} {𝓛 : Finset (Finset ι)}

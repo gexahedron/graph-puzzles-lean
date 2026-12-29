@@ -203,7 +203,7 @@ theorem sum_bne (s : Finset ι) (f : ι → Bool) (c : Bool) :
   congr 1
   exact Finset.sum_congr rfl fun i _ ↦ by cases f i <;> cases c <;> rfl
 
-/-- **(53)**, in the form in which it is used here: the flip is determined by the raw bits. -/
+/-- **(52)**, in the form in which it is used here: the flip is determined by the raw bits. -/
 theorem flip_parity (T : Strip ι) :
     (∑ i ∈ T.labels, (T.rawBit i).toNat + (flip T).toNat) % 2 = (T.len / 2) % 2 := by
   rw [flip, card_eq_sum]

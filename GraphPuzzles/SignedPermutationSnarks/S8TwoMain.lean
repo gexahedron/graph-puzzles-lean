@@ -189,7 +189,7 @@ theorem split_both (hSplit : SplitStatement) (hSym : SymmetryStatement) {S : Str
       rw [Strip.revB_revB] at hB'
       exact ⟨I, r, _, by simpa using hI, he, h2, hr, hB'⟩
 
-/-! ## Equation (45) -/
+/-! ## Equation (44) -/
 
 theorem s8AlternativeStatement (hSplit : SplitStatement) (hSym : SymmetryStatement)
     (hAda : S8AdaptedStatement) (hBits : S8BitsStatement) (hClose : S8CloseStatement)

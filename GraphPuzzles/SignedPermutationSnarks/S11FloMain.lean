@@ -158,7 +158,7 @@ theorem val_ne {n j : ℕ} (hn : 7 ≤ n) (hj : j < n) :
   have h3 : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
   rcases h3 with h | h | h <;> rw [h] <;> constructor <;> split_ifs <;> omega
 
-/-- **(86)**: the values are non-zero, and three cyclically consecutive values are different. -/
+/-- **(85)**: the values are non-zero, and three cyclically consecutive values are different. -/
 theorem s11SeqStatement : S11SeqStatement := by
   intro n j hn hj
   obtain ⟨h1, h2⟩ := val_ne hn hj
@@ -235,7 +235,7 @@ theorem s11DirStatement : S11DirStatement := by
 theorem unit_mul_ne : ∀ (b : Bool) (x y : ZMod 5), x ≠ y →
     (if b then (1 : ZMod 5) else -1) * (x - y) ≠ 0 := by decide
 
-/-- **(87)**: `φ_i = x_i`, `ψ_i = (-1)^{1+R} (x_i - x_{i-1})` solve the balance system. -/
+/-- **(86)**: `φ_i = x_i`, `ψ_i = (-1)^{1+R} (x_i - x_{i-1})` solve the balance system. -/
 theorem s11BalanceStatement : S11BalanceStatement := by
   intro ι _ T d h7 hR hd i hi
   have hβ : T.β.Nodup := T.perm.nodup_iff.mp T.nodup

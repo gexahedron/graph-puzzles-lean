@@ -96,7 +96,7 @@ theorem threeStatement (hBits : S9ThreeBitsStatement) (hGood : S9TestGoodStateme
     (hArcs : S10ArcsRStatement) (hB : S10BGeoStatement) (hW : S10ThreeWStatement)
     (hTrans : S10TransStatement) (hRun : S10BitRunStatement) (hPos : S10ArcPosStatement) :
     ThreeStatement := by
-  intro ι _ T h1 _ h3 h4 hD
+  intro ι _ T h1 h3 h4 hD
   obtain ⟨hsum, -, hcase⟩ := hBits ι T h1.odd
   obtain ⟨hd, hex⟩ := hcase hD
   have h5 := h1.five

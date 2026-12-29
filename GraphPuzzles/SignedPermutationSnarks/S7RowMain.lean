@@ -141,7 +141,7 @@ theorem blocks_empty {T : Strip ι} (hT : T.IsPrimitive) (hlen : 1 ≤ T.len) {t
   rw [h1] at h3
   exact Bool.noConfusion h3
 
-/-- One of the three quadruples of (7.1) extends over a primitive or constant strip of odd
+/-- One of the three quadruples of (27) extends over a primitive or constant strip of odd
 length with an odd number of labels of ratio `1`. -/
 theorem s7OddQuadStatement (hEnc : EncodeStatement) (hSum : BlockSumStatement)
     (hFour : FourCStatement) (hAlt : AltStatement) (hPos : PosStatement)

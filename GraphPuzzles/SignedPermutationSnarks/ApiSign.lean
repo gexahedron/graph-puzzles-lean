@@ -102,13 +102,13 @@ theorem hh_succ (j : ℕ) (c : Bool) : hh (j + 1) c = -hh j c := by
 theorem hh_congr {j j' : ℕ} (h : j % 2 = j' % 2) (c : Bool) : hh j c = hh j' c := by
   rw [hh, hh, neg_one_pow_eq_pow_mod_two, h, ← neg_one_pow_eq_pow_mod_two]
 
-/-- Equation (4.2) of the paper. -/
+/-- Equation (4) of the paper. -/
 theorem hh_step (j : ℕ) {c c' : Bool} (h : ¬ (c = true ∧ c' = true)) :
     hh (j + 1) c' - hh j c = (-1) ^ (j + c.toNat + c'.toNat) := by
   rcases Nat.even_or_odd j with e | e <;> cases c <;> cases c' <;>
     simp only [hh, pow_add, e.neg_one_pow] <;> first | decide | simp at h
 
-/-- Equation (4.2) with the right-hand side written as the image of a sign. -/
+/-- Equation (4) with the right-hand side written as the image of a sign. -/
 theorem hh_step_sg (j : ℕ) {c c' : Bool} (h : ¬ (c = true ∧ c' = true)) :
     hh (j + 1) c' - hh j c = sg ((-1) ^ (j + c.toNat + c'.toNat)) := by
   rw [hh_step j h, sg_pow, sg_neg_one]

@@ -103,7 +103,7 @@ theorem hasMult_multBits (T : Strip ι) (lam : ℤˣ) : T.HasMult (T.multBits la
 
 /-! ## The interval `E` -/
 
-/-- Equation (30) (`eq:blk:max`), and the independence of the choice of `E` from the cut form. -/
+/-- Equation (29) (`eq:blk:max`), and the independence of the choice of `E` from the cut form. -/
 theorem s8MaxStatement (hSame : S7SameStatement) (hDO : S7DoublyOddStatement)
     (hHyp : S7HypStatement) : S8MaxStatement := by
   intro ι _ T E hE

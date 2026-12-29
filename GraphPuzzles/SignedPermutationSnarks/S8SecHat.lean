@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.ApiMain
 /-!
 # Signed permutation snarks: tools for the strip `T̂` at `F`
 
-Tools for the proof of equation (51): the order of the labels on one side of `F`, parities, and runs of odd parts.
+Tools for the proof of equation (50): the order of the labels on one side of `F`, parities, and runs of odd parts.
 -/
 
 namespace GraphPuzzles

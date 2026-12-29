@@ -11,7 +11,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S8Statements
 
 The tools of Section 8 of *Graph Puzzles V.8* on partitions of a strip into blocks: positions
 and least ranks (`S8PosStatement`), the partition into single labels (`S8SinglesStatement`),
-unions of parts (`S8JoinStatement`) and equation (41), `eq:blk:W` (`S8SumStatement`).
+unions of parts (`S8JoinStatement`) and equation (40), `eq:blk:W` (`S8SumStatement`).
 
 A part `L` is described by its least ranks `f L`, `g L`. The position of `L` in the first row is
 the number of parts `L'` with `f L' < f L`. Statements on the second row are those on the first
@@ -334,7 +334,7 @@ theorem sum_of_image_Ico {κ : Type} {s : Finset κ} {F : κ → ℕ} {j : ℕ}
         rw [h, Finset.sum_Ico_eq_sum_range, Nat.add_sub_cancel_left]
     _ = _ := by rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, smul_eq_mul]
 
-/-- Equation (41), `eq:blk:W`. -/
+/-- Equation (40), `eq:blk:W`. -/
 theorem s8SumStatement : S8SumStatement := by
   intro ι _ S 𝓔 𝒲 t δ j₀ k₀ h hW hbits hj hk
   have h1 : (𝒲.filter fun e ↦ Strip.tOdd t e) =

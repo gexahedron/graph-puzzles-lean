@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.ApiMain
 /-!
 # The signed graph `H` (Section 11)
 
-Neighbours and boundary of a label, the effect of switching, and the count (84) for the
+Neighbours and boundary of a label, the effect of switching, and the count (83) for the
 boundaries of two sets.
 -/
 
@@ -218,7 +218,7 @@ theorem s11SwitchStatement (hB : S9BreakBitStatement) : S11SwitchStatement := by
 
 /-! ## Two sets -/
 
-/-- **(84)**: every edge is counted equally often on both sides. -/
+/-- **(83)**: every edge is counted equally often on both sides. -/
 theorem s11UncrossStatement : S11UncrossStatement := by
   intro ι _ T M N
   unfold Strip.S11bd Strip.S11between

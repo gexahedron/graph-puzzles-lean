@@ -95,7 +95,7 @@ def posA (𝓛 : Finset (Finset ι)) (L : Finset ι) : ℕ :=
 def posB (𝓛 : Finset (Finset ι)) (L : Finset ι) : ℕ :=
   (𝓛.filter fun L' ↦ ∀ a ∈ L', ∀ b ∈ L, T.rkB a < T.rkB b).card
 
-/-- A regular partition, equation (33) (`eq:blk:part`). The parity of the sum of the two positions is the same for
+/-- A regular partition, equation (32) (`eq:blk:part`). The parity of the sum of the two positions is the same for
 positions counted from `0` and from `1`. -/
 structure IsRegular (t : ι → Bool) (𝓛 : Finset (Finset ι)) : Prop where
   part : T.IsPartition 𝓛
@@ -118,7 +118,7 @@ def ConstOn (J : Finset ι) : Prop := ∃ τ : ℤˣ, ∀ i ∈ J, T.ρ i = τ
 /-- What Lemmas 5.2 and 4.2 give for a partition `𝓔` of `T` when `H(T, t) - Q` has no perfect
 matching: `𝓛` consists of the blocks of an obstruction of the compressed strip `T / 𝓔`, written
 as unions of members of `𝓔`, and of the remaining members of `𝓔`. The bits `c, c', e, e'` select
-the ends in `Q`. The fields express (O1)–(O4) through (4.7): `s_α(L) ≡ c + posA 𝓛 L`,
+the ends in `Q`. The fields express (O1)–(O4) through (11): `s_α(L) ≡ c + posA 𝓛 L`,
 `s_β(L) ≡ e + posB 𝓛 L`. -/
 structure IsCoarse (t : ι → Bool) (c c' e e' : Bool) (𝓔 𝓛 : Finset (Finset ι)) : Prop where
   part : T.IsPartition 𝓛

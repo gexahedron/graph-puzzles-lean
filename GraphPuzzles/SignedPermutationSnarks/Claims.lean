@@ -101,16 +101,17 @@ theorem proposition_8_1 (ι : Type) [DecidableEq ι] (T : Strip ι) (h1 : T.H1) 
     (h3 : T.H3) (h4 : ¬ T.H4) : T.Closed 1 (-1) :=
   blocksStatement ι T h1 h2 h3 h4
 
-/-- **Proposition 10.3.** Under (H1)–(H4), a display with exactly three breaks has a flow. -/
-theorem proposition_10_3 (ι : Type) [DecidableEq ι] (T : Strip ι) (h1 : T.H1) (h2 : T.H2)
-    (h3 : T.H3) (h4 : T.H4) (hD : T.breaks = 3) : T.Closed 1 (-1) :=
-  threeStatement ι T h1 h2 h3 h4 hD
+/-- **Proposition 10.3.** Under (H1), (H3) and (H4), a display with exactly three breaks has a
+flow. -/
+theorem proposition_10_3 (ι : Type) [DecidableEq ι] (T : Strip ι) (h1 : T.H1) (h3 : T.H3)
+    (h4 : T.H4) (hD : T.breaks = 3) : T.Closed 1 (-1) :=
+  threeStatement ι T h1 h3 h4 hD
 
-/-- **Proposition 11.1.** Under (H1)–(H4), a display with at least five breaks has a flow or is
-the exceptional display of length `5`. -/
-theorem proposition_11_1 (ι : Type) [DecidableEq ι] (T : Strip ι) (h1 : T.H1) (h2 : T.H2)
-    (h3 : T.H3) (h4 : T.H4) (hD : 5 ≤ T.breaks) : T.PNAt :=
-  fiveStatement ι T h1 h2 h3 h4 hD
+/-- **Proposition 11.1.** Under (H1), (H3) and (H4), a display with at least five breaks has a
+flow or is the exceptional display of length `5`. -/
+theorem proposition_11_1 (ι : Type) [DecidableEq ι] (T : Strip ι) (h1 : T.H1) (h3 : T.H3)
+    (h4 : T.H4) (hD : 5 ≤ T.breaks) : T.PNAt :=
+  fiveStatement ι T h1 h3 h4 hD
 
 /-! ## Tools (the statements are spelled out in `Statements.lean`) -/
 

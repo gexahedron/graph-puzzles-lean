@@ -9,7 +9,7 @@ public import Mathlib.Algebra.BigOperators.Ring.Nat
 /-!
 # Lemma 8.8: every through quadruple extends over `S`
 
-Equation (42) (`eq:blk:cross`) and Lemma 8.8 (`lem:blk:through`) for a strip with the data
+Equation (41) (`eq:blk:cross`) and Lemma 8.8 (`lem:blk:through`) for a strip with the data
 `Strip.IsRotated`.
 -/
 
@@ -20,7 +20,7 @@ namespace S8Thr
 variable {ι : Type} [DecidableEq ι] {S : Strip ι} {lam : ℤˣ} {𝓔 𝓛 𝒲 : Finset (Finset ι)}
   {R : Finset ι}
 
-/-- The bits of a union of entries that is a block, equation (41) (`eq:blk:W`). -/
+/-- The bits of a union of entries that is a block, equation (40) (`eq:blk:W`). -/
 theorem block_bits (hJoin : S8JoinStatement) (hSum : S8SumStatement)
     (h : S.IsRotated lam 𝓔 R) (hW : 𝒲 ⊆ 𝓔) (hB : S.IsBlock (s8Union 𝒲)) :
     ∃ j₀ k₀, 𝒲.image (S.posA 𝓔) = Finset.Ico j₀ (j₀ + 𝒲.card) ∧
@@ -52,7 +52,7 @@ theorem mem_of_cross (hPos : S8PosStatement) (h : S.IsRotated lam 𝓔 R) (hW : 
   have : f = R := ((hPos ι S 𝓔 h.part).2.1 f (hW hf) R h.mem).2.2.1 hfR
   exact ⟨this ▸ hf, Finset.mem_image.mp b2⟩
 
-/-- Equation (42) (`eq:blk:cross`). -/
+/-- Equation (41) (`eq:blk:cross`). -/
 theorem s8CrossStatement (hPos : S8PosStatement) (hJoin : S8JoinStatement)
     (hSum : S8SumStatement) : S8CrossStatement := by
   intro ι _ S lam 𝓔 𝒲 R h hW hB hev ht

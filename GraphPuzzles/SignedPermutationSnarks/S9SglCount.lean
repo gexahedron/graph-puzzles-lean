@@ -10,7 +10,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S9Statements
 
 Helpers for the step *There is a component with more than one vertex* of the proof of Lemma 9.11
 of *Graph Puzzles V.8*: the count `δ` of equal consecutive entries of the extended sequence
-(69), its parity (70), and the bound of the sum of these counts by `a(S) + w(S)`.
+(68), its parity (69), and the bound of the sum of these counts by `a(S) + w(S)`.
 -/
 
 namespace GraphPuzzles
@@ -65,7 +65,7 @@ theorem eqCount_ext (s : ι → Bool) (c c' : Bool) {i i' : ι} {l : List ι}
     simp only [List.map_cons, List.cons_append, eqCount, id] at h2 ⊢
     omega
 
-/-- **(70)**: the parity of the number of equal consecutive entries. -/
+/-- **(69)**: the parity of the number of equal consecutive entries. -/
 theorem eqCount_parity (c' : Bool) : ∀ (c : Bool) (m : List Bool),
     Even (eqCount id (c :: (m ++ [c'])) + m.length + 1 + c.toNat + c'.toNat)
   | c, [] => by revert c c'; decide

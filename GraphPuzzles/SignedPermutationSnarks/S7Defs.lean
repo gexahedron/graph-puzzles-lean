@@ -11,7 +11,7 @@ public import Mathlib.Data.Fin.VecNotation
 Cut forms of one signed display (`Strip.SameDisplay`), the strip obtained by moving both closing
 edges (`Strip.cutAt`), standard replacements read from an arbitrary cut form
 (`Strip.IsReplaceable`, `Strip.IsErasable`, `Strip.StdRepl`), breaks as edges and the footprint,
-and the arrays (7.1), (7.2).
+and the arrays (27), (28).
 -/
 
 namespace GraphPuzzles
@@ -88,45 +88,42 @@ noncomputable def breaksOutside (I : Finset ι) : ℕ :=
 
 end Strip
 
-/-! ## The arrays of Lemma 7.4
+/-! ## The arrays (27) and (28) of Lemma 7.4 -/
 
-The equations (28) (`eq:pent-odd`) and (29) (`eq:pent-even`) of the paper are called (7.1) and
-(7.2) here. -/
-
-/-- The quadruples of (7.1), in the order of the rows. -/
+/-- The quadruples of (27), in the order of the rows. -/
 def s7OddQ : Fin 3 → Fin 4 → ZMod 5 := ![![1, 1, 1, 1], ![4, 1, 1, 2], ![4, 1, 3, 4]]
 
-/-- The entries `X₀, …, X₄` of (7.1). -/
+/-- The entries `X₀, …, X₄` of (27). -/
 def s7OddX : Fin 3 → Fin 5 → ZMod 5 := ![![1, 3, 2, 4, 1], ![1, 3, 4, 1, 4], ![1, 3, 1, 2, 4]]
 
-/-- The entries `Y₀, …, Y₄` of (7.1). -/
+/-- The entries `Y₀, …, Y₄` of (27). -/
 def s7OddY : Fin 3 → Fin 5 → ZMod 5 := ![![1, 2, 4, 2, 4], ![2, 1, 4, 2, 4], ![4, 1, 3, 1, 2]]
 
-/-- The quadruples `q⁺_j` of (7.2). -/
+/-- The quadruples `q⁺_j` of (28). -/
 def s7QPlus : Fin 5 → Fin 4 → ZMod 5 :=
   ![![1, 2, 3, 4], ![1, 2, 1, 2], ![1, 2, 1, 2], ![1, 2, 1, 2], ![1, 2, 1, 2]]
 
-/-- The quadruples `q⁻_j` of (7.2). -/
+/-- The quadruples `q⁻_j` of (28). -/
 def s7QMinus : Fin 5 → Fin 4 → ZMod 5 :=
   ![![1, 2, 4, 3], ![1, 2, 4, 3], ![1, 2, 2, 1], ![1, 2, 4, 3], ![1, 2, 4, 3]]
 
-/-- The entries `X₀, …, X₄` of the rows `(j, +)` of (7.2). -/
+/-- The entries `X₀, …, X₄` of the rows `(j, +)` of (28). -/
 def s7PlusX : Fin 5 → Fin 5 → ZMod 5 :=
   ![![1, 4, 3, 2, 1], ![1, 4, 3, 4, 1], ![1, 3, 4, 2, 1], ![1, 3, 2, 4, 1], ![1, 2, 4, 3, 1]]
 
-/-- The entries `Y₀, …, Y₄` of the rows `(j, +)` of (7.2). -/
+/-- The entries `Y₀, …, Y₄` of the rows `(j, +)` of (28). -/
 def s7PlusY : Fin 5 → Fin 5 → ZMod 5 :=
   ![![3, 4, 2, 3, 2], ![3, 4, 3, 1, 4], ![1, 4, 2, 3, 4], ![1, 2, 4, 2, 4], ![3, 4, 3, 1, 4]]
 
-/-- The entries `X₀, …, X₄` of the rows `(j, -)` of (7.2). -/
+/-- The entries `X₀, …, X₄` of the rows `(j, -)` of (28). -/
 def s7MinusX : Fin 5 → Fin 5 → ZMod 5 :=
   ![![1, 2, 3, 4, 1], ![1, 3, 4, 2, 1], ![1, 3, 2, 3, 1], ![1, 3, 4, 3, 1], ![1, 4, 3, 2, 1]]
 
-/-- The entries `Y₀, …, Y₄` of the rows `(j, -)` of (7.2). -/
+/-- The entries `Y₀, …, Y₄` of the rows `(j, -)` of (28). -/
 def s7MinusY : Fin 5 → Fin 5 → ZMod 5 :=
   ![![4, 2, 3, 2, 1], ![1, 2, 3, 4, 1], ![4, 2, 3, 4, 3], ![2, 1, 4, 2, 1], ![1, 2, 1, 2, 1]]
 
-/-- The conditions on a row of (7.1) checked in the proof of Lemma 7.4 (a). -/
+/-- The conditions on a row of (27) checked in the proof of Lemma 7.4 (a). -/
 def S7OddRow (Q : Fin 4 → ZMod 5) (X Y : Fin 5 → ZMod 5) : Prop :=
   (∀ i, X i ≠ 0 ∧ Y i ≠ 0) ∧ Q 0 = X 4 ∧ Q 1 = X 0 ∧ Q 2 = -Y 4 ∧ Q 3 = Y 0 ∧
     Y 1 - Y 0 = -(X 2 - X 1) ∧ Y 2 - Y 1 = X 4 - X 3 ∧ Y 3 - Y 2 = -(X 1 - X 0) ∧
@@ -135,7 +132,7 @@ def S7OddRow (Q : Fin 4 → ZMod 5) (X Y : Fin 5 → ZMod 5) : Prop :=
 /-- The increments `δ₀ = X₀ - 2`, `δ_i = X_i - X_{i-1}` in the proof of Lemma 7.4 (b). -/
 def s7Delta (X : Fin 5 → ZMod 5) (i : Fin 5) : ZMod 5 := if i = 0 then X 0 - 2 else X i - X (i - 1)
 
-/-- The conditions on a row of (7.2) checked in the proof of Lemma 7.4 (b). -/
+/-- The conditions on a row of (28) checked in the proof of Lemma 7.4 (b). -/
 def S7EvenRow (j : Fin 5) (Q : Fin 4 → ZMod 5) (X Y : Fin 5 → ZMod 5) : Prop :=
   (∀ i, X i ≠ 0 ∧ Y i ≠ 0) ∧ Q 0 = 1 ∧ Q 1 = 2 ∧ X 4 = Q 0 ∧ Y 4 = -Q 2 ∧
     Y 0 - Q 3 = s7Delta X (j + 2) ∧ Y 1 - Y 0 = -s7Delta X (j + 4) ∧

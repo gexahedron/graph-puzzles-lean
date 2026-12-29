@@ -46,7 +46,7 @@ def eqCount (R : ι → Bool) : List ι → ℕ
   | i :: j :: l => (if R i = R j then 1 else 0) + eqCount R (j :: l)
   | _ => 0
 
-/-- The balance system (54) for the cyclic orders `P` of `C_A` and `P'` of `C_B`:
+/-- The balance system (53) for the cyclic orders `P` of `C_A` and `P'` of `C_B`:
 `ψ_i + ψ_{prv_B i} = (-1)^{1 + R_i} (φ_i - φ_{prv_A i}) ≠ 0` with non-zero `φ_i`, `ψ_i`. -/
 def IsBalance (P P' : List ι) (R : ι → Bool) (φ ψ : ι → ZMod 5) : Prop :=
   ∀ i ∈ P, φ i ≠ 0 ∧ ψ i ≠ 0 ∧ φ i ≠ φ (cycPrev P i) ∧
@@ -65,7 +65,7 @@ variable {ι : Type} [DecidableEq ι] (T : Strip ι)
 sign `-ρ_i (-1)^{rkB i}`. -/
 def rawBit (i : ι) : Bool := decide (T.ρ i = 1) != decide (Odd (T.rkB i))
 
-/-- The bits `R_i` of the all-negative form normalised by (53): their sum is congruent to `k`
+/-- The bits `R_i` of the all-negative form normalised by (52): their sum is congruent to `k`
 modulo `2`, where `n = 2k + 1`. -/
 def bitR (i : ι) : Bool :=
   T.rawBit i !=

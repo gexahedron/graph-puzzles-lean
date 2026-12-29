@@ -49,7 +49,7 @@ def S8JoinStatement : Prop :=
       𝒲.image (S.posA 𝓔) = Finset.Ico j₀ (j₀ + 𝒲.card) ∧
       𝒲.image (S.posB 𝓔) = Finset.Ico k₀ (k₀ + 𝒲.card))
 
-/-- Equation (41) (`eq:blk:W`) and its analogue in Case 2 of the proof of Proposition 8.1: the bits of a
+/-- Equation (40) (`eq:blk:W`) and its analogue in Case 2 of the proof of Proposition 8.1: the bits of a
 union of parts, when the bits of the parts are `1 + j + k + δ`. -/
 def S8SumStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (S : Strip ι) (𝓔 𝒲 : Finset (Finset ι)) (t : ι → Bool)
@@ -105,14 +105,14 @@ def S8ConcatStatement : Prop :=
 
 /-! ## Adapted strips (Section 8.1) -/
 
-/-- Equation (30) (`eq:blk:max`), and the independence of the choice of `E` from the cut form. -/
+/-- Equation (29) (`eq:blk:max`), and the independence of the choice of `E` from the cut form. -/
 def S8MaxStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (E : Finset ι), T.MaxDoublyOdd E →
     (∀ U, T.SameDisplay U → U.MaxDoublyOdd E) ∧
     ∀ X, T.IsBlock X → Even X.card → X.card + 2 ≤ T.len → E ⊂ X →
       Even (X.filter fun i ↦ T.ρ i = 1).card ∧ Even (X.filter fun i ↦ T.ρ i = -1).card
 
-/-- Adapted strips: existence, the strip `T|P`, and equation (37) (`eq:blk:oddsum`). -/
+/-- Adapted strips: existence, the strip `T|P`, and equation (36) (`eq:blk:oddsum`). -/
 def S8AdaptedStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (R : Finset ι), Odd T.len → T.DoublyOdd R →
     (∃ U, T.SameDisplay U ∧ U.AdaptedTo R) ∧
@@ -154,7 +154,7 @@ def S8ReverseStatement : Prop :=
         ∀ L ∈ 𝓛, ((T.flipB R.card).erase R).posA 𝓛 L = (T.erase R).posA 𝓛 L ∧
           ((T.flipB R.card).erase R).posB 𝓛 L + (T.erase R).posB 𝓛 L + 1 = 𝓛.card)
 
-/-- **Lemma 8.3 (a), (b)** (`lem:blk:cut`): the strip `T^J` and equations (34), (35)
+/-- **Lemma 8.3 (a), (b)** (`lem:blk:cut`): the strip `T^J` and equations (33), (34)
 (`eq:blk:count`, `eq:blk:toggle`). Here
 `U_α` is the set of labels of `T|P` of `α`-rank less than `p`, and `r_α(J) + r_β(J)` has the
 parity of `p + q`. -/
@@ -248,7 +248,7 @@ def S8BitsStatement : Prop :=
     (Odd (K.filter fun i ↦ T.ρ i = 1).card ↔ Odd (q + 1)) ∧
     ((T.cutOff R p q).erase K).IsRotated (s8Lam q) (insert R (𝓛.erase K)) R
 
-/-- Equation (42) (`eq:blk:cross`): a union of an even number of entries with `t' = 1` contains `R` and an
+/-- Equation (41) (`eq:blk:cross`): a union of an even number of entries with `t' = 1` contains `R` and an
 entry of `U_α`; two such blocks are not disjoint. -/
 def S8CrossStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (S : Strip ι) (lam : ℤˣ) (𝓔 𝒲 : Finset (Finset ι)) (R : Finset ι),
@@ -300,7 +300,7 @@ def S8CaseOneStatement : Prop :=
     T.H1 → T.H2 → T.MaxDoublyOdd E → T.IsConfig E R 𝓛 K → 3 ≤ (T.restrict K).breaks →
     ¬ (T.restrict K).IsExceptional → T.Closed 1 (-1)
 
-/-- Equation (45) (`eq:blk:alternative`), in Case 2 (`g = 1`, that is, the display of `T|K` has exactly one break) of
+/-- Equation (44) (`eq:blk:alternative`), in Case 2 (the display of `T|K` has exactly one break) of
 the proof of Lemma 8.6: the labels of `K` of ratio `λ` form an erasable block whose least rank
 in the first row of `T|K`, counted from `0`, is odd. -/
 def S8AlternativeStatement : Prop :=
@@ -317,7 +317,7 @@ def S8CaseTwoStatement : Prop :=
     T.H1 → T.H3 → T.MaxDoublyOdd E → T.IsConfig E R 𝓛 K → (T.restrict K).breaks = 1 →
     T.Closed 1 (-1)
 
-/-- Case 3 of the proof of Lemma 8.6 for the rows (46) (`eq:blk:pent`) with `j ≠ 0`. -/
+/-- Case 3 of the proof of Lemma 8.6 for the rows (45) (`eq:blk:pent`) with `j ≠ 0`. -/
 def S8CaseThreeRotStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (E R K : Finset ι) (𝓛 : Finset (Finset ι))
     (c : Fin 5 → ι) (j : Fin 5) (s : ℤˣ),
@@ -349,8 +349,8 @@ def S8FindOneStatement : Prop :=
      (∀ M ∈ 𝓛, Even M.card → ¬ (T.erase E).posA 𝓛 L < (T.erase E).posA 𝓛 M)) →
     ∃ U K, T.SameDisplay U ∧ U.IsConfig E E 𝓛 K
 
-/-- Case 2 of the proof of Proposition 8.1: the parts `F` and `Z`, and equations (48),
-(49) (`eq:blk:Feven`, `eq:blk:afterF`). -/
+/-- Case 2 of the proof of Proposition 8.1: the parts `F` and `Z`, and equations (47),
+(48) (`eq:blk:Feven`, `eq:blk:afterF`). -/
 def S8LastTwoStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (E : Finset ι) (𝓛 : Finset (Finset ι)),
     T.H1 → T.H3 → T.MaxDoublyOdd E → T.AdaptedTo E →
@@ -373,7 +373,7 @@ def S8HatAdaptedStatement : Prop :=
       ∀ i, (((T.cutOff E p q).scaleRho ((-1) ^ q)).erase F).multBits 1 i =
         ((T.cutOff E p q).erase F).multBits ((-1) ^ q) i
 
-/-- Equation (52) (`eq:blk:sign`): the ratios of a constant part of odd size, in terms of the numbers of even
+/-- Equation (51) (`eq:blk:sign`): the ratios of a constant part of odd size, in terms of the numbers of even
 parts before it. -/
 def S8SignStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (S : Strip ι) (𝓛 : Finset (Finset ι)) (L : Finset ι),
@@ -382,7 +382,7 @@ def S8SignStatement : Prop :=
       ((𝓛.filter fun M ↦ Even M.card ∧ S.posA 𝓛 M < S.posA 𝓛 L).card +
        (𝓛.filter fun M ↦ Even M.card ∧ S.posB 𝓛 M < S.posB 𝓛 L).card)
 
-/-- The strip at `F`: equation (51) (`eq:blk:second`) and the properties of the entries. -/
+/-- The strip at `F`: equation (50) (`eq:blk:second`) and the properties of the entries. -/
 def S8SecondStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (E F Z : Finset ι) (𝓛 : Finset (Finset ι)) (p q : ℕ),
     Odd T.len → T.MaxDoublyOdd E → T.AdaptedTo E →

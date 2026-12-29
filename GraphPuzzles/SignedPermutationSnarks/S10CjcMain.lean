@@ -202,7 +202,7 @@ theorem s10Case4CStatement (hJst : S10Case4JStatement) (hShift : S10ShiftStateme
     rw [hrunB, Finset.card_singleton] at hle
     omega
   · -- property (iii)
-    intro d' v hrv _ hvn hvp _
+    intro d' v hrv _ hvn hvp
     have hvα : v ∈ T.α := T.perm.mem_iff.mpr hrv.2.1
     have hvI : v ∉ I := by
       rcases ((hBadj r v).mp hrv).2.2 with h1 | h1

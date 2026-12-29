@@ -286,7 +286,7 @@ theorem dir_facts (h3 : 3 ≤ T.len) (d : Bool) {v : ι} (hv : v ∈ T.α) :
 
 /-- **Lemma 10.5 (a)** in the form of Section 11. -/
 theorem s11NeedBoundaryStatement (hS : S10SetsStatement) : S11NeedBoundaryStatement := by
-  intro ι _ T h1 _ h3 h4 hD X hX
+  intro ι _ T h1 h3 h4 hD X hX
   have h := (hS ι T h1 h3 h4 hD).1 X hX
   rw [card_bd]
   refine ⟨fun hne hn ↦ (h hne hn).1, fun h2 hc ↦ (h ?_ ?_).2 h2 hc⟩
@@ -297,13 +297,13 @@ theorem s11NeedBoundaryStatement (hS : S10SetsStatement) : S11NeedBoundaryStatem
 
 /-- **Lemma 10.5 (b)** in the form of Section 11. -/
 theorem s11NeedTightStatement (hS : S10SetsStatement) : S11NeedTightStatement := by
-  intro ι _ T h1 _ h3 h4 hD X hX
+  intro ι _ T h1 h3 h4 hD X hX
   obtain ⟨hr, hc, hd⟩ := (hS ι T h1 h3 h4 hD).2.1 X ((tight_iff X).1 hX)
   exact ⟨hr, hc, fun h v hv ↦ (hd h v hv).trans_eq (card_nbrs X v).symm⟩
 
 /-- **Lemma 10.5 (c)** in the form of Section 11. -/
 theorem s11NeedBitsStatement (hS : S10SetsStatement) : S11NeedBitsStatement := by
-  intro ι _ T h1 _ h3 h4 hD X hX hc κ κ' hκ hκ'
+  intro ι _ T h1 h3 h4 hD X hX hc κ κ' hκ hκ'
   have h5 := five_le hD
   rcases (hS ι T h1 h3 h4 hD).2.2 X κ κ' hc ((bits_iff (by omega) hX κ).1 hκ)
     ((bits_iff (by omega) hX κ').1 hκ') with h | h
@@ -315,29 +315,26 @@ theorem s11NeedBitsStatement (hS : S10SetsStatement) : S11NeedBitsStatement := b
 /-- **Lemma 10.6** for the test at a label, in the form of Section 11. -/
 theorem s11NeedShoreRStatement (hS : S10ShoreStatement) : S11NeedShoreRStatement := by
   classical
-  intro ι _ T h1 _ h3 h4 hD d r hr hbit hfail
+  intro ι _ T h1 h3 h4 hD d r hr hbit hfail
   have h5 := five_le hD
   obtain ⟨X, hX⟩ := (hS ι T h1 h3 h4 hD).1 d r hr hbit hfail
   refine ⟨X, (tight_iff X).2 hX.toS10Tight, (balanced_iff (by omega) hX.sub).2 hX.bal, hX.three,
     hX.r_mem, hX.nextB, hX.prevB, hX.nextA, fun h ↦ hX.propII (putsInside (by omega) h), ?_⟩
-  intro v p hrv hv hp hq d' hd'
+  intro v p hrv hv hp d' hd'
   have hvα : v ∈ T.α := (edge_of_adj (by omega) true hrv).2.1
   obtain ⟨hne, hadj⟩ := dir_facts (by omega) d' hvα
   have hmem : ∀ j, j ∈ X ∧ T.AAdj v j ↔ j = p := by
     intro j
     rw [← Finset.mem_singleton, ← hp, Strip.S11nbrsOn, Finset.mem_filter]
     exact Iff.rfl
-  refine hX.propIII d' v hrv hv ?_ (fun h ↦ ?_) fun q hqX hvq ↦ ?_
+  refine hX.propIII d' v hrv hv ?_ fun h ↦ ?_
   · rw [← hd']
     exact ((hmem p).2 rfl).1
   · exact hne (hd'.symm.trans ((hmem _).1 ⟨h, (hadj _).2 (Or.inr rfl)⟩).symm)
-  · refine Finset.card_le_one.1 hq.le q ?_ r ?_
-    · exact Finset.mem_filter.2 ⟨hqX, hvq⟩
-    · exact Finset.mem_filter.2 ⟨hX.r_mem, hrv.symm⟩
 
 /-- **Lemma 10.6** for the test at an edge of `C_A`, in the form of Section 11. -/
 theorem s11NeedShoreEStatement (hS : S10ShoreStatement) : S11NeedShoreEStatement := by
-  intro ι _ T h1 _ h3 h4 hD x hx hfail
+  intro ι _ T h1 h3 h4 hD x hx hfail
   have h5 := five_le hD
   obtain ⟨X, hX⟩ := (hS ι T h1 h3 h4 hD).2 x hx hfail
   refine ⟨X, (tight_iff X).2 hX.toS10Tight, (balanced_iff (by omega) hX.sub).2 hX.bal, hX.three,

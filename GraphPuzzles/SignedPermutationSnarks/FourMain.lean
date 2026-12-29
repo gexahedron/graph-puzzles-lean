@@ -7,7 +7,7 @@ public import GraphPuzzles.SignedPermutationSnarks.FourMatch
 /-!
 # Lemma 4.2: failed matchings and obstructions
 
-The counting (4.5)-(4.6) for a maximal Tutte set, for the parts (a), (b), and its variant with
+The counting (8), (9) for a maximal Tutte set, for the parts (a), (b), and its variant with
 the additional vertex `z` for the part (c).
 -/
 

@@ -249,7 +249,7 @@ theorem s9CountStatement : S9CountStatement := by
   rw [cost_eq] at h1
   omega
 
-/-- **(65)**: the cost of a set of vertices in terms of its runs. -/
+/-- **(64)**: the cost of a set of vertices in terms of its runs. -/
 theorem s9CostStatement : S9CostStatement := by
   intro ι _ Θ hV K hK
   have hc := cut_eq Θ hK

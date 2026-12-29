@@ -230,7 +230,7 @@ theorem s10Case4Statement (hJ : S10Case4JStatement) (hShift : S10ShiftStatement)
     refine ⟨⟨base hJ hShift hBd hCross hRev hs hf h1 h3, hrX, hnB', hpB', hnX,
       _, hrunX, hrX, hev, c, hc, hpos⟩,
       fun ⟨κ, hκ⟩ ↦ propII hJ hShift hBound hCross hRev hs hD hf h1 κ hκ, ?_⟩
-    intro d' v hv _ _ hprev _
+    intro d' v hv _ _ hprev
     refine hFirst ι T.α _ _ d d' v r c T.nodup_α hrunX hev hc hpos ?_ hprev
     rcases (((hRev ι T.β T.nodup_β).2.2.2 r v).mp hv).2.2 with rfl | rfl
     · exact hnB'

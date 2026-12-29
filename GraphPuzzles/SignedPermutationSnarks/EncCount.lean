@@ -231,7 +231,7 @@ theorem ent_succ {j : ℕ} {a : ι} (ha : l[j]? = some a)
     omega
 
 include hl hJ hd in
-/-- Equation (4.7) for one row, at every rank, and the parity of the number of entries. -/
+/-- Equation (11) for one row, at every rank, and the parity of the number of entries. -/
 theorem alternate (s : ι → Bool) (c c' : Bool) (hne : 1 ≤ l.length)
     (h0 : ∀ J ∈ 𝒥, ∀ i ∈ J, s i = false)
     (h2 : ∀ j i i', l[j]? = some i → l[j + 1]? = some i' →

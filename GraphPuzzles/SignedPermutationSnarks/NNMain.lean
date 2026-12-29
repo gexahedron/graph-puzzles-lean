@@ -163,10 +163,7 @@ theorem exists_data (hW : WeightedStatement) (hC : ModelCutStatement) (hn : 3 �
     { Adj := fun a b ↦ 0 < hw π p a b
       symm := ⟨fun a b h ↦ lt_of_lt_of_eq h (gw_symm (hs π p) (ht π p) (hwt p) a b)⟩
       loopless := ⟨hw_irrefl hn π p⟩ }
-  have hcard : Even (Fintype.card (HV p)) := by
-    rw [card_HV]
-    exact (even_two_mul n).add hq
-  obtain ⟨M, hM⟩ := hW (HV p) H (hw π p) 4 hcard (by decide) (gw_symm _ _ _) (fun _ _ ↦ Iff.rfl)
+  obtain ⟨M, hM⟩ := hW (HV p) H (hw π p) 4 (by decide) (gw_symm _ _ _) (fun _ _ ↦ Iff.rfl)
     (hw_deg π p) (hw_boundary hC hn π p hq)
   rw [SimpleGraph.Subgraph.isPerfectMatching_iff] at hM
   have hex : ∀ v, ∃ w, M.Adj v w := fun v ↦ (hM v).exists

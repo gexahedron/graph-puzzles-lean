@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S10Statements
 /-!
 # Signed permutation snarks: counting boundary edges and breaks (Section 10)
 
-`s10BdStatement` is equation (77). `s10BreakBoundStatement` is the count of breaks used three times
+`s10BdStatement` is equation (78). `s10BreakBoundStatement` is the count of breaks used three times
 in the proof of Lemma 10.6: a break is given by its first label on `C_B`; it leaves `X`, or its
 first or its second label lies in `Y`.
 -/

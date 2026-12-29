@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S9Statements
 # Counting the components of a failed test
 
 Components of `Θ - S`, the prescribed bits of the ends, and the paragraph *The components* of the
-proof of Lemma 9.11: `components` is the common form of (67) and (68) for both kinds of tests.
+proof of Lemma 9.11: `components` is the common form of (65) and (66) for both kinds of tests.
 -/
 
 namespace GraphPuzzles
@@ -182,7 +182,7 @@ theorem cost_z (hCount : S9CountStatement) (hV : Θ.Valid) (hz : Θ.hasZ = true)
   omega
 
 open Classical in
-/-- **(67)**, **(68)** in a common form: all components are odd, `z ∉ S`, and the sum of the
+/-- **(65)**, **(66)** in a common form: all components are odd, `z ∉ S`, and the sum of the
 excesses plus `2 (a(S) + w(S))` is `2`, or `0` if `z` is present and `{z}` is not a component. -/
 theorem components (hCount : S9CountStatement) (hBound : S9CostBoundStatement) (hG : Θ.Good)
     (hQc : Θ.Q.card = if Θ.hasZ then 2 else 3) {S : Finset (TV ι)} (hQ : Θ.Q ⊆ S)

@@ -7,7 +7,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S9ArcList
 /-!
 # The choice of `E` and `F`, and the parities of the tests
 
-Equations (58), (59), (61), (62) of the paper: `s9ArcStatement`, `s9TestGoodStatement`,
+Equations (57), (58), (60), (61) of the paper: `s9ArcStatement`, `s9TestGoodStatement`,
 `s9EvenStatement`.
 -/
 
@@ -29,7 +29,7 @@ theorem row_split (T : Strip ι) {x y : ι} (hx : x ∈ T.α) (hy : y ∈ T.α) 
   conv_lhs => rw [← List.take_append_drop ((labelsAfter T.β x).idxOf y) (labelsAfter T.β x),
     List.drop_eq_getElem_cons hk, List.getElem_idxOf hk]
 
-/-- **(59)** and the choice of `E` and `F`. -/
+/-- **(58)** and the choice of `E` and `F`. -/
 theorem s9ArcStatement (hBit : S9BreakBitStatement) : S9ArcStatement := by
   intro ι _ T x y hn hx hy hxy hadj
   have hxβ : x ∈ T.β := T.mem_β_iff.mpr hx
@@ -282,7 +282,7 @@ theorem testE_good (hBit : S9BreakBitStatement) (hNorm : S9NormaliseStatement) (
     · exact d1
     · exact head_ne_getLast nE eE (by omega)
 
-/-- **(58)**, **(61)**, **(62)**. -/
+/-- **(57)**, **(60)**, **(61)**. -/
 theorem s9TestGoodStatement (hBit : S9BreakBitStatement) (hNorm : S9NormaliseStatement) :
     S9TestGoodStatement := by
   intro ι _ T hn h5

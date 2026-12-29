@@ -70,7 +70,7 @@ theorem labels_isBlockAt (h : 1 ≤ T.len) : T.IsBlockAt T.labels 0 0 := by
   · rw [Strip.segB, hc, List.drop_zero, ← hB, List.take_length]
     exact (List.toFinset_eq_of_perm _ _ T.perm).symm
 
-/-- Equation (5.1). -/
+/-- Equation (13). -/
 theorem tOdd_labels (hS : BlockSumStatement) (h : 1 ≤ T.len) {t : ι → Bool} {lam : ℤˣ}
     (ht : T.HasMult t lam) :
     Strip.tOdd t T.labels ↔ Odd (T.labels.filter fun i ↦ T.ρ i ≠ lam).card := by

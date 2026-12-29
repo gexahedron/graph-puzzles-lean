@@ -10,7 +10,7 @@ public import GraphPuzzles.SignedPermutationSnarks.StatementsInduction
 
 One `def …Statement : Prop` for every lemma and every step of Section 11. Statements whose proof
 does not use shores have the hypothesis `T.S11Geo`, the others `T.S11Base`; both follow from
-(H1)–(H4), `D ≥ 5` and the failure of all tests (`S11BaseStatement`).
+(H1), (H3), (H4), `D ≥ 5` and the failure of all tests (`S11BaseStatement`).
 -/
 
 namespace GraphPuzzles
@@ -20,13 +20,13 @@ namespace SignedPermutationSnarks
 
 /-- **Lemma 10.5 (a)** = (S1). -/
 def S11NeedBoundaryStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     ∀ X ⊆ T.labels, (X.Nonempty → X ≠ T.labels → 4 ≤ (T.S11bd X).card) ∧
       (2 ≤ X.card → X.card + 2 ≤ T.len → 6 ≤ (T.S11bd X).card)
 
 /-- **Lemma 10.5 (b)** = (S2). -/
 def S11NeedTightStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     ∀ X, T.S11Tight X →
       ((T.S11numRuns false X = 1 ∧ T.S11numRuns true X = 2) ∨
         (T.S11numRuns false X = 2 ∧ T.S11numRuns true X = 1)) ∧
@@ -34,25 +34,25 @@ def S11NeedTightStatement : Prop :=
 
 /-- **Lemma 10.5 (c)** = (S3). -/
 def S11NeedBitsStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     ∀ X ⊆ T.labels, T.S11Conn X → ∀ κ κ', T.S11BitsFor X κ → T.S11BitsFor X κ' →
       (∀ i ∈ X, κ i = κ' i) ∨ ∀ i ∈ X, κ i ≠ κ' i
 
 /-- **Lemma 10.6** for the test at `r` in the direction `d`. -/
 def S11NeedShoreRStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     ∀ (d : Bool), ∀ r ∈ T.α, T.bitR r = true → ¬ (T.testR d r).Succeeds → ∃ X, T.S11ShoreR d r X
 
 /-- **Lemma 10.6** for the test at an edge of `C_A`. -/
 def S11NeedShoreEStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     ∀ x ∈ T.α, ¬ (T.testE x).Succeeds → ∃ X, T.S11ShoreE x X
 
 /-! ## The graph `H` -/
 
 /-- The standing facts of the section. -/
 def S11BaseStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     T.S11AllFail → T.S11Base
 
 /-- The four neighbours of a label, and the four edges at a label. -/

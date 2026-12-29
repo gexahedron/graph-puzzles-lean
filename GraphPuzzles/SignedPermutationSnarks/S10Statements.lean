@@ -9,8 +9,8 @@ public import GraphPuzzles.SignedPermutationSnarks.S10Defs
 
 One `def …Statement : Prop` for every lemma and every reusable step of Section 10. Lemma numbers
 are those of the paper. The statements that carry (H1), (H3), (H4) are `S10OpenStatement`,
-`S10TransStatement`, `S10SetsStatement` and `S10ShoreStatement`; none of them uses (H2). Proposition
-10.3 is `ThreeStatement` in `StatementsInduction.lean`.
+`S10TransStatement`, `S10SetsStatement` and `S10ShoreStatement`. Proposition 10.3 is
+`ThreeStatement` in `StatementsInduction.lean`.
 -/
 
 namespace GraphPuzzles
@@ -18,7 +18,7 @@ namespace SignedPermutationSnarks
 
 /-! ## Cyclic orders given by lists -/
 
-/-- (77) for one rim, and the remarks around it: the number of edges of the circuit `l` that leave
+/-- (78) for one rim, and the remarks around it: the number of edges of the circuit `l` that leave
 `X` is twice the number of runs; `X` and its complement have the same number of runs; the arcs are
 the sets with one run. -/
 def S10CrossStatement : Prop :=
@@ -118,7 +118,7 @@ def S10AGeoStatement : Prop :=
       T.S10X Θ K = {x, cycNext T.α x}
 
 /-- The positions of the labels of the `B`-runs, translated into arcs of `C_B`; the
-labels `r` or `x`, `y` and, in a test at `r`, the neighbours of `r` along `B` (80). -/
+labels `r` or `x`, `y` and, in a test at `r`, the neighbours of `r` along `B` (81). -/
 def S10BGeoStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (Θ : TestGraph ι) (S K : Finset (TV ι)),
     T.S10Fail Θ S K →
@@ -150,7 +150,7 @@ def S10ArcsRStatement : Prop :=
       Even (T.S10X (T.testR d r) K).card ∧
       ∃ c, Even c ∧ S10ArcPos (dirRow d T.α) (T.S10X (T.testR d r) K) r c
 
-/-- The parity count used twice (Proposition 10.3, two even `A`-runs; Lemma 10.6, Case 3 (ii)): if
+/-- **Lemma 10.2 (d)**, used twice (Proposition 10.3, two even `A`-runs; Lemma 10.6, Case 3 (ii)): if
 `K` has two `A`-runs and `κ` gives bits for `I = L_A = L_B`, then the `A`-runs are odd and `κ` is
 constant on `I`. -/
 def S10ParityStatement : Prop :=
@@ -201,7 +201,7 @@ def S10BitRunStatement : Prop :=
 
 /-! ## Tight sets and balanced sets -/
 
-/-- **(77)**. -/
+/-- **(78)**. -/
 def S10BdStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (X : Finset ι), X ⊆ T.labels →
     T.S10bd X = 2 * S10runs T.α X + 2 * S10runs T.β X ∧
@@ -272,7 +272,7 @@ def S10Case3IIIStatement : Prop :=
     r ∈ T.α → T.bitR r = true → T.S10Fail (T.testR d r) S K → (T.testR d r).S10Two K →
     T.S10PropIII d r (T.labels \ (T.testR d r).S10LB K)
 
-/-- *Case 4*, (4a)–(4c) and **(83)**: one `A`-run, with the label set `J = L_A`. -/
+/-- *Case 4*, (4a)–(4c) and **(82)**: one `A`-run, with the label set `J = L_A`. -/
 def S10Case4JStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (Θ : TestGraph ι) (S K : Finset (TV ι)),
     T.S10Simple → T.S10Fail Θ S K → Θ.S10One K →

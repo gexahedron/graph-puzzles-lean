@@ -50,8 +50,9 @@ def S6IntervalStatement : Prop :=
 /-- **Lemma 6.1.** -/
 def S6OverlapStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (I J : Finset ι),
-    T.IsCommonInterval I → T.IsCommonInterval J → (I ∩ J).Nonempty → I ∪ J ≠ T.labels →
-    T.IsCommonInterval (I ∩ J) ∧ T.IsCommonInterval (I ∪ J) ∧
+    T.IsCommonInterval I → T.IsCommonInterval J →
+    ((I ∩ J).Nonempty → I ∪ J ≠ T.labels →
+      T.IsCommonInterval (I ∩ J) ∧ T.IsCommonInterval (I ∪ J)) ∧
     (¬ I ⊆ J → ¬ J ⊆ I → T.IsCommonInterval (I \ J) ∧ T.IsCommonInterval (J \ I))
 
 /-- Common intervals after several disjoint common intervals are replaced by single labels: `K`

@@ -140,7 +140,7 @@ structure S11ShoreR (d : Bool) (r : ι) (X : Finset ι) : Prop where
   mem_dir : cycNext (dirRow d T.α) r ∈ X
   ii : ¬ T.S11PutsInside X
   iii : ∀ v p, T.BAdj r v → T.bitR v = false → T.S11nbrsOn false X v = {p} →
-    (T.S11nbrsOn true X v).card = 1 → ∀ d' : Bool, p = cycNext (dirRow d' T.α) v →
+    ∀ d' : Bool, p = cycNext (dirRow d' T.α) v →
       (Even (((dirRow d' T.α).rotate ((dirRow d' T.α).idxOf v)).idxOf r) ↔ d' = d)
 
 /-- `X` is a shore of the test at the edge of `C_A` from `x` to the next label. In `ii` the last

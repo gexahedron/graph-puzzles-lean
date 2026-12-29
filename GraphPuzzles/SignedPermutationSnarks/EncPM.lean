@@ -136,7 +136,7 @@ theorem hh_ne (j : ℕ) (c : Bool) : hh j c ≠ 0 := by
   unfold hh
   rcases neg_one_pow_eq_or (ZMod 5) j with h | h <;> rw [h] <;> cases c <;> decide
 
-/-- Equation (4.2). -/
+/-- Equation (4). -/
 theorem hh_incr (j : ℕ) (a b : Bool) (h : ¬ (a = true ∧ b = true)) :
     hh (j + 1) b - hh j a = (-1) ^ (j + a.toNat + b.toNat) := by
   unfold hh

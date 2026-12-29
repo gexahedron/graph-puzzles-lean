@@ -12,7 +12,7 @@ public import Mathlib.Tactic.FinCases
 
 * `isCS_append`: a current system on the strip of an initial block is continued over the
   remaining labels.
-* `s7ArrayStatement`: the rows of (7.1) and (7.2) satisfy the conditions of the paper.
+* `s7ArrayStatement`: the rows of (27) and (28) satisfy the conditions of the paper.
 * `s7PentOddStatement`, `s7PentEvenStatement`: Lemma 7.4 (a) and (b).
 -/
 
@@ -34,7 +34,7 @@ theorem evenRowsMinus : ∀ j, S7EvenRow j (s7QMinus j) (s7MinusX j) (s7MinusY j
   unfold S7EvenRow
   decide +kernel
 
-/-- The rows of the arrays (7.1) and (7.2) satisfy the conditions checked in the paper. -/
+/-- The rows of the arrays (27) and (28) satisfy the conditions checked in the paper. -/
 theorem s7ArrayStatement : S7ArrayStatement :=
   ⟨oddRows, fun j ↦ ⟨evenRowsPlus j, evenRowsMinus j⟩⟩
 
@@ -200,7 +200,7 @@ theorem cons5_delta (X : Fin 5 → ZMod 5) (i : Fin 5) :
     cons5 2 X (i.val + 1) - cons5 2 X i.val = s7Delta X i := by
   fin_cases i <;> rfl
 
-/-- Lemma 7.4 (b) for one row of the array (7.2). -/
+/-- Lemma 7.4 (b) for one row of the array (28). -/
 theorem closed_of_evenRow (T : Strip ι) {A B : List ι} (c : Fin 5 → ι) (j : Fin 5)
     (hAB : A.toFinset = B.toFinset) (hα : T.α = A ++ [c 0, c 1, c 2, c 3, c 4])
     (hβ : T.β = B ++ [c (j + 2), c (j + 4), c (j + 1), c (j + 3), c j])

@@ -29,7 +29,7 @@ theorem sum_card_parity (S : Finset (Finset ι)) :
       rw [Nat.not_even_iff] at h
       omega
 
-/-- Equation (4.8) for one row, at a rank `j` that is not inside a block. -/
+/-- Equation (12) for one row, at a rank `j` that is not inside a block. -/
 theorem ent_parity {𝒥 : Finset (Finset ι)} {l : List ι} (hl : l.Nodup)
     (hJ : ∀ J ∈ 𝒥, ∃ p, RowAt l J p) (hd : ∀ J ∈ 𝒥, ∀ J' ∈ 𝒥, J ≠ J' → Disjoint J J')
     {j : ℕ} (hj : j ≤ l.length)
@@ -80,7 +80,7 @@ theorem ent_parity {𝒥 : Finset (Finset ι)} {l : List ι} (hl : l.Nodup)
   · intro J h J' h' hne
     exact hd J (Finset.mem_filter.mp h).1 J' (Finset.mem_filter.mp h').1 hne
 
-/-- Equation (4.8) for one row. -/
+/-- Equation (12) for one row. -/
 theorem pos_row {𝒥 : Finset (Finset ι)} {l : List ι} (hl : l.Nodup)
     (hJ : ∀ J ∈ 𝒥, ∃ p, RowAt l J p) (hd : ∀ J ∈ 𝒥, ∀ J' ∈ 𝒥, J ≠ J' → Disjoint J J') :
     (∀ i ∈ l, (∀ J ∈ 𝒥, i ∉ J) → (Strip.entriesBefore 𝒥 l i +

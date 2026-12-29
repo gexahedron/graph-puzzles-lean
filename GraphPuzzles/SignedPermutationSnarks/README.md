@@ -33,7 +33,7 @@ from the stated graph and signature hypotheses.
 | Lemma 7.2 | `lemma_7_2` | the base of the induction (length 3) |
 | Lemma 7.6 | `lemma_7_6` | a standard replacement with more than one break |
 | Proposition 8.1 | `proposition_8_1` | a doubly odd interval |
-| Proposition 10.3 | `proposition_10_3` | exactly three breaks |
+| Proposition 10.3 | `proposition_10_3` | the closed current system for exactly three breaks. The proof rules out failure of every test. |
 | Proposition 11.1 | `proposition_11_1` | at least five breaks |
 | Lemmas 2.3 (a), 2.8, 2.9, 3.1, 4.1, 4.2, 7.1 | `lemma_2_3_a`, `lemma_2_8`, `lemma_2_9`, `lemma_3_1`, `lemma_4_1`, `lemma_4_2`, `lemma_7_1` | the tools; their statements are spelled out in `Statements.lean` |
 
@@ -57,7 +57,7 @@ from the stated graph and signature hypotheses.
   `swap`; `breaks` (the number `D`); `Colourable`.
 * The matching graph `H(T, t)` (`MV`, `MAdj`, `HasPM`), multipliers, obstructions, compressed
   rows; segment problems (`Seg`, `SegProblem`).
-* `DefsInduction.lean`: the hypotheses (H1)–(H4) of Sections 8–11 as `Strip.H1`, …, `Strip.H4`,
+* `DefsInduction.lean`: the hypotheses (H1)–(H4) of Sections 7–11 as `Strip.H1`, …, `Strip.H4`,
   standard replacements, doubly odd intervals, and `PNAt` (the conclusion of Proposition 2.6).
 
 ## Layout
@@ -87,8 +87,18 @@ from the stated graph and signature hypotheses.
   the negative edges of the signature `η` is `S11SwitchStatement`.
 * Tutte's theorem and Hall's theorem are taken from Mathlib; the integral max-flow min-cut
   theorem in the form used in Section 5 is proved here (`Mfmc*.lean`).
-* The route of the paper is kept. Individual steps are sometimes carried out differently, for
-  example: an arc of a cyclic row is handled without cutting the rims (Section 6); in Lemma 7.1
-  the breaks are counted from the list of ratios, without the switching class; a symmetric case
-  is obtained by one reversal; in Step 7 of Lemma 11.4 two maximal sets suffice; some bounds
-  such as `|T| ≥ 3` in Lemma 10.6 come from a parity count. Proposition 10.3 does not use (H2).
+* The route of the paper is kept, and the statements have the hypotheses of the paper. Some
+  steps are carried out differently where this is shorter in Lean, with the same content. In
+  Lemma 2.1 the switching set is written down at once. In Lemma 4.2 the graph `H(T, t)` gets two
+  auxiliary vertices, one for each row, in all three parts. In Lemma 6.6 the double count is
+  written with signed indicators. In Lemma 7.1 the breaks are counted from the list of ratios,
+  without the switching class. In Lemma 9.11 the equations (65) and (66) are one statement. In
+  Proposition 10.3 the runs are counted instead of cutting the path at the transitions, and
+  Case 2 of Lemma 10.6 is a special case of the geometry with two runs. In Lemma 11.5 (b) the
+  path of unmarked `A`-edges is not built; its two consequences are proved directly. In
+  Lemma 11.6 the periodicity of the sequence of states is not used, and the choice of `x` in
+  Proposition 11.1 is checked by cases on `n mod 3`.
+* Some intermediate statements are proved in a stronger form than the paper states: the
+  lifting of Lemma 2.7 for every simple cubic graph of even order with the cut property of
+  Lemma 2.3 (a), and Case 1 of Lemma 11.4 for any two balanced tight sets. Lemma 9.5 (b) keeps
+  the hypothesis `D = 3` of the paper, although the proof does not use it.

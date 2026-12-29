@@ -19,9 +19,9 @@ namespace S11Fin
 theorem fiveStatement (hBase : S11BaseStatement) (hState : S11StateStatement)
     (hMove : S11MoveStatement) (hForced : S11ForcedStatement) (hFlow : S11FlowStatement)
     (hTest : S9TestFlowStatement) : FiveStatement := by
-  intro ι _ T h1 h2 h3 h4 h5
+  intro ι _ T h1 h3 h4 h5
   by_cases hF : T.S11AllFail
-  · have hB := hBase ι T h1 h2 h3 h4 h5 hF
+  · have hB := hBase ι T h1 h3 h4 h5 hF
     have hD := hForced ι T hB.toS11Geo (hMove ι T hB) (hState ι T hB)
     have hodd := h1.odd
     have hfive := h1.five

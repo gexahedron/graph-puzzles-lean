@@ -38,7 +38,7 @@ def S9BreakBitStatement : Prop :=
     (∀ i ∈ T.α, (T.IsBreakAt (T.rkB i) ↔ T.bitR i = T.bitR (cycNext T.β i))) ∧
     ∀ r ∈ T.α, T.breaks = eqCount T.bitR (r :: labelsAfter T.β r ++ [r])
 
-/-- **(53)**: the normalisation of the bits. -/
+/-- **(52)**: the normalisation of the bits. -/
 def S9NormaliseStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), Odd T.len →
     (T.labels.filter fun i ↦ T.bitR i = true).card % 2 = (T.len / 2) % 2
@@ -75,7 +75,7 @@ def S9NoIntervalStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     (¬ ∃ J, T.IsNontrivialCI J) ∧ T.NoCommonAdj
 
-/-- **(55)** and the remarks after it. The first two assertions hold for every `D`. -/
+/-- **(54)** and the remarks after it. The first two assertions hold for every `D`. -/
 def S9ThreeBitsStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), Odd T.len →
     T.breaksOfBit true + T.breaksOfBit false = T.breaks ∧
@@ -96,7 +96,7 @@ def S9ThreeBStatement : Prop :=
 
 /-! ## The tests -/
 
-/-- **(59)**, **(61)** and the choice of `E` and `F`. The row of `C_B`, read from `x`, is
+/-- **(58)**, **(60)** and the choice of `E` and `F`. The row of `C_B`, read from `x`, is
 `x, E, y, F reversed` or `x, F, y, E reversed`. -/
 def S9ArcStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (x y : ι), Odd T.len → x ∈ T.α → y ∈ T.α →
@@ -111,8 +111,8 @@ def S9ArcStatement : Prop :=
     Even ((T.arcE x y).length + (T.bitR x).toNat + (T.bitR y).toNat) ∧
     Odd ((T.arcF x y).length + (T.bitR x).toNat + (T.bitR y).toNat)
 
-/-- **(58)**, **(61)**, **(62)** and the parity facts used later: every test graph is good; there is
-no conflict in a test at a label, and in a test at an edge there is one exactly in the case (61). -/
+/-- **(57)**, **(60)**, **(61)** and the parity facts used later: every test graph is good; there is
+no conflict in a test at a label, and in a test at an edge there is one exactly in the case (60). -/
 def S9TestGoodStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), Odd T.len → 5 ≤ T.len →
     (∀ d r, r ∈ T.α → T.bitR r = true → (T.testR d r).Good ∧ ¬ (T.testR d r).Conflict) ∧
@@ -174,7 +174,7 @@ def S9CountStatement : Prop :=
       (if TV.z ∈ S then 2 else 0) = 4 * S.card + 4) ∧
     ∀ S, Θ.endsIn S = (Θ.ones.filter fun x ↦ decide (x ∈ S)).length + Θ.zerosIn S
 
-/-- **(65)**. It holds for every set `K` of vertices, because `numRunsA K = 0` if `K` contains
+/-- **(64)**. It holds for every set `K` of vertices, because `numRunsA K = 0` if `K` contains
 the circuit `Z`. -/
 def S9CostStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (Θ : TestGraph ι), Θ.Valid → ∀ K ⊆ Θ.verts,

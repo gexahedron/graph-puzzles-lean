@@ -154,7 +154,7 @@ end Lists
 theorem s10Case3IIIStatement (hShift : S10ShiftStatement) (hA : S10AGeoStatement)
     (hB : S10BGeoStatement) (hArcs : S10ArcsStatement) (hArcsR : S10ArcsRStatement)
     (hFirst : S10FirstStatement) (hRev : S10RevStatement) : S10Case3IIIStatement := by
-  intro ι _ T d r S K hr hbr hF hTwo d' v hadj hbv hnext hprev _
+  intro ι _ T d r S K hr hbr hF hTwo d' v hadj hbv hnext hprev
   obtain ⟨hz, p, ℓ, p', ℓ', k, m, hAA⟩ := id hTwo
   obtain ⟨hruns, hpar, -, -, -, hfull⟩ := hAA
   have hnA : T.α.Nodup := T.nodup

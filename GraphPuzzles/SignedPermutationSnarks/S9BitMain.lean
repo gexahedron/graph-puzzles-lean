@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.ApiMain
 /-!
 # The bits of the all-negative form (Section 9)
 
-Lemma 9.4, the normalisation (53), its uniqueness, and the count (55) for the breaks of each bit.
+Lemma 9.4, the normalisation (52), its uniqueness, and the count (54) for the breaks of each bit.
 -/
 
 namespace GraphPuzzles
@@ -38,7 +38,7 @@ theorem card_flip (s : Finset ι) (f : ι → Bool) :
   rw [add_comm, ← Finset.card_filter_add_card_filter_not (s := s) (fun i ↦ f i = true)]
   congr 2
 
-/-- **(53)**. -/
+/-- **(52)**. -/
 theorem s9NormaliseStatement : S9NormaliseStatement := by
   intro ι _ T hT
   have hc := card_flip T.labels T.rawBit
@@ -285,7 +285,7 @@ theorem sum_rowInt_succ {T : Strip ι} :
     rw [rowInt, rowInt, rowBit, rowBit, Nat.mod_self, Nat.zero_mod]
   omega
 
-/-- The count before (55): `d_1 - d_0 = 2 ∑ R_i - n`. -/
+/-- The count before (54): `d_1 - d_0 = 2 ∑ R_i - n`. -/
 theorem breaksOfBit_sub {T : Strip ι} (hT : Odd T.len) :
     (T.breaksOfBit true : ℤ) - T.breaksOfBit false =
       2 * ((T.labels.filter fun i ↦ T.bitR i = true).card : ℤ) - T.len := by
@@ -333,7 +333,7 @@ theorem exists_bAdj {T : Strip ι} (hT : Odd T.len) (h3 : 3 ≤ T.len) {b : Bool
   · rw [Nat.mod_eq_of_lt h] at hkj; omega
   · rw [show k + 1 = T.len by omega, Nat.mod_self] at hkj; omega
 
-/-- **(55)** and the remarks after it. -/
+/-- **(54)** and the remarks after it. -/
 theorem s9ThreeBitsStatement : S9ThreeBitsStatement := by
   intro ι _ T hT
   have h1 := breaksOfBit_add hT

@@ -214,9 +214,9 @@ theorem overlap_sdiff {T : Strip ι} {I J : Finset ι} (hI : T.IsCommonInterval 
 
 /-- **Lemma 6.1.** -/
 theorem s6OverlapStatement : S6OverlapStatement := by
-  intro ι _ T I J hI hJ hne hu
-  obtain ⟨h1, h2⟩ := overlap_inter hI hJ hne hu
-  exact ⟨h1, h2, fun h3 h4 ↦ ⟨overlap_sdiff hI hJ h3 h4, overlap_sdiff hJ hI h4 h3⟩⟩
+  intro ι _ T I J hI hJ
+  exact ⟨fun hne hu ↦ overlap_inter hI hJ hne hu,
+    fun h3 h4 ↦ ⟨overlap_sdiff hI hJ h3 h4, overlap_sdiff hJ hI h4 h3⟩⟩
 
 /-- An arc inside a proper interval of ranks is an interval of ranks. -/
 theorem conv_of_nc {T : Strip ι} {I J : Finset ι} {p q : ℕ} (hI : T.IsBlockAt I p q)

@@ -88,10 +88,10 @@ theorem s11TwiceStatement (hN : S11NeighbourStatement) : S11TwiceStatement := by
     rcases (((hN ι T hn hs v hvα).1 false).2.2.2.2.2.2.2 p).1 hvp with e | e
     · exact ⟨true, e⟩
     · exact ⟨false, e.trans (cycNext_reverse T.nodup hvα).symm⟩
-  obtain ⟨a₁, b₁⟩ := nbrsOn_of_nbrs hs hvp hvr e₁
-  obtain ⟨a₂, b₂⟩ := nbrsOn_of_nbrs hs hvp hvr e₂
-  have i₁ := h₁.iii v p hrv hv a₁ (by rw [b₁, Finset.card_singleton]) d' hd'
-  have i₂ := h₂.iii v p hrv hv a₂ (by rw [b₂, Finset.card_singleton]) d' hd'
+  obtain ⟨a₁, -⟩ := nbrsOn_of_nbrs hs hvp hvr e₁
+  obtain ⟨a₂, -⟩ := nbrsOn_of_nbrs hs hvp hvr e₂
+  have i₁ := h₁.iii v p hrv hv a₁ d' hd'
+  have i₂ := h₂.iii v p hrv hv a₂ d' hd'
   have := i₁.symm.trans i₂
   cases d' <;> simp at this
 

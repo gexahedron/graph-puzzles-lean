@@ -9,7 +9,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S10Statements
 # Signed permutation snarks: Case 4 of the proof of Lemma 10.6, the label set `J`
 
 If `K` has one `A`-run, then one of (4a), (4b), (4c) holds for `J = L_A` and `L_B`, and `J` has at
-least three labels, at least two labels are outside `J`, and `J` has exactly two `B`-runs (83).
+least three labels, at least two labels are outside `J`, and `J` has exactly two `B`-runs (82).
 -/
 
 namespace GraphPuzzles
@@ -143,7 +143,7 @@ theorem card_LA_ne_one {Θ : TestGraph ι} {S K : Finset (TV ι)} (hG : Θ.Good)
     rw [hnb a ha.1 ha.2, hnb b hb'.1 hb'.2]
   omega
 
-/-- **Case 4** of the proof of Lemma 10.6: (4a)–(4c) and (83). -/
+/-- **Case 4** of the proof of Lemma 10.6: (4a)–(4c) and (82). -/
 theorem s10Case4JStatement (hA : S10AGeoStatement) (hB : S10BGeoStatement)
     (hC : S10ArcsStatement) (hEr : S10EraseArcStatement) : S10Case4JStatement := by
   intro ι _ T Θ S K hS hF ⟨hz, hshape⟩

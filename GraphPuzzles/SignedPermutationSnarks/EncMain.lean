@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.EncPos
 /-!
 # Section 4: currents from perfect matchings, and counting along compressed rows
 
-Lemma 4.1 and the equations (4.4), (4.7), (4.8).
+Lemma 4.1 and the equations (6), (11), (12).
 -/
 
 namespace GraphPuzzles
@@ -37,7 +37,7 @@ theorem odd_sum {ι : Type} [DecidableEq ι] (J : Finset ι) (g : ι → ℕ) :
       rw [Nat.odd_iff]
       omega
 
-/-- Equation (4.4). -/
+/-- Equation (6). -/
 theorem blockSumStatement : BlockSumStatement := by
   intro ι _ T t lam J p q hmult hJ
   have hA := blockA T hJ
@@ -52,7 +52,7 @@ theorem blockSumStatement : BlockSumStatement := by
     h2, h3, ← Finset.card_filter, Nat.mul_add, Nat.odd_iff, Nat.odd_iff]
   omega
 
-/-- Equation (4.7) and the remark after it. -/
+/-- Equation (11) and the remark after it. -/
 theorem altStatement : AltStatement := by
   intro ι _ T t c c' e e' 𝒥 sα sβ hne h
   have hA : ∀ J ∈ 𝒥, ∃ p, RowAt T.α J p := fun J hJ ↦ by
@@ -76,7 +76,7 @@ theorem altStatement : AltStatement := by
   · rw [numEntries_eq 𝒥 (nodupB T) hB]
     exact b2
 
-/-- Equation (4.8). -/
+/-- Equation (12). -/
 theorem posStatement : PosStatement := by
   intro ι _ T 𝒥 hbl hd
   obtain ⟨a1, a2⟩ := pos_row T.nodup (fun J hJ ↦ by

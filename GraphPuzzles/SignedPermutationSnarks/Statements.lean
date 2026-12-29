@@ -128,7 +128,7 @@ def IntervalBlockStatement : Prop :=
 /-- **Lemma 3.1.** `w` is a symmetric weight function, positive exactly on the edges. -/
 def WeightedStatement : Prop :=
   ∀ (V : Type) [Fintype V] [DecidableEq V] (H : SimpleGraph V) (w : V → V → ℕ) (d : ℕ),
-    Even (Fintype.card V) → 1 ≤ d → (∀ a b, w a b = w b a) → (∀ a b, 0 < w a b ↔ H.Adj a b) →
+    1 ≤ d → (∀ a b, w a b = w b a) → (∀ a b, 0 < w a b ↔ H.Adj a b) →
     (∀ a, ∑ b, w a b = d) → (∀ X : Finset V, Odd X.card → d ≤ ∑ a ∈ X, ∑ b ∈ Xᶜ, w a b) →
     ∃ M : H.Subgraph, M.IsPerfectMatching
 
@@ -144,7 +144,7 @@ def EncodeStatement : Prop :=
     T.HasPM t (T.endSet c c' e e') →
     T.Extends (d * hh 0 c) (d * hh T.len c') (sg lam * d * hh 0 e) (sg lam * d * hh T.len e')
 
-/-- Equation (4.4): the parity of `t` on a block, for `t` with multiplier `lam`. -/
+/-- Equation (6): the parity of `t` on a block, for `t` with multiplier `lam`. -/
 def BlockSumStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (t : ι → Bool) (lam : ℤˣ) (J : Finset ι) (p q : ℕ),
     T.HasMult t lam → T.IsBlockAt J p q →
@@ -170,7 +170,7 @@ def FourCStatement : Prop :=
      (¬ T.HasPM t (T.endSet true false true true) ∧ ¬ T.HasPM t (T.endSet false true true true))) →
     ∃ 𝒥 sα sβ, T.IsObstruction t true true true true 𝒥 sα sβ
 
-/-- Equation (4.7) and the remark after it: `s_α` alternates along the compressed row, and
+/-- Equation (11) and the remark after it: `s_α` alternates along the compressed row, and
 the number of entries is odd if and only if the two ends of the row are both in `Q` or both
 outside `Q`. -/
 def AltStatement : Prop :=
@@ -183,7 +183,7 @@ def AltStatement : Prop :=
       sβ i = (e != decide (Odd (Strip.entriesBefore 𝒥 T.β i)))) ∧
     (Odd (Strip.numEntries 𝒥 T.α) ↔ c = c') ∧ (Odd (Strip.numEntries 𝒥 T.β) ↔ e = e')
 
-/-- Equation (4.8): positions and ranks. -/
+/-- Equation (12): positions and ranks. -/
 def PosStatement : Prop :=
   ∀ (ι : Type) [DecidableEq ι] (T : Strip ι) (𝒥 : Finset (Finset ι)),
     (∀ J ∈ 𝒥, T.IsBlock J) → (∀ J ∈ 𝒥, ∀ J' ∈ 𝒥, J ≠ J' → Disjoint J J') →

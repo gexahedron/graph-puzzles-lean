@@ -8,7 +8,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S8SecHat
 # Signed permutation snarks: the strip at `F`
 
 Section 8.4, Case 2 of the proof of Proposition 8.1: the strip `T̂` at `F` is adapted to `F`
-(`s8HatAdaptedStatement`), and the entries satisfy equation (51)
+(`s8HatAdaptedStatement`), and the entries satisfy equation (50)
 (`s8SecondStatement`).
 -/
 
@@ -382,7 +382,7 @@ theorem s8SecondStatement (hSame : S7SameStatement) (hMoves : S7MovesStatement)
         obtain ⟨w, hw, hwE⟩ := Finset.mem_image.mp m3
         exact hE𝒲 ((hW2 w (h𝒲 hw) E hEmem).2.2.2 hwE ▸ hw)
       exact fun e he e' he' ↦ ⟨key e he e' he', key e' he' e he⟩
-    -- the ratios are given by (52)
+    -- the ratios are given by (51)
     have hval : ∀ e ∈ 𝒲, ∀ i ∈ e, T.ρ i = -(-1) ^
         ((𝓛.filter fun M ↦ Even M.card ∧ (T.erase E).posA 𝓛 M < (T.erase E).posA 𝓛 e).card +
          (𝓛.filter fun M ↦ Even M.card ∧ (T.erase E).posB 𝓛 M < (T.erase E).posB 𝓛 e).card) :=

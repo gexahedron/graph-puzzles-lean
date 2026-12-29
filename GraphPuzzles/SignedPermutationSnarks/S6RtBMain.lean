@@ -159,7 +159,8 @@ theorem disjoint_of_prim (hO : S6OverlapStatement) {T : Strip ι} {P J : Finset 
       omega
     · rw [← h'] at hxP
       exact (Finset.mem_sdiff.mp hxP).2 hxJ
-  · obtain ⟨hi, -, hd⟩ := hO ι T J P hJ hP.1 ⟨x, hx⟩ hU
+  · obtain ⟨hcu, hd⟩ := hO ι T J P hJ hP.1
+    obtain ⟨hi, -⟩ := hcu ⟨x, hx⟩ hU
     have hd := (hd hJP hPJ).2
     have hc := Finset.card_sdiff_add_card_inter P J
     rw [Finset.inter_comm P J] at hc

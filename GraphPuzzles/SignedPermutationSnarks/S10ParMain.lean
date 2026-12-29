@@ -9,7 +9,7 @@ public import GraphPuzzles.SignedPermutationSnarks.S10Statements
 # Signed permutation snarks: the parity count of Section 10
 
 `s10ParityStatement`: if `K` has two `A`-runs and `κ` gives bits for `I = L_A = L_B`, then the
-`A`-runs are odd and `κ` is constant on `I` ((81), (82) and the count in Proposition 10.3).
+`A`-runs are odd and `κ` is constant on `I` (Lemma 10.2 (d), with the equations (74) and (75)).
 All counts are made in `ZMod 2`.
 -/
 
@@ -177,7 +177,7 @@ section Tests
 
 variable {ι : Type} [DecidableEq ι]
 
-/-- What the count needs from a test: (57), (60) for labels outside `F`, and consecutive labels of
+/-- What the count needs from a test: (56), (59) for labels outside `F`, and consecutive labels of
 `A` and `E` are neighbours in the display. -/
 theorem test_facts (harc : S9ArcStatement) {T : Strip ι} {Θ : TestGraph ι} (ho : Odd T.len)
     (h5 : 5 ≤ T.len) (h : T.S10Test Θ) :
@@ -380,7 +380,7 @@ theorem s10ParityStatement (harc : S9ArcStatement) (harcs : S10ArcsStatement) :
     · rw [getD_eq _ _ (show p' + j < Θ.A.length by omega),
         List.Nodup.idxOf_getElem hV.nodup]
   have h2 : (2 : ZMod 2) = 0 := by decide
-  -- (82)
+  -- (75)
   have sT : (1 : ZMod 2) = ∑ i ∈ Θ.S10LB K, (Θ.A.idxOf i : ZMod 2) +
       ∑ i ∈ Θ.S10LB K, ((T.bitR i).toNat : ZMod 2) := by
     have h1 := (ZMod.natCast_eq_one_iff_odd).2 hF.bar.odd

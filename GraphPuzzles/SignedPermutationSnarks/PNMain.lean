@@ -43,8 +43,8 @@ theorem pnStatement (hBase : BaseStatement) (hRed : ReduceStatement) (hBlk : Blo
     by_cases H3 : T.H3
     · by_cases H4 : T.H4
       · by_cases hD3 : T.breaks = 3
-        · exact Or.inl (hThree ι T H1 H2 H3 H4 hD3)
-        · refine hFive ι T H1 H2 H3 H4 ?_
+        · exact Or.inl (hThree ι T H1 H3 H4 hD3)
+        · refine hFive ι T H1 H3 H4 ?_
           obtain ⟨k, hk⟩ := hDodd
           omega
       · exact Or.inl (hBlk ι T H1 H2 H3 H4)

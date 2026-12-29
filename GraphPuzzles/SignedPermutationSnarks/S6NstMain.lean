@@ -81,8 +81,8 @@ theorem s6NestStatement (hOverlap : S6OverlapStatement) (hBasic : S6BasicStateme
   · rintro ⟨s, hs, hsI, hsJ⟩
     by_contra hn
     rw [not_or] at hn
-    obtain ⟨hcap, -, hdiff⟩ := hOverlap ι T I J hI.1 hJ.1
-      ⟨s, Finset.mem_inter.mpr ⟨hsI, hsJ⟩⟩ (union_ne hT hI hJ)
+    obtain ⟨hcu, hdiff⟩ := hOverlap ι T I J hI.1 hJ.1
+    obtain ⟨hcap, -⟩ := hcu ⟨s, Finset.mem_inter.mpr ⟨hsI, hsJ⟩⟩ (union_ne hT hI hJ)
     refine no_split hBasic hOdd hT hI (hdiff hn.1 hn.2).1 hcap
       (Finset.disjoint_sdiff_inter I J) (Finset.sdiff_union_inter I J) ?_
     intro i hi hiO
@@ -99,7 +99,8 @@ theorem s6NestStatement (hOverlap : S6OverlapStatement) (hBasic : S6BasicStateme
       obtain ⟨s, h⟩ := Finset.card_pos.mp (hA.2.2 ▸ Nat.one_pos)
       rw [Finset.mem_inter] at h
       exact hAB ⟨s, h.2, h.1, hsub h.1⟩
-    obtain ⟨hcap, -, hdiff⟩ := hOverlap ι T I J hI.1 hJ.1 hn (union_ne hT hI hJ)
+    obtain ⟨hcu, hdiff⟩ := hOverlap ι T I J hI.1 hJ.1
+    obtain ⟨hcap, -⟩ := hcu hn (union_ne hT hI hJ)
     refine no_split hBasic hOdd hT hI hcap
       (hdiff (key hI hs) (key hJ fun ⟨s, h, h1, h2⟩ ↦ hs ⟨s, h, h2, h1⟩)).1
       (Finset.disjoint_sdiff_inter I J).symm

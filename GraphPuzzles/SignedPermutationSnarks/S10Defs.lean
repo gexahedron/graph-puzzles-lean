@@ -171,11 +171,10 @@ structure S10CoreR (d : Bool) (r : ι) (X : Finset ι) : Prop extends T.S10Base 
     ∃ c, Even c ∧ S10ArcPos (dirRow d T.α) P r c
 
 /-- Property (iii) of Lemma 10.6. The label `p` of the paper is the next label after `v` in the
-direction `d'`; `r` is the only neighbour of `v` in `X` along `B`. -/
+direction `d'`; it is the only neighbour of `v` in `X` along `A`. -/
 def S10PropIII (d : Bool) (r : ι) (X : Finset ι) : Prop :=
   ∀ (d' : Bool) (v : ι), T.BAdj r v → T.bitR v = false → cycNext (dirRow d' T.α) v ∈ X →
-    cycPrev (dirRow d' T.α) v ∉ X → (∀ q ∈ X, T.BAdj v q → q = r) →
-    (Even (S10dist (dirRow d' T.α) v r) ↔ d' = d)
+    cycPrev (dirRow d' T.α) v ∉ X → (Even (S10dist (dirRow d' T.α) v r) ↔ d' = d)
 
 /-- A shore of the test at `r` in the direction `d`. -/
 structure S10ShoreR (d : Bool) (r : ι) (X : Finset ι) : Prop extends T.S10CoreR d r X where

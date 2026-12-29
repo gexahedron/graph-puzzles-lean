@@ -63,7 +63,7 @@ lemma compSet_disjoint {S : Set V} {c c' : (del H S).ConnectedComponent} (h : c 
 /-- **Lemma 3.1.** -/
 theorem weightedStatement : WeightedStatement := by
   classical
-  intro V _ _ H w d _ hd hsymm hpos hdeg hcut
+  intro V _ _ H w d hd hsymm hpos hdeg hcut
   refine SimpleGraph.tutte.mpr fun S hS ↦ ?_
   unfold SimpleGraph.IsTutteViolator at hS
   let O := (Set.toFinite (del H S).oddComponents).toFinset

@@ -28,7 +28,7 @@ theorem lift_reps (hW : SignedPermutationSnarks.WeightedStatement) {neg : E → 
     ∃ z : E → Fin 2 → ℤ, (∀ e i, z e i = r e i ∨ z e i = r e i - 5) ∧
       (∀ v, ∑ h ∈ ends G v, z h.1 h.2 = 0) ∧ (∀ e, neg e = true → z e 1 = z e 0) ∧
       (∀ e, neg e = false → z e 1 = - z e 0) := by
-  obtain ⟨M, hM⟩ := hW (HV V neg) (H R) (wt G neg r) 5 (even_card R hV) (by norm_num)
+  obtain ⟨M, hM⟩ := hW (HV V neg) (H R) (wt G neg r) 5 (by norm_num)
     (wt_symm R) (fun _ _ ↦ Iff.rfl) (wt_degree R) (fun X hX ↦ boundary_ge R hV hC hX)
   exact flow_of_matching R M hM
 

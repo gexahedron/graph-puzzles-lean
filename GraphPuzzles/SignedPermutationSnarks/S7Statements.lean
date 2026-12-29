@@ -108,7 +108,7 @@ def S7FootprintStatement : Prop :=
 
 /-! ## The exceptional display (Lemmas 7.4 and 7.5) -/
 
-/-- The rows of the arrays (7.1) and (7.2) satisfy the conditions checked in the paper. -/
+/-- The rows of the arrays (27) and (28) satisfy the conditions checked in the paper. -/
 def S7ArrayStatement : Prop :=
   (∀ r, S7OddRow (s7OddQ r) (s7OddX r) (s7OddY r)) ∧
     ∀ j, S7EvenRow j (s7QPlus j) (s7PlusX j) (s7PlusY j) ∧

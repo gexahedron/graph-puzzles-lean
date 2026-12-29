@@ -9,7 +9,7 @@ public import GraphPuzzles.Core.Tactics
 /-!
 # Section 10: the labels of the `B`-runs as arcs of `C_B`
 
-`s10BGeoStatement`: equation (80) and the `B`-side geometry used in Cases 1 to 4 of Lemma 10.6.
+`s10BGeoStatement`: equation (81) and the `B`-side geometry used in Cases 1 to 4 of Lemma 10.6.
 The circuit `C_B` is read from `r` or `x`: it is `r, E` in a test at a label, and
 `x, E, y, F reversed` or `x, F, y, E reversed` in a test at an edge (`BRow`).
 -/

@@ -86,7 +86,7 @@ theorem rank_parity (hPos : S8PosStatement) {S : Strip ι} {𝓛 : Finset (Finse
 
 /-! ## The sign formula -/
 
-/-- Equation (52) (`eq:blk:sign`). -/
+/-- Equation (51) (`eq:blk:sign`). -/
 theorem s8SignStatement (hPos : S8PosStatement) (hSum : BlockSumStatement) :
     S8SignStatement := by
   intro ι _ S 𝓛 L hreg hL hodd hconst i hi

@@ -121,7 +121,7 @@ theorem rc_two {P : ℕ → Prop} : ∀ n, rc P n = 2 →
         · obtain rfl : j = n := by omega
           exact ⟨fun h' ↦ absurd h' hn, fun h' ↦ by omega⟩
 
-/-- The parity count behind (71): `s` alternates except inside the runs of `P`. -/
+/-- The parity count behind (70): `s` alternates except inside the runs of `P`. -/
 theorem parity {P : ℕ → Prop} {s : ℕ → Bool} (hd : ∀ j, P j → s j = false) (n : ℕ)
     (hs : ∀ j, j + 1 < n → (P j ∧ P (j + 1)) ∨ s (j + 1) = !s j) :
     ∀ m < n, Even (pc P (m + 1) + rc P (m + 1) + m + (s 0).toNat + (s m).toNat)
@@ -220,7 +220,7 @@ theorem twoRuns {mk : ι → TV ι} {l : List ι} {K : Finset (TV ι)}
   rw [← at_iff hi]
   exact h6 j (List.getElem?_eq_some_iff.1 hi).1
 
-/-- (71): the parity of the number of even runs, as the parity of `|K ∩ path|` plus the number
+/-- (70): the parity of the number of even runs, as the parity of `|K ∩ path|` plus the number
 of runs. -/
 theorem alt_parity {mk : ι → TV ι} {l : List ι} {S K : Finset (TV ι)} {g g' : Bool}
     (hne : l ≠ []) (hKS : ∀ x ∈ K, x ∉ S) (h : TestGraph.AltPath mk l S K g g') :

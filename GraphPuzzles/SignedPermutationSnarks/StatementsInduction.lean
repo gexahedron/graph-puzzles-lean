@@ -30,12 +30,12 @@ def BlocksStatement : Prop :=
 
 /-- **Proposition 10.3.** -/
 def ThreeStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → T.breaks = 3 →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → T.breaks = 3 →
     T.Closed 1 (-1)
 
 /-- **Proposition 11.1.** -/
 def FiveStatement : Prop :=
-  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H2 → T.H3 → T.H4 → 5 ≤ T.breaks →
+  ∀ (ι : Type) [DecidableEq ι] (T : Strip ι), T.H1 → T.H3 → T.H4 → 5 ≤ T.breaks →
     T.PNAt
 
 /-! ## The transfer between graphs and strips -/
