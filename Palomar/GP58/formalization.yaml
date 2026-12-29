@@ -1,0 +1,113 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.8 — Nowhere-zero 5-flows on signed permutation snarks"
+  description: >-
+    A display is a pair of disjoint induced circuits covering all vertices.
+    Consider a flow-admissible signature on a loopless cubic graph with a
+    display. Suppose either that the graph has no proper 3-edge-colouring
+    or that it is cyclically 5-edge-connected and the rims have odd length.
+    The signing fails to admit a nowhere-zero integer 5-flow exactly when
+    it is isomorphic after switching to the Petersen graph with one
+    pentagon negative. Both flow numbers of that signing are six.
+
+    In the first class the flow number exceeds the circular flow number
+    by at most one. This proves the Kompišová–Máčajová bound for signed
+    permutation snarks.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C21, 05C22, 05C70]
+
+sources:
+  - title: "Graph Puzzles V.8-preview: Nowhere-zero 5-flows on signed permutation snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.10946v1
+    license: CC-BY-4.0
+    type: paper
+    relationship: formalizes
+    location: "Theorems 1.2 and 1.4 and Corollary 1.3"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. It uses the
+      Petersen calculation from the paper below. The Lean proof derives
+      it directly from the vertex equations.
+  - title: "Flow number and circular flow number of signed cubic graphs"
+    authors: ["Anna Kompišová", "Edita Máčajová"]
+    id: https://doi.org/10.1016/j.disc.2022.112917
+    type: paper
+    relationship: formalizes
+    location: "Petersen instance of Theorem 5"
+    note: >-
+      The comparison proves both flow numbers of the specified Petersen
+      signing. The gap result treats Conjecture 4 only for permutation
+      snarks. The unrestricted conjecture has counterexamples.
+
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/d3c2b8b9ebcf7068d8a58c7542d7a1efde4ef233/GraphPuzzles/SignedFlowSix
+    relationship: builds-on
+    note: >-
+      Graph Puzzles V.7 supplies the model of signed flows and results on
+      switching, isomorphisms and circular parameters below four.
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/8feaca79bf7176d5778aafd2bef260143c1bd5c4/GraphPuzzles/RemovableCircuits
+    relationship: builds-on
+    note: >-
+      Graph Puzzles IV.7 supplies the display structure and the
+      representation by two cyclically numbered rims and a permutation.
+
+status:
+  scope: >-
+    The graph has finite vertex and edge types and two numbered ends
+    per edge. Each vertex meets three ends. Flow contributions sum
+    to zero at each vertex. Contributions at the two ends of a positive
+    edge are opposite, and those of a negative edge agree. A circular
+    r-flow has magnitudes in [1,r − 1]. Admissibility requires an
+    integer k-flow for some k.
+
+    Each classification identifies the failure of a 5-flow with
+    membership in a switching and isomorphism class. In Theorem 1.4
+    every cut with a circuit on each side has at least five edges.
+    Only the first rim is explicitly required to have odd length.
+    The spokes form a perfect matching, so the rims have equal length.
+
+    The corollary asserts existence of the least feasible integer
+    parameter and of the infimum of feasible real parameters and bounds
+    their difference. The exceptional graph is given by fifteen
+    explicit edges on ten vertices with five negative edges.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    The endpoint model permits parallel edges in its ambient graph type.
+    The classification hypotheses include a display and exclude loops.
+    The comparison includes the converse in both theorems, since the
+    exceptional signing has flow number six. The corollary includes
+    existence of both parameters. The paper cites the exceptional values,
+    which form a separate comparison theorem here. Intermediate lemmas
+    may use other proofs or weaker hypotheses as detailed in the project
+    README for SignedPermutationSnarks.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude"]
+      tool_setup: >-
+        Claude developed the Lean modules in parallel from the manuscript
+        and common definitions and revised the exposition in light of
+        the formal proofs. The exact model version is unconfirmed.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex checked the text and formal statements, proved the Petersen
+        calculation in Lean and incorporated it into the proof of the gap
+        bound. Codex also prepared the comparison modules and metadata.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The manuscript is primarily AI-generated.
+review:
+  status: agent-reviewed
+  notes: >-
+    Project agents checked the mathematical argument, the translation
+    of the hypotheses and the Lean dependencies. The source includes
+    axiom checks for twenty declarations. No part of the contribution
+    has been checked and understood by a human.

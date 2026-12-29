@@ -46,10 +46,12 @@ does not establish registration.
 | IV.2 | `Palomar/GP42/comparator.json` | The prescribed matching, the exact index and the permutation corollary for proper snarks other than Petersen. |
 | IV.3 | `Palomar/GP43/comparator.json` | The five obstructions, Problem 7.9 and the critical-snark criterion. |
 | IV.7 | `Palomar/GP47/comparator.json` | Removable circuits for displays and prisms, the classification of minimal contra pairs and the weighted Petersen example. |
+| IV.9 | `Palomar/GP49/comparator.json` | Frank pairs, bipartizing matchings and their joint construction for permutation snarks. The comparison excludes running times. |
 | V.2 | `Palomar/GP52/comparator.json` | The sharp value, optimal flows up to symmetry and triangle expansions. |
 | V.3 | `Palomar/GP53/comparator.json` | The colouring theorems, the Möbius–Kantor formulation and the configuration counts. |
 | V.4 | `Palomar/GP54/comparator.json` | The lower golden inequality, the planar equality case and divisibility. Strictness for snarks assumes the four-colour theorem in Tait’s form. |
 | V.6 | `Palomar/GP56/comparator.json` | Nowhere-zero integer 5-flows for weak oddness and ordinary oddness at most four, and the cyclic cut bound for a minimum counterexample. |
+| V.8 | `Palomar/GP58/comparator.json` | The two classifications by switching and isomorphism, the Petersen flow numbers and the gap bound for signed permutation snarks. |
 
 The library audit for IV.7 also checks the rooted reduction and chord diagram results.
 To run the full Palomar preflight on one paper, select its number in the workflow

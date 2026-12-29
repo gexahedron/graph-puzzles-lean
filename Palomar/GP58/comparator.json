@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.GP58.Challenge",
+  "solution_module": "Palomar.GP58.Solution",
+  "theorem_names": [
+    "GraphPuzzles.SignedPermutationSnarks.GP58.theorem_1_2",
+    "GraphPuzzles.SignedPermutationSnarks.GP58.petersen_values",
+    "GraphPuzzles.SignedPermutationSnarks.GP58.corollary_1_3",
+    "GraphPuzzles.SignedPermutationSnarks.GP58.theorem_1_4"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
