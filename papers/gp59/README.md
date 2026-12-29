@@ -1,11 +1,24 @@
 # Graph Puzzles V.9 · Circular flow numbers of permutation snarks
 
+## Version 2
+
+The [revised paper](https://hexagonmath.org/2612.11619v2) proves the sharp
+upper bound 9/2 for all cycle permutation graphs except the Petersen graph.
+The article contains its finite tables and their derivations.
+[Replay the revised tables](nine_halves/) with Python and the standard library.
+
+## Version 1
+
+The [original article](https://hexagonmath.org/2612.11619v1)
+and its [pinned code](https://github.com/gexahedron/graph-puzzles-lean/tree/d407e84ee3956069b08472261a98a33d1dbc5cdb/papers/gp59)
+remain available. The instructions below apply to its 14/3 bound.
+
 Every cycle permutation graph other than the Petersen graph has a circular
 nowhere-zero 14/3-flow. The proof uses five finite enumerations. None of them
 depends on the number of vertices of the graph, and none involves a list of
 graphs.
 
-## Replay the paper's computations
+### Replay the version 1 computations
 
 From this directory, with Python 3.10 or later and a C++17 compiler compatible
 with GCC or Clang, run
@@ -36,7 +49,7 @@ python3 -B fourcut.py | cmp - fourcut.log
 | [corners.py](programs/corners.py) | Sections 14.3 and 14.4, Lemmas 14.4 and 14.5: the configurations with their tests, and the 54,621 combinations of records |
 | [fourcut.py](programs/fourcut.py) | Section 14.5, Lemma 13.8: the words of the shores of the Petersen graph |
 
-## Further checks
+### Further checks for version 1
 
 Three further programs repeat parts of the computations in a different way.
 Run them from the `programs` directory.

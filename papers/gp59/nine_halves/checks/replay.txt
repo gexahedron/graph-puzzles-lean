@@ -1,0 +1,50 @@
+Minority table, rows h = 0 and h = 1
+001   2 23 0 1   23 3 03/13 02/12
+010   1 34 4 4   24 0 - -
+011   13 4 04/14 04/14   4 02 1 0
+100   - 4 4 1   3 03/34 34 04
+110   2 02/24 03 24   - 0 1 2
+Disjoint palettes: 19 pairs, 11 possible P
+23   01/01.02.03.12.13/01.02.12/01.03.13/02.03.12.13/02.12/03.13   - **** - - -
+02.03   01/01.12.13.23   - - - **01 -
+12.13   01/01.02.03.23   - - - - -
+01.02.13   03.12.23   0100 01** - 0100 -
+01.03.12   02.13.23   - 01** 01** - -
+02.03.23   01   - - - - -
+12.13.23   01   - - - - -
+01.02.12.23   03.13   - 01** - - **1*
+01.03.13.23   02.12   - 01** - *1*0 -
+02.03.12.13   01   **00 - - - -
+02.03.12.13.23   01   **00 - - - -
+After the last two-move check, only the stated triangle and square remain.
+Reverse screen: 12 expanded rows and all indicated witnesses checked.
+Path cap: palette [(0, 2), (0, 3), (2, 4), (3, 4)]
+All 24 signed cases with no hole lift.
+With one positive hole: u+-+++ u+---+ u+.+.+ u+..++ v-+-.. v-+.-. v.+-.- v.+.-- w+-+++ w+.++. w--++- w..+++
+Table input agrees with the minority, palette, reverse, path and Petersen tables.
+03142 transfer 2 covered pairs 16
+03142 transfer 3 covered pairs 9
+03142 transfer 4 covered pairs 9
+14203 transfer 2 covered pairs 16
+14203 transfer 3 covered pairs 9
+14203 transfer 4 covered pairs 9
+Both Petersen closures: (4,6,2,6) extends on both sides before negation.
+02413 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+03142 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+1302 78 words, by transfer (36, 21, 0, 0, 0, 0, 0, 0, 21)
+13024 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+14203 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+2031 78 words, by transfer (36, 21, 0, 0, 0, 0, 0, 0, 21)
+20314 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+24130 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+30241 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+31420 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+41302 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+42031 92 words, by transfer (0, 12, 16, 9, 9, 9, 9, 16, 12)
+All positive certificates and the independent profile counts agree.
+List length 3 partial pairings 1 changes 1
+List length 5 partial pairings 10 changes 14
+List length 7 partial pairings 105 changes 189
+List length 9 partial pairings 1260 changes 2772
+List length 11 partial pairings 17325 changes 45045
+All checks passed.
