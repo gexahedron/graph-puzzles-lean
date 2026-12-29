@@ -1,0 +1,33 @@
+.github/workflows/palomar.yml
+  s_f6562450adbfb0::t_2af590798f65db 11,22
+Palomar/GP58/Challenge.lean
+  s_f6562450adbfb0::t_3162f12a0daffa 1-287
+Palomar/GP58/Solution.lean
+  s_f6562450adbfb0::t_ff655c5f2585c4 1-58
+Palomar/GP58/comparator.json
+  s_f6562450adbfb0::t_8754f73bd0bc88 1-15
+Palomar/GP58/formalization.yaml
+  s_f6562450adbfb0::t_900a678e7ebb69 1-113
+README.md
+  s_f6562450adbfb0::t_395b5822fc1edd 28
+VERIFICATION.md
+  s_f6562450adbfb0::t_bca9da5c5ce70b 49,54
+publication/public-manifest.json
+  s_f6562450adbfb0::t_f964aa37c3edd1 8857-8872
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "438994be5f6240d2d74cdfb5a90fca6b064317c4",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
