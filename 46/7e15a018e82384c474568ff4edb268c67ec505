@@ -1,0 +1,137 @@
+GraphPuzzles/SignedPermutationSnarks/ApiSign.lean
+  s_f6562450adbfb0::t_ebc793426f8f71 105,111
+GraphPuzzles/SignedPermutationSnarks/Claims.lean
+  s_f6562450adbfb0::t_c8d516d5af04f1 104-114
+GraphPuzzles/SignedPermutationSnarks/EasyMain.lean
+  s_f6562450adbfb0::t_aeab89ea6064c8 73
+GraphPuzzles/SignedPermutationSnarks/EncCount.lean
+  s_f6562450adbfb0::t_ffc856835e514c 234
+GraphPuzzles/SignedPermutationSnarks/EncMain.lean
+  s_f6562450adbfb0::t_f2ea08644f13d3 11,40,55,79
+GraphPuzzles/SignedPermutationSnarks/EncPM.lean
+  s_f6562450adbfb0::t_011251884069bb 139
+GraphPuzzles/SignedPermutationSnarks/EncPos.lean
+  s_f6562450adbfb0::t_c39a8d7e3ec05b 32,83
+GraphPuzzles/SignedPermutationSnarks/FourMain.lean
+  s_f6562450adbfb0::t_7536c808ed48da 10
+GraphPuzzles/SignedPermutationSnarks/LiftMain.lean
+  s_f6562450adbfb0::t_00af7beee0fbc6 31
+GraphPuzzles/SignedPermutationSnarks/NNMain.lean
+  s_f6562450adbfb0::t_d04ac0171e9047 166
+GraphPuzzles/SignedPermutationSnarks/PNMain.lean
+  s_f6562450adbfb0::t_05114fdb65a7cf 46-47
+GraphPuzzles/SignedPermutationSnarks/README.md
+  s_f6562450adbfb0::t_0dcba455912fe7 36,60,90-104
+GraphPuzzles/SignedPermutationSnarks/S10BgeMain.lean
+  s_f6562450adbfb0::t_6f9acabefb3b29 12
+GraphPuzzles/SignedPermutationSnarks/S10CjaMain.lean
+  s_f6562450adbfb0::t_72af07294e3f2c 12,146
+GraphPuzzles/SignedPermutationSnarks/S10CjbMain.lean
+  s_f6562450adbfb0::t_a8b06d57bf5230 233
+GraphPuzzles/SignedPermutationSnarks/S10CjcMain.lean
+  s_f6562450adbfb0::t_19c796c6678491 205
+GraphPuzzles/SignedPermutationSnarks/S10CntMain.lean
+  s_f6562450adbfb0::t_ccc8dc4334cf1f 11
+GraphPuzzles/SignedPermutationSnarks/S10CtcMain.lean
+  s_f6562450adbfb0::t_b4c715648b1fc3 157
+GraphPuzzles/SignedPermutationSnarks/S10Defs.lean
+  s_f6562450adbfb0::t_017aa62b100385 174,177
+GraphPuzzles/SignedPermutationSnarks/S10ParMain.lean
+  s_f6562450adbfb0::t_5dfda36a385e83 12,180,383
+GraphPuzzles/SignedPermutationSnarks/S10Statements.lean
+  s_f6562450adbfb0::t_34626d98ed201b 12-13,21,121,153,204,275
+GraphPuzzles/SignedPermutationSnarks/S10ThrMain.lean
+  s_f6562450adbfb0::t_f3f51cd6b66492 99
+GraphPuzzles/SignedPermutationSnarks/S11BasMain.lean
+  s_f6562450adbfb0::t_8c6c4a66b547ac 22,28-34,36
+GraphPuzzles/SignedPermutationSnarks/S11Defs.lean
+  s_f6562450adbfb0::t_724d91c9a4f179 143
+GraphPuzzles/SignedPermutationSnarks/S11FinMain.lean
+  s_f6562450adbfb0::t_47d5f1100ebeac 22,24
+GraphPuzzles/SignedPermutationSnarks/S11FloMain.lean
+  s_f6562450adbfb0::t_bcf253879fdc48 161,238
+GraphPuzzles/SignedPermutationSnarks/S11GraMain.lean
+  s_f6562450adbfb0::t_bf488cf8294264 11,221
+GraphPuzzles/SignedPermutationSnarks/S11NeeMain.lean
+  s_f6562450adbfb0::t_2ef1ee8110eb86 289,300,306,318,323,330,337
+GraphPuzzles/SignedPermutationSnarks/S11Statements.lean
+  s_f6562450adbfb0::t_386c8bafbe695f 13,23,29,37,43,48,55
+GraphPuzzles/SignedPermutationSnarks/S11TwiMain.lean
+  s_f6562450adbfb0::t_03e276cd6aaa6a 91-94
+GraphPuzzles/SignedPermutationSnarks/S6IntMain.lean
+  s_f6562450adbfb0::t_189a48c1ab918d 217-219
+GraphPuzzles/SignedPermutationSnarks/S6NstMain.lean
+  s_f6562450adbfb0::t_ae6651b645619e 84-85,102-103
+GraphPuzzles/SignedPermutationSnarks/S6RtBMain.lean
+  s_f6562450adbfb0::t_e27e55d6f27258 162-163
+GraphPuzzles/SignedPermutationSnarks/S6Statements.lean
+  s_f6562450adbfb0::t_95545c8fc10814 53-55
+GraphPuzzles/SignedPermutationSnarks/S7Defs.lean
+  s_f6562450adbfb0::t_361a68397ad021 14,91,93,96,99,102,106,110,114,118,122,126,135
+GraphPuzzles/SignedPermutationSnarks/S7PentMain.lean
+  s_f6562450adbfb0::t_6947af02944f48 15,37,203
+GraphPuzzles/SignedPermutationSnarks/S7RowMain.lean
+  s_f6562450adbfb0::t_873e19fa7306af 144
+GraphPuzzles/SignedPermutationSnarks/S7Statements.lean
+  s_f6562450adbfb0::t_e8dd2f202ad76d 111
+GraphPuzzles/SignedPermutationSnarks/S8AdaMain.lean
+  s_f6562450adbfb0::t_4d8e648c929606 106
+GraphPuzzles/SignedPermutationSnarks/S8Defs.lean
+  s_f6562450adbfb0::t_11ae391347ca5b 98,121
+GraphPuzzles/SignedPermutationSnarks/S8FstMain.lean
+  s_f6562450adbfb0::t_ffbefe93f1f3e5 89
+GraphPuzzles/SignedPermutationSnarks/S8PosMain.lean
+  s_f6562450adbfb0::t_f536b8cb0e10c4 14,337
+GraphPuzzles/SignedPermutationSnarks/S8SecHat.lean
+  s_f6562450adbfb0::t_e935f4cc207c34 11
+GraphPuzzles/SignedPermutationSnarks/S8SecMain.lean
+  s_f6562450adbfb0::t_90cc1d7d4a4fe9 11,385
+GraphPuzzles/SignedPermutationSnarks/S8Statements.lean
+  s_f6562450adbfb0::t_6dee1560ee404f 52,108,115,157,251,303,320,352-353,376,385
+GraphPuzzles/SignedPermutationSnarks/S8ThrMain.lean
+  s_f6562450adbfb0::t_b23a37669f315a 12,23,55
+GraphPuzzles/SignedPermutationSnarks/S8TreMain.lean
+  s_f6562450adbfb0::t_8b4da49cff7f51 12,88,296
+GraphPuzzles/SignedPermutationSnarks/S8TwoMain.lean
+  s_f6562450adbfb0::t_e7cecbdfe1e67b 192
+GraphPuzzles/SignedPermutationSnarks/S9ArcMain.lean
+  s_f6562450adbfb0::t_c4512af8f244ad 10,32,285
+GraphPuzzles/SignedPermutationSnarks/S9BitMain.lean
+  s_f6562450adbfb0::t_03b9bc4ce7b682 11,41,288,336
+GraphPuzzles/SignedPermutationSnarks/S9CntMain.lean
+  s_f6562450adbfb0::t_176a93727991b0 252
+GraphPuzzles/SignedPermutationSnarks/S9Defs.lean
+  s_f6562450adbfb0::t_b453ad0ccdcbf5 49,68
+GraphPuzzles/SignedPermutationSnarks/S9FailCount.lean
+  s_f6562450adbfb0::t_e6c4368918459b 11,185
+GraphPuzzles/SignedPermutationSnarks/S9RunMain.lean
+  s_f6562450adbfb0::t_0b768374137eb9 124,223
+GraphPuzzles/SignedPermutationSnarks/S9SglCount.lean
+  s_f6562450adbfb0::t_ee133d9b667c7e 13,68
+GraphPuzzles/SignedPermutationSnarks/S9Statements.lean
+  s_f6562450adbfb0::t_f12ad4c0c0384f 41,78,99,114-115,177
+GraphPuzzles/SignedPermutationSnarks/S9ThrCount.lean
+  s_f6562450adbfb0::t_88a1d8c8c44525 206
+GraphPuzzles/SignedPermutationSnarks/Statements.lean
+  s_f6562450adbfb0::t_beea1e1c420972 131,147,173,186
+GraphPuzzles/SignedPermutationSnarks/StatementsInduction.lean
+  s_f6562450adbfb0::t_300086915e5846 33,38
+GraphPuzzles/SignedPermutationSnarks/WtMain.lean
+  s_f6562450adbfb0::t_177f99c7ab27fe 66
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "467e15a018e82384c474568ff4edb268c67ec505",
+  "prompts": {},
+  "sessions": {
+    "s_f6562450adbfb0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27b65-ca49-7222-b544-0a7b504c2f74",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "gexahedron <3427698+gexahedron@users.noreply.github.com>"
+    }
+  }
+}
