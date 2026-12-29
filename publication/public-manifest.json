@@ -17,7 +17,8 @@
     "Graph Puzzles V.7 — Signed cubic graphs with flow number 6 and circular flow number close to 4, with the six-flow theorem as an explicit premise for the supremum upper bound",
     "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs",
     "Graph Puzzles IV.10 — Frank number of non-strong snarks",
-    "Graph Puzzles IV.11 — Seven finite checks for orientable 2-bisections of snarks of oddness 2 (Python and C++17)"
+    "Graph Puzzles IV.11 — Seven finite checks for orientable 2-bisections of snarks of oddness 2 (Python and C++17)",
+    "Graph Puzzles V.8 — Nowhere-zero 5-flows on signed permutation snarks"
   ],
   "roots": [
     "GraphPuzzles",
@@ -1448,6 +1449,226 @@
     "GraphPuzzles.SignedFlowSix.WordCode",
     "GraphPuzzles.SignedFlowSix.WordFrame",
     "GraphPuzzles.SignedFlowSix.WordMain",
+    "GraphPuzzles.SignedPermutationSnarks.AllS10",
+    "GraphPuzzles.SignedPermutationSnarks.AllS11",
+    "GraphPuzzles.SignedPermutationSnarks.AllS2to5",
+    "GraphPuzzles.SignedPermutationSnarks.AllS6",
+    "GraphPuzzles.SignedPermutationSnarks.AllS7",
+    "GraphPuzzles.SignedPermutationSnarks.AllS8",
+    "GraphPuzzles.SignedPermutationSnarks.AllS9",
+    "GraphPuzzles.SignedPermutationSnarks.ApiBlock",
+    "GraphPuzzles.SignedPermutationSnarks.ApiCS",
+    "GraphPuzzles.SignedPermutationSnarks.ApiContract",
+    "GraphPuzzles.SignedPermutationSnarks.ApiDisplay",
+    "GraphPuzzles.SignedPermutationSnarks.ApiMain",
+    "GraphPuzzles.SignedPermutationSnarks.ApiMatch",
+    "GraphPuzzles.SignedPermutationSnarks.ApiRank",
+    "GraphPuzzles.SignedPermutationSnarks.ApiRestrict",
+    "GraphPuzzles.SignedPermutationSnarks.ApiSign",
+    "GraphPuzzles.SignedPermutationSnarks.ApiSym",
+    "GraphPuzzles.SignedPermutationSnarks.AsmMain",
+    "GraphPuzzles.SignedPermutationSnarks.Audit",
+    "GraphPuzzles.SignedPermutationSnarks.Claims",
+    "GraphPuzzles.SignedPermutationSnarks.ColMain",
+    "GraphPuzzles.SignedPermutationSnarks.ColStrip",
+    "GraphPuzzles.SignedPermutationSnarks.CompBlock",
+    "GraphPuzzles.SignedPermutationSnarks.CompGlue",
+    "GraphPuzzles.SignedPermutationSnarks.CompMain",
+    "GraphPuzzles.SignedPermutationSnarks.CompRows",
+    "GraphPuzzles.SignedPermutationSnarks.CurMain",
+    "GraphPuzzles.SignedPermutationSnarks.CutFMain",
+    "GraphPuzzles.SignedPermutationSnarks.CutMain",
+    "GraphPuzzles.SignedPermutationSnarks.CycMain",
+    "GraphPuzzles.SignedPermutationSnarks.Defs",
+    "GraphPuzzles.SignedPermutationSnarks.DefsInduction",
+    "GraphPuzzles.SignedPermutationSnarks.EasyMain",
+    "GraphPuzzles.SignedPermutationSnarks.EncCount",
+    "GraphPuzzles.SignedPermutationSnarks.EncCurrents",
+    "GraphPuzzles.SignedPermutationSnarks.EncMain",
+    "GraphPuzzles.SignedPermutationSnarks.EncPM",
+    "GraphPuzzles.SignedPermutationSnarks.EncPos",
+    "GraphPuzzles.SignedPermutationSnarks.FourCut",
+    "GraphPuzzles.SignedPermutationSnarks.FourMain",
+    "GraphPuzzles.SignedPermutationSnarks.FourMatch",
+    "GraphPuzzles.SignedPermutationSnarks.FourObs",
+    "GraphPuzzles.SignedPermutationSnarks.FourShape",
+    "GraphPuzzles.SignedPermutationSnarks.FourTutte",
+    "GraphPuzzles.SignedPermutationSnarks.GlueMain",
+    "GraphPuzzles.SignedPermutationSnarks.GlueRow",
+    "GraphPuzzles.SignedPermutationSnarks.LiftBasic",
+    "GraphPuzzles.SignedPermutationSnarks.LiftCut",
+    "GraphPuzzles.SignedPermutationSnarks.LiftGraph",
+    "GraphPuzzles.SignedPermutationSnarks.LiftMain",
+    "GraphPuzzles.SignedPermutationSnarks.Main",
+    "GraphPuzzles.SignedPermutationSnarks.MfmcMain",
+    "GraphPuzzles.SignedPermutationSnarks.NNFlow",
+    "GraphPuzzles.SignedPermutationSnarks.NNGraph",
+    "GraphPuzzles.SignedPermutationSnarks.NNMain",
+    "GraphPuzzles.SignedPermutationSnarks.NetFlow",
+    "GraphPuzzles.SignedPermutationSnarks.NetMain",
+    "GraphPuzzles.SignedPermutationSnarks.NetRow",
+    "GraphPuzzles.SignedPermutationSnarks.NetRuns",
+    "GraphPuzzles.SignedPermutationSnarks.OddTGain",
+    "GraphPuzzles.SignedPermutationSnarks.OddTInc",
+    "GraphPuzzles.SignedPermutationSnarks.OddTMain",
+    "GraphPuzzles.SignedPermutationSnarks.PNMain",
+    "GraphPuzzles.SignedPermutationSnarks.PetMain",
+    "GraphPuzzles.SignedPermutationSnarks.PetersenNumbers",
+    "GraphPuzzles.SignedPermutationSnarks.RimsMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10AgeMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10BgeMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10BitMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CflMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CjaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CjbMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CjcMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CntMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CtaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CtbMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CtcMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10CzzMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S10FinMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10LsaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10LsbMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10LscMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10OpnMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10ParMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10RnkMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10SetMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10ShfMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S10ThrMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10TrnMain",
+    "GraphPuzzles.SignedPermutationSnarks.S10WstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11BasMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11CycMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S11ExiMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11FewMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11FinMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11FloMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11ForMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11GraMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11MovMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11NeeMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11OneMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11ParMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11RunMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11SidArc",
+    "GraphPuzzles.SignedPermutationSnarks.S11SidMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11SixMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S11StpMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11StqMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11TwiMain",
+    "GraphPuzzles.SignedPermutationSnarks.S11TwoMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6BasMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6CCMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6ColMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6CorMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S6ExpMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6FinMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6FstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6HalAMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6HalBMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6HalBRow",
+    "GraphPuzzles.SignedPermutationSnarks.S6IntMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6LiftMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6NCMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6NNaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6NNbMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6NstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6OdaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6OdbMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6OmtMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6PorMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6RedMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6RotMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6RtAMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6RtBMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6RtCMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6SglMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6SndMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6SndRow",
+    "GraphPuzzles.SignedPermutationSnarks.S6Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S6TabMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6ThnMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6TstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S6TstRow",
+    "GraphPuzzles.SignedPermutationSnarks.S7ConMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7CutMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S7ExpMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7FinMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7PentMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7RatMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7RepMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7RowMain",
+    "GraphPuzzles.SignedPermutationSnarks.S7Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S7StdMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8AdaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8BckMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8BitMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8CPaMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8CloMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8CrsMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8CutMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S8FinMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8FndMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8FstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8JmpMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8PosMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8QuoMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8QuoRows",
+    "GraphPuzzles.SignedPermutationSnarks.S8RevMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8STeMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8SecHat",
+    "GraphPuzzles.SignedPermutationSnarks.S8SecMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S8ThrMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8TreMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8TstMain",
+    "GraphPuzzles.SignedPermutationSnarks.S8TwoMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9ArcList",
+    "GraphPuzzles.SignedPermutationSnarks.S9ArcMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9BalMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9BitMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9BlkMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9BndMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9BndRuns",
+    "GraphPuzzles.SignedPermutationSnarks.S9CIMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9CntComp",
+    "GraphPuzzles.SignedPermutationSnarks.S9CntEdge",
+    "GraphPuzzles.SignedPermutationSnarks.S9CntMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9CntPath",
+    "GraphPuzzles.SignedPermutationSnarks.S9Defs",
+    "GraphPuzzles.SignedPermutationSnarks.S9FailCount",
+    "GraphPuzzles.SignedPermutationSnarks.S9FailMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9NeedMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9PMMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9RnkMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9RunMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9SglCount",
+    "GraphPuzzles.SignedPermutationSnarks.S9SglMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9Statements",
+    "GraphPuzzles.SignedPermutationSnarks.S9TEMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9TRMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9ThrCount",
+    "GraphPuzzles.SignedPermutationSnarks.S9ThrMain",
+    "GraphPuzzles.SignedPermutationSnarks.S9TutMain",
+    "GraphPuzzles.SignedPermutationSnarks.SplitCurrents",
+    "GraphPuzzles.SignedPermutationSnarks.SplitMain",
+    "GraphPuzzles.SignedPermutationSnarks.SplitRuns",
+    "GraphPuzzles.SignedPermutationSnarks.Statements",
+    "GraphPuzzles.SignedPermutationSnarks.StatementsInduction",
+    "GraphPuzzles.SignedPermutationSnarks.SymBreaks",
+    "GraphPuzzles.SignedPermutationSnarks.SymClosed",
+    "GraphPuzzles.SignedPermutationSnarks.SymMain",
+    "GraphPuzzles.SignedPermutationSnarks.TrMain",
+    "GraphPuzzles.SignedPermutationSnarks.WtMain",
     "GraphPuzzles.SixFlow.Basic",
     "GraphPuzzles.SixFlow.Closure",
     "GraphPuzzles.SixFlow.Cuts",
@@ -7288,6 +7509,890 @@
     {
       "source": "GraphPuzzles/SignedFlowSix/WordMain.lean",
       "target": "GraphPuzzles/SignedFlowSix/WordMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS10.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS10.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS11.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS11.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS2to5.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS2to5.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS6.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS6.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS7.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS7.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS8.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS8.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AllS9.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AllS9.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiBlock.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiBlock.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiCS.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiCS.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiContract.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiContract.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiDisplay.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiDisplay.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiMatch.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiMatch.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiRank.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiRank.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiRestrict.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiRestrict.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiSign.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiSign.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ApiSym.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ApiSym.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/AsmMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/AsmMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/Audit.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/Claims.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ColMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ColMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/ColStrip.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/ColStrip.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CompBlock.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CompBlock.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CompGlue.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CompGlue.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CompMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CompMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CompRows.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CompRows.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CurMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CurMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CutFMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CutFMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CutMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/CycMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/CycMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/DefsInduction.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/DefsInduction.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EasyMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EasyMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EncCount.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EncCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EncCurrents.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EncCurrents.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EncMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EncMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EncPM.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EncPM.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/EncPos.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/EncPos.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourCut.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourMatch.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourMatch.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourObs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourObs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourShape.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourShape.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/FourTutte.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/FourTutte.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/GlueMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/GlueMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/GlueRow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/GlueRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/LiftBasic.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/LiftBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/LiftCut.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/LiftCut.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/LiftGraph.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/LiftGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/LiftMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/LiftMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/Main.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/MfmcMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/MfmcMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NNFlow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NNFlow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NNGraph.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NNGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NNMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NNMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NetFlow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NetFlow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NetMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NetMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NetRow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NetRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/NetRuns.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/NetRuns.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/OddTGain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/OddTGain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/OddTInc.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/OddTInc.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/OddTMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/OddTMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/PNMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/PNMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/PetMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/PetMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/PetersenNumbers.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/PetersenNumbers.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/README.md",
+      "target": "GraphPuzzles/SignedPermutationSnarks/README.md"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/RimsMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/RimsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10AgeMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10AgeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10BgeMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10BgeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10BitMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10BitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CflMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CflMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CjaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CjaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CjbMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CjbMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CjcMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CjcMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CntMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CntMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CtaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CtaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CtbMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CtbMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CtcMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CtcMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10CzzMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10CzzMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10FinMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10LsaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10LsaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10LsbMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10LsbMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10LscMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10LscMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10OpnMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10OpnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10ParMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10ParMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10RnkMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10RnkMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10SetMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10SetMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10ShfMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10ShfMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10ThrMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10ThrMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10TrnMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10TrnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S10WstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S10WstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11BasMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11BasMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11CycMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11CycMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11ExiMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11ExiMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11FewMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11FewMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11FinMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11FloMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11FloMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11ForMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11ForMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11GraMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11GraMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11MovMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11MovMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11NeeMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11NeeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11OneMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11OneMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11ParMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11ParMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11RunMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11RunMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11SidArc.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11SidArc.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11SidMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11SidMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11SixMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11SixMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11StpMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11StpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11StqMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11StqMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11TwiMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11TwiMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S11TwoMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S11TwoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6BasMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6BasMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6CCMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6CCMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6ColMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6ColMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6CorMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6CorMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6ExpMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6ExpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6FinMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6FstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6FstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6HalAMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6HalAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6HalBMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6HalBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6HalBRow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6HalBRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6IntMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6IntMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6LiftMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6LiftMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6NCMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6NCMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6NNaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6NNaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6NNbMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6NNbMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6NstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6NstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6OdaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6OdaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6OdbMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6OdbMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6OmtMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6OmtMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6PorMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6PorMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6RedMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6RedMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6RotMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6RotMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6RtAMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6RtAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6RtBMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6RtBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6RtCMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6RtCMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6SglMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6SglMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6SndMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6SndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6SndRow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6SndRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6TabMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6TabMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6ThnMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6ThnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6TstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6TstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S6TstRow.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S6TstRow.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7ConMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7ConMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7CutMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7CutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7ExpMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7ExpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7FinMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7PentMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7PentMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7RatMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7RatMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7RepMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7RepMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7RowMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7RowMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S7StdMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S7StdMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8AdaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8AdaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8BckMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8BckMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8BitMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8BitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8CPaMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8CPaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8CloMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8CloMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8CrsMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8CrsMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8CutMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8CutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8FinMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8FndMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8FndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8FstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8FstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8JmpMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8JmpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8PosMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8PosMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8QuoMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8QuoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8QuoRows.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8QuoRows.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8RevMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8RevMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8STeMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8STeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8SecHat.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8SecHat.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8SecMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8SecMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8ThrMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8ThrMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8TreMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8TreMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8TstMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8TstMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S8TwoMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S8TwoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9ArcList.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9ArcList.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9ArcMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9ArcMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9BalMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9BalMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9BitMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9BitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9BlkMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9BlkMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9BndMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9BndMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9BndRuns.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9BndRuns.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9CIMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9CIMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9CntComp.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9CntComp.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9CntEdge.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9CntEdge.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9CntMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9CntMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9CntPath.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9CntPath.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9Defs.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9FailCount.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9FailCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9FailMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9FailMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9NeedMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9NeedMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9PMMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9PMMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9RnkMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9RnkMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9RunMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9RunMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9SglCount.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9SglCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9SglMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9SglMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9TEMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9TEMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9TRMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9TRMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9ThrCount.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9ThrCount.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9ThrMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9ThrMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/S9TutMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/S9TutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SplitCurrents.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SplitCurrents.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SplitMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SplitMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SplitRuns.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SplitRuns.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/Statements.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/StatementsInduction.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/StatementsInduction.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SymBreaks.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SymBreaks.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SymClosed.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SymClosed.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/SymMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/SymMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/TrMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/TrMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/SignedPermutationSnarks/WtMain.lean",
+      "target": "GraphPuzzles/SignedPermutationSnarks/WtMain.lean"
     },
     {
       "source": "GraphPuzzles/SixFlow/Basic.lean",

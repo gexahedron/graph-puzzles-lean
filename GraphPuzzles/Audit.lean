@@ -14,6 +14,7 @@ public import GraphPuzzles.PfaffianPermutation.Audit
 public import GraphPuzzles.SignedFlowSix.Audit
 public import GraphPuzzles.FrankPermutation.Audit
 public import GraphPuzzles.FrankNonStrong.Audit
+public import GraphPuzzles.SignedPermutationSnarks.Audit
 
 @[expose] public section
 

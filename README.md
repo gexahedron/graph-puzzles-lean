@@ -60,6 +60,11 @@ gives counterexamples to both conjectures of Kompišová and Máčajová.
 construction and the count of irreducible examples. Only the upper bound for
 the supremum uses the six-flow theorem of Han, Li, Lu and Luo as a premise.
 
+[V.8 · Nowhere-zero 5-flows on signed permutation snarks](GraphPuzzles/SignedPermutationSnarks/README.md)
+classifies the exception up to switching and isomorphism. The proof includes both
+flow numbers of the exceptional signed Petersen graph and the gap bound for all
+flow-admissible signed permutation snarks.
+
 ## Further results
 
 - [Sabidussi’s compatibility conjecture with four colours](papers/sabidussi/sabidussi_proof.pdf)
