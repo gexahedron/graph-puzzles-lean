@@ -1,0 +1,16 @@
+Local checks [('five cycles', 12), ('local marks', 1276), ('local regions', 13313), ('pair test', 132), ('regions for packing', 39560), ('three terminal regions', 13016)]
+Distinct marked graphs 317020
+Different block profiles 83
+Blocks ((1, 1), (1, 1), (1, 1), (1, 1), (1, 1), (1, 1)) combinations 21361 largest difference -14
+Blocks ((1, 1), (1, 1), (1, 1), (1, 1), (2, 2)) combinations 26641 largest difference -5
+Blocks ((1, 1), (1, 1), (1, 1), (3, 3)) combinations 1742 largest difference -8
+Blocks ((1, 1), (1, 1), (1, 1), (4, 3)) combinations 112 largest difference -9
+Blocks ((1, 1), (1, 1), (2, 2), (2, 2)) combinations 4513 largest difference -3
+Blocks ((1, 1), (1, 1), (4, 4)) combinations 13 largest difference -12
+Blocks ((1, 1), (2, 2), (3, 3)) combinations 158 largest difference -6
+Blocks ((1, 1), (2, 2), (4, 3)) combinations 19 largest difference -8
+Blocks ((2, 2), (2, 2), (2, 2)) combinations 27 largest difference -2
+Blocks ((2, 2), (4, 4)) combinations 4 largest difference -9
+Blocks ((3, 3), (3, 3)) combinations 25 largest difference -7
+Blocks ((3, 3), (4, 3)) combinations 5 largest difference -10
+Blocks ((4, 3), (4, 3)) combinations 1 largest difference -11

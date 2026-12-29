@@ -1,0 +1,11 @@
+internal 7 16 {4: 11, 'forced': 5}
+internal 8 40 {2: 4, 4: 22, 'forced': 14}
+internal 9 73 {2: 12, 4: 5, 'forced': 56}
+internal 10 260 {2: 1, 4: 3, 'forced': 256}
+internal 11 906 {4: 4, 'forced': 902}
+side 0 6 {}
+side 0 8 {'all': 14}
+side 0 10 {2: 2, 4: 2, 'all': 152}
+side 1 6 {'all': 1}
+side 1 8 {'all': 60}
+side 1 10 {2: 10, 4: 6, 'all': 818}
