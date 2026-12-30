@@ -23,6 +23,7 @@ the source layout, and how to build and check the proofs.
 | Frank number and bipartizing matchings of cycle permutation graphs | [GraphPuzzles.FrankPermutation.Claims](FrankPermutation/Claims.lean) |
 | Frank number of non-strong snarks | [GraphPuzzles.FrankNonStrong.Claims](FrankNonStrong/Claims.lean) |
 | Nowhere-zero 5-flows on signed permutation snarks | [GraphPuzzles.SignedPermutationSnarks.Claims](SignedPermutationSnarks/Claims.lean) |
+| Sharp 9/2 bound for cycle permutation graphs other than the Petersen graph | [GraphPuzzles.NineHalves.Claims](NineHalves/Claims.lean) |
 
 The [paper index](../README.md) links the individual statements and solutions.
 

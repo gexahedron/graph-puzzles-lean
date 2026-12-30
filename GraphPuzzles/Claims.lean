@@ -16,6 +16,7 @@ public import GraphPuzzles.SignedFlowSix.Claims
 public import GraphPuzzles.FrankPermutation.Claims
 public import GraphPuzzles.FrankNonStrong.Claims
 public import GraphPuzzles.SignedPermutationSnarks.Claims
+public import GraphPuzzles.NineHalves.Claims
 
 @[expose] public section
 

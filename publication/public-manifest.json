@@ -18,7 +18,8 @@
     "Graph Puzzles IV.9 — Frank number and bipartizing matchings of cycle permutation graphs",
     "Graph Puzzles IV.10 — Frank number of non-strong snarks",
     "Graph Puzzles IV.11 — Seven finite checks for orientable 2-bisections of snarks of oddness 2 (Python and C++17)",
-    "Graph Puzzles V.8 — Nowhere-zero 5-flows on signed permutation snarks"
+    "Graph Puzzles V.8 — Nowhere-zero 5-flows on signed permutation snarks",
+    "Graph Puzzles V.9 — Circular flow numbers of permutation snarks, version 2, with sharpness and the separate computation packages for both versions"
   ],
   "roots": [
     "GraphPuzzles",
@@ -1036,6 +1037,154 @@
     "GraphPuzzles.Matching.TutteBridge",
     "GraphPuzzles.Matching.VertexMatching",
     "GraphPuzzles.Matching.VertexMatchingExtension",
+    "GraphPuzzles.NineHalves.Attainment",
+    "GraphPuzzles.NineHalves.Audit",
+    "GraphPuzzles.NineHalves.BasePairs",
+    "GraphPuzzles.NineHalves.Blanusa",
+    "GraphPuzzles.NineHalves.Boundary",
+    "GraphPuzzles.NineHalves.Cases",
+    "GraphPuzzles.NineHalves.Cells",
+    "GraphPuzzles.NineHalves.Chart",
+    "GraphPuzzles.NineHalves.Claims",
+    "GraphPuzzles.NineHalves.Clash",
+    "GraphPuzzles.NineHalves.Classifier",
+    "GraphPuzzles.NineHalves.CloseEven",
+    "GraphPuzzles.NineHalves.CloseOdd",
+    "GraphPuzzles.NineHalves.Closures",
+    "GraphPuzzles.NineHalves.Cut",
+    "GraphPuzzles.NineHalves.Darts",
+    "GraphPuzzles.NineHalves.Deficit",
+    "GraphPuzzles.NineHalves.Defs",
+    "GraphPuzzles.NineHalves.Eliminate",
+    "GraphPuzzles.NineHalves.Ends",
+    "GraphPuzzles.NineHalves.EvenZero",
+    "GraphPuzzles.NineHalves.Exits",
+    "GraphPuzzles.NineHalves.FiveCycle",
+    "GraphPuzzles.NineHalves.Forbidden",
+    "GraphPuzzles.NineHalves.Gluing",
+    "GraphPuzzles.NineHalves.Immediate",
+    "GraphPuzzles.NineHalves.Join",
+    "GraphPuzzles.NineHalves.Main",
+    "GraphPuzzles.NineHalves.Minorities",
+    "GraphPuzzles.NineHalves.Nineteen",
+    "GraphPuzzles.NineHalves.OddPair",
+    "GraphPuzzles.NineHalves.OddSigns",
+    "GraphPuzzles.NineHalves.Orbits",
+    "GraphPuzzles.NineHalves.Outward",
+    "GraphPuzzles.NineHalves.PairRows",
+    "GraphPuzzles.NineHalves.Parity",
+    "GraphPuzzles.NineHalves.Patch",
+    "GraphPuzzles.NineHalves.PetersenWords",
+    "GraphPuzzles.NineHalves.Pins",
+    "GraphPuzzles.NineHalves.Plain",
+    "GraphPuzzles.NineHalves.Release",
+    "GraphPuzzles.NineHalves.Relocate",
+    "GraphPuzzles.NineHalves.ReplacementTables",
+    "GraphPuzzles.NineHalves.Replacements",
+    "GraphPuzzles.NineHalves.Rings",
+    "GraphPuzzles.NineHalves.RootSigns",
+    "GraphPuzzles.NineHalves.RowPairs",
+    "GraphPuzzles.NineHalves.Rows",
+    "GraphPuzzles.NineHalves.S13ApaMain",
+    "GraphPuzzles.NineHalves.S13CloMain",
+    "GraphPuzzles.NineHalves.S13ColBasic",
+    "GraphPuzzles.NineHalves.S13ColMain",
+    "GraphPuzzles.NineHalves.S13CutBasic",
+    "GraphPuzzles.NineHalves.S13CutMain",
+    "GraphPuzzles.NineHalves.S13Defs",
+    "GraphPuzzles.NineHalves.S13EvnMain",
+    "GraphPuzzles.NineHalves.S13FinMain",
+    "GraphPuzzles.NineHalves.S13GluMain",
+    "GraphPuzzles.NineHalves.S13IsoBasic",
+    "GraphPuzzles.NineHalves.S13IsoMain",
+    "GraphPuzzles.NineHalves.S13ModMain",
+    "GraphPuzzles.NineHalves.S13PerMain",
+    "GraphPuzzles.NineHalves.S13PetMain",
+    "GraphPuzzles.NineHalves.S13RecMain",
+    "GraphPuzzles.NineHalves.S13Statements",
+    "GraphPuzzles.NineHalves.S13TopMain",
+    "GraphPuzzles.NineHalves.S2BasMain",
+    "GraphPuzzles.NineHalves.S2CutBasic",
+    "GraphPuzzles.NineHalves.S2Defs",
+    "GraphPuzzles.NineHalves.S2DistBasic",
+    "GraphPuzzles.NineHalves.S2DistMain",
+    "GraphPuzzles.NineHalves.S2FiveMain",
+    "GraphPuzzles.NineHalves.S2GenMain",
+    "GraphPuzzles.NineHalves.S2JaeMain",
+    "GraphPuzzles.NineHalves.S2NumBasic",
+    "GraphPuzzles.NineHalves.S2NumMain",
+    "GraphPuzzles.NineHalves.S2RimMain",
+    "GraphPuzzles.NineHalves.S2RunBasic",
+    "GraphPuzzles.NineHalves.S2Statements",
+    "GraphPuzzles.NineHalves.S2SymBasic",
+    "GraphPuzzles.NineHalves.S3ArithMain",
+    "GraphPuzzles.NineHalves.S3Defs",
+    "GraphPuzzles.NineHalves.S3IneqMain",
+    "GraphPuzzles.NineHalves.S3LabBasic",
+    "GraphPuzzles.NineHalves.S3LabMain",
+    "GraphPuzzles.NineHalves.S3PathMain",
+    "GraphPuzzles.NineHalves.S3RootBasic",
+    "GraphPuzzles.NineHalves.S3Statements",
+    "GraphPuzzles.NineHalves.S3TwoMain",
+    "GraphPuzzles.NineHalves.S3UniBasic",
+    "GraphPuzzles.NineHalves.S3UniMain",
+    "GraphPuzzles.NineHalves.S3ViolMain",
+    "GraphPuzzles.NineHalves.S4BlkMain",
+    "GraphPuzzles.NineHalves.S4Defs",
+    "GraphPuzzles.NineHalves.S4EvnMain",
+    "GraphPuzzles.NineHalves.S4ParMain",
+    "GraphPuzzles.NineHalves.S4PeAMain",
+    "GraphPuzzles.NineHalves.S4PeBMain",
+    "GraphPuzzles.NineHalves.S4RotMain",
+    "GraphPuzzles.NineHalves.S4SetBasic",
+    "GraphPuzzles.NineHalves.S4SetMain",
+    "GraphPuzzles.NineHalves.S4ShpMain",
+    "GraphPuzzles.NineHalves.S4SigMain",
+    "GraphPuzzles.NineHalves.S4Statements",
+    "GraphPuzzles.NineHalves.S4SymBasic",
+    "GraphPuzzles.NineHalves.S5BisMain",
+    "GraphPuzzles.NineHalves.S5Statements",
+    "GraphPuzzles.NineHalves.S6CorMain",
+    "GraphPuzzles.NineHalves.S6Defs",
+    "GraphPuzzles.NineHalves.S6ExpMain",
+    "GraphPuzzles.NineHalves.S6InaMain",
+    "GraphPuzzles.NineHalves.S6RegBasic",
+    "GraphPuzzles.NineHalves.S6RegMain",
+    "GraphPuzzles.NineHalves.S6SplMain",
+    "GraphPuzzles.NineHalves.S6Statements",
+    "GraphPuzzles.NineHalves.S7EspMain",
+    "GraphPuzzles.NineHalves.Sharp",
+    "GraphPuzzles.NineHalves.SharpCases",
+    "GraphPuzzles.NineHalves.SharpGraph",
+    "GraphPuzzles.NineHalves.SharpLower",
+    "GraphPuzzles.NineHalves.SharpRows",
+    "GraphPuzzles.NineHalves.Shore",
+    "GraphPuzzles.NineHalves.ShorePalette",
+    "GraphPuzzles.NineHalves.Shores",
+    "GraphPuzzles.NineHalves.Six",
+    "GraphPuzzles.NineHalves.SlideStep",
+    "GraphPuzzles.NineHalves.Sliding",
+    "GraphPuzzles.NineHalves.SquareSlides",
+    "GraphPuzzles.NineHalves.Statements",
+    "GraphPuzzles.NineHalves.Steps",
+    "GraphPuzzles.NineHalves.Straight",
+    "GraphPuzzles.NineHalves.Strips",
+    "GraphPuzzles.NineHalves.Survival",
+    "GraphPuzzles.NineHalves.Sweep",
+    "GraphPuzzles.NineHalves.SweepBoard",
+    "GraphPuzzles.NineHalves.SweepPatterns",
+    "GraphPuzzles.NineHalves.Switch",
+    "GraphPuzzles.NineHalves.Tait",
+    "GraphPuzzles.NineHalves.Tally",
+    "GraphPuzzles.NineHalves.Thread",
+    "GraphPuzzles.NineHalves.TrapEdges",
+    "GraphPuzzles.NineHalves.Traps",
+    "GraphPuzzles.NineHalves.Trial",
+    "GraphPuzzles.NineHalves.TrialSigns",
+    "GraphPuzzles.NineHalves.Walk",
+    "GraphPuzzles.NineHalves.Weave",
+    "GraphPuzzles.NineHalves.Wires",
+    "GraphPuzzles.NineHalves.Words",
     "GraphPuzzles.Petersen.CaseSix.PetersenCaseSixAdjacent",
     "GraphPuzzles.Petersen.CaseSix.PetersenCaseSixBase",
     "GraphPuzzles.Petersen.CaseSix.PetersenCaseSixOne",
@@ -5835,6 +5984,602 @@
       "target": "GraphPuzzles/Matching/VertexMatchingExtension.lean"
     },
     {
+      "source": "GraphPuzzles/NineHalves/Attainment.lean",
+      "target": "GraphPuzzles/NineHalves/Attainment.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Audit.lean",
+      "target": "GraphPuzzles/NineHalves/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/BasePairs.lean",
+      "target": "GraphPuzzles/NineHalves/BasePairs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Blanusa.lean",
+      "target": "GraphPuzzles/NineHalves/Blanusa.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Boundary.lean",
+      "target": "GraphPuzzles/NineHalves/Boundary.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Cases.lean",
+      "target": "GraphPuzzles/NineHalves/Cases.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Cells.lean",
+      "target": "GraphPuzzles/NineHalves/Cells.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Chart.lean",
+      "target": "GraphPuzzles/NineHalves/Chart.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Claims.lean",
+      "target": "GraphPuzzles/NineHalves/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Clash.lean",
+      "target": "GraphPuzzles/NineHalves/Clash.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Classifier.lean",
+      "target": "GraphPuzzles/NineHalves/Classifier.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/CloseEven.lean",
+      "target": "GraphPuzzles/NineHalves/CloseEven.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/CloseOdd.lean",
+      "target": "GraphPuzzles/NineHalves/CloseOdd.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Closures.lean",
+      "target": "GraphPuzzles/NineHalves/Closures.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Cut.lean",
+      "target": "GraphPuzzles/NineHalves/Cut.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Darts.lean",
+      "target": "GraphPuzzles/NineHalves/Darts.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Deficit.lean",
+      "target": "GraphPuzzles/NineHalves/Deficit.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Defs.lean",
+      "target": "GraphPuzzles/NineHalves/Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Eliminate.lean",
+      "target": "GraphPuzzles/NineHalves/Eliminate.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Ends.lean",
+      "target": "GraphPuzzles/NineHalves/Ends.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/EvenZero.lean",
+      "target": "GraphPuzzles/NineHalves/EvenZero.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Exits.lean",
+      "target": "GraphPuzzles/NineHalves/Exits.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/FiveCycle.lean",
+      "target": "GraphPuzzles/NineHalves/FiveCycle.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Forbidden.lean",
+      "target": "GraphPuzzles/NineHalves/Forbidden.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Gluing.lean",
+      "target": "GraphPuzzles/NineHalves/Gluing.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Immediate.lean",
+      "target": "GraphPuzzles/NineHalves/Immediate.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Join.lean",
+      "target": "GraphPuzzles/NineHalves/Join.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Main.lean",
+      "target": "GraphPuzzles/NineHalves/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Minorities.lean",
+      "target": "GraphPuzzles/NineHalves/Minorities.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Nineteen.lean",
+      "target": "GraphPuzzles/NineHalves/Nineteen.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/OddPair.lean",
+      "target": "GraphPuzzles/NineHalves/OddPair.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/OddSigns.lean",
+      "target": "GraphPuzzles/NineHalves/OddSigns.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Orbits.lean",
+      "target": "GraphPuzzles/NineHalves/Orbits.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Outward.lean",
+      "target": "GraphPuzzles/NineHalves/Outward.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/PairRows.lean",
+      "target": "GraphPuzzles/NineHalves/PairRows.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Parity.lean",
+      "target": "GraphPuzzles/NineHalves/Parity.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Patch.lean",
+      "target": "GraphPuzzles/NineHalves/Patch.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/PetersenWords.lean",
+      "target": "GraphPuzzles/NineHalves/PetersenWords.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Pins.lean",
+      "target": "GraphPuzzles/NineHalves/Pins.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Plain.lean",
+      "target": "GraphPuzzles/NineHalves/Plain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/README.md",
+      "target": "GraphPuzzles/NineHalves/README.md"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Release.lean",
+      "target": "GraphPuzzles/NineHalves/Release.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Relocate.lean",
+      "target": "GraphPuzzles/NineHalves/Relocate.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/ReplacementTables.lean",
+      "target": "GraphPuzzles/NineHalves/ReplacementTables.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Replacements.lean",
+      "target": "GraphPuzzles/NineHalves/Replacements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Rings.lean",
+      "target": "GraphPuzzles/NineHalves/Rings.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/RootSigns.lean",
+      "target": "GraphPuzzles/NineHalves/RootSigns.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/RowPairs.lean",
+      "target": "GraphPuzzles/NineHalves/RowPairs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Rows.lean",
+      "target": "GraphPuzzles/NineHalves/Rows.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13ApaMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13ApaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13CloMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13CloMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13ColBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S13ColBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13ColMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13ColMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13CutBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S13CutBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13CutMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13CutMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13Defs.lean",
+      "target": "GraphPuzzles/NineHalves/S13Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13EvnMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13EvnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13FinMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13FinMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13GluMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13GluMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13IsoBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S13IsoBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13IsoMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13IsoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13ModMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13ModMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13PerMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13PerMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13PetMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13PetMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13RecMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13RecMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S13Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S13TopMain.lean",
+      "target": "GraphPuzzles/NineHalves/S13TopMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2BasMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2BasMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2CutBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S2CutBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2Defs.lean",
+      "target": "GraphPuzzles/NineHalves/S2Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2DistBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S2DistBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2DistMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2DistMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2FiveMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2FiveMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2GenMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2GenMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2JaeMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2JaeMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2NumBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S2NumBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2NumMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2NumMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2RimMain.lean",
+      "target": "GraphPuzzles/NineHalves/S2RimMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2RunBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S2RunBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S2Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S2SymBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S2SymBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3ArithMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3ArithMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3Defs.lean",
+      "target": "GraphPuzzles/NineHalves/S3Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3IneqMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3IneqMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3LabBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S3LabBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3LabMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3LabMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3PathMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3PathMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3RootBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S3RootBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S3Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3TwoMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3TwoMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3UniBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S3UniBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3UniMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3UniMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S3ViolMain.lean",
+      "target": "GraphPuzzles/NineHalves/S3ViolMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4BlkMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4BlkMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4Defs.lean",
+      "target": "GraphPuzzles/NineHalves/S4Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4EvnMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4EvnMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4ParMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4ParMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4PeAMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4PeAMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4PeBMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4PeBMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4RotMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4RotMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4SetBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S4SetBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4SetMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4SetMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4ShpMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4ShpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4SigMain.lean",
+      "target": "GraphPuzzles/NineHalves/S4SigMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S4Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S4SymBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S4SymBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S5BisMain.lean",
+      "target": "GraphPuzzles/NineHalves/S5BisMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S5Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S5Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6CorMain.lean",
+      "target": "GraphPuzzles/NineHalves/S6CorMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6Defs.lean",
+      "target": "GraphPuzzles/NineHalves/S6Defs.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6ExpMain.lean",
+      "target": "GraphPuzzles/NineHalves/S6ExpMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6InaMain.lean",
+      "target": "GraphPuzzles/NineHalves/S6InaMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6RegBasic.lean",
+      "target": "GraphPuzzles/NineHalves/S6RegBasic.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6RegMain.lean",
+      "target": "GraphPuzzles/NineHalves/S6RegMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6SplMain.lean",
+      "target": "GraphPuzzles/NineHalves/S6SplMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S6Statements.lean",
+      "target": "GraphPuzzles/NineHalves/S6Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/S7EspMain.lean",
+      "target": "GraphPuzzles/NineHalves/S7EspMain.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Sharp.lean",
+      "target": "GraphPuzzles/NineHalves/Sharp.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SharpCases.lean",
+      "target": "GraphPuzzles/NineHalves/SharpCases.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SharpGraph.lean",
+      "target": "GraphPuzzles/NineHalves/SharpGraph.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SharpLower.lean",
+      "target": "GraphPuzzles/NineHalves/SharpLower.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SharpRows.lean",
+      "target": "GraphPuzzles/NineHalves/SharpRows.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Shore.lean",
+      "target": "GraphPuzzles/NineHalves/Shore.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/ShorePalette.lean",
+      "target": "GraphPuzzles/NineHalves/ShorePalette.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Shores.lean",
+      "target": "GraphPuzzles/NineHalves/Shores.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Six.lean",
+      "target": "GraphPuzzles/NineHalves/Six.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SlideStep.lean",
+      "target": "GraphPuzzles/NineHalves/SlideStep.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Sliding.lean",
+      "target": "GraphPuzzles/NineHalves/Sliding.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SquareSlides.lean",
+      "target": "GraphPuzzles/NineHalves/SquareSlides.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Statements.lean",
+      "target": "GraphPuzzles/NineHalves/Statements.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Steps.lean",
+      "target": "GraphPuzzles/NineHalves/Steps.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Straight.lean",
+      "target": "GraphPuzzles/NineHalves/Straight.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Strips.lean",
+      "target": "GraphPuzzles/NineHalves/Strips.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Survival.lean",
+      "target": "GraphPuzzles/NineHalves/Survival.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Sweep.lean",
+      "target": "GraphPuzzles/NineHalves/Sweep.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SweepBoard.lean",
+      "target": "GraphPuzzles/NineHalves/SweepBoard.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/SweepPatterns.lean",
+      "target": "GraphPuzzles/NineHalves/SweepPatterns.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Switch.lean",
+      "target": "GraphPuzzles/NineHalves/Switch.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Tait.lean",
+      "target": "GraphPuzzles/NineHalves/Tait.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Tally.lean",
+      "target": "GraphPuzzles/NineHalves/Tally.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Thread.lean",
+      "target": "GraphPuzzles/NineHalves/Thread.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/TrapEdges.lean",
+      "target": "GraphPuzzles/NineHalves/TrapEdges.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Traps.lean",
+      "target": "GraphPuzzles/NineHalves/Traps.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Trial.lean",
+      "target": "GraphPuzzles/NineHalves/Trial.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/TrialSigns.lean",
+      "target": "GraphPuzzles/NineHalves/TrialSigns.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Walk.lean",
+      "target": "GraphPuzzles/NineHalves/Walk.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Weave.lean",
+      "target": "GraphPuzzles/NineHalves/Weave.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Wires.lean",
+      "target": "GraphPuzzles/NineHalves/Wires.lean"
+    },
+    {
+      "source": "GraphPuzzles/NineHalves/Words.lean",
+      "target": "GraphPuzzles/NineHalves/Words.lean"
+    },
+    {
       "source": "GraphPuzzles/Petersen/CaseSix/PetersenCaseSixAdjacent.lean",
       "target": "GraphPuzzles/Petersen/CaseSix/PetersenCaseSixAdjacent.lean"
     },
@@ -8871,6 +9616,22 @@
       "target": "Palomar/GP58/formalization.yaml"
     },
     {
+      "source": "Palomar/GP59/Challenge.lean",
+      "target": "Palomar/GP59/Challenge.lean"
+    },
+    {
+      "source": "Palomar/GP59/Solution.lean",
+      "target": "Palomar/GP59/Solution.lean"
+    },
+    {
+      "source": "Palomar/GP59/comparator.json",
+      "target": "Palomar/GP59/comparator.json"
+    },
+    {
+      "source": "Palomar/GP59/formalization.yaml",
+      "target": "Palomar/GP59/formalization.yaml"
+    },
+    {
       "source": "README.md",
       "target": "README.md"
     },
@@ -9141,6 +9902,98 @@
     {
       "source": "papers/gp48/programs/windows.cpp",
       "target": "papers/gp48/programs/windows.cpp"
+    },
+    {
+      "source": "papers/gp59/README.md",
+      "target": "papers/gp59/README.md"
+    },
+    {
+      "source": "papers/gp59/nine_halves/README.md",
+      "target": "papers/gp59/nine_halves/README.md"
+    },
+    {
+      "source": "papers/gp59/nine_halves/checks/fourcut.py",
+      "target": "papers/gp59/nine_halves/checks/fourcut.py"
+    },
+    {
+      "source": "papers/gp59/nine_halves/checks/lifts.py",
+      "target": "papers/gp59/nine_halves/checks/lifts.py"
+    },
+    {
+      "source": "papers/gp59/nine_halves/checks/replay.txt",
+      "target": "papers/gp59/nine_halves/checks/replay.txt"
+    },
+    {
+      "source": "papers/gp59/nine_halves/checks/terminals.py",
+      "target": "papers/gp59/nine_halves/checks/terminals.py"
+    },
+    {
+      "source": "papers/gp59/nine_halves/checks/verify.py",
+      "target": "papers/gp59/nine_halves/checks/verify.py"
+    },
+    {
+      "source": "papers/gp59/nine_halves/tables.txt",
+      "target": "papers/gp59/nine_halves/tables.txt"
+    },
+    {
+      "source": "papers/gp59/programs/corners.log",
+      "target": "papers/gp59/programs/corners.log"
+    },
+    {
+      "source": "papers/gp59/programs/corners.py",
+      "target": "papers/gp59/programs/corners.py"
+    },
+    {
+      "source": "papers/gp59/programs/crosscheck/alternating.cpp",
+      "target": "papers/gp59/programs/crosscheck/alternating.cpp"
+    },
+    {
+      "source": "papers/gp59/programs/crosscheck/alternating.log",
+      "target": "papers/gp59/programs/crosscheck/alternating.log"
+    },
+    {
+      "source": "papers/gp59/programs/crosscheck/cert.py",
+      "target": "papers/gp59/programs/crosscheck/cert.py"
+    },
+    {
+      "source": "papers/gp59/programs/crosscheck/matching.cases",
+      "target": "papers/gp59/programs/crosscheck/matching.cases"
+    },
+    {
+      "source": "papers/gp59/programs/fourcut.log",
+      "target": "papers/gp59/programs/fourcut.log"
+    },
+    {
+      "source": "papers/gp59/programs/fourcut.py",
+      "target": "papers/gp59/programs/fourcut.py"
+    },
+    {
+      "source": "papers/gp59/programs/independent.log",
+      "target": "papers/gp59/programs/independent.log"
+    },
+    {
+      "source": "papers/gp59/programs/independent.py",
+      "target": "papers/gp59/programs/independent.py"
+    },
+    {
+      "source": "papers/gp59/programs/orders.cpp",
+      "target": "papers/gp59/programs/orders.cpp"
+    },
+    {
+      "source": "papers/gp59/programs/orders.log",
+      "target": "papers/gp59/programs/orders.log"
+    },
+    {
+      "source": "papers/gp59/programs/small.log",
+      "target": "papers/gp59/programs/small.log"
+    },
+    {
+      "source": "papers/gp59/programs/small.py",
+      "target": "papers/gp59/programs/small.py"
+    },
+    {
+      "source": "papers/gp59/programs/verify.py",
+      "target": "papers/gp59/programs/verify.py"
     },
     {
       "source": "papers/sabidussi/sabidussi_proof.pdf",

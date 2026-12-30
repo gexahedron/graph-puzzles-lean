@@ -52,6 +52,7 @@ does not establish registration.
 | V.4 | `Palomar/GP54/comparator.json` | The lower golden inequality, the planar equality case and divisibility. Strictness for snarks assumes the four-colour theorem in Tait’s form. |
 | V.6 | `Palomar/GP56/comparator.json` | Nowhere-zero integer 5-flows for weak oddness and ordinary oddness at most four, and the cyclic cut bound for a minimum counterexample. |
 | V.8 | `Palomar/GP58/comparator.json` | The two classifications by switching and isomorphism, the Petersen flow numbers and the gap bound for signed permutation snarks. |
+| V.9, v2 | `Palomar/GP59/comparator.json` | A 9/2-flow outside the Petersen class, the least feasible parameter and its bounds, sharpness on 18 vertices and exclusion of 14/3. |
 
 The library audit for IV.7 also checks the rooted reduction and chord diagram results.
 To run the full Palomar preflight on one paper, select its number in the workflow

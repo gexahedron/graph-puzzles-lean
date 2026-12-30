@@ -1,0 +1,152 @@
+version: "v0.4"
+project:
+  name: "Graph Puzzles V.9 — Circular flow numbers of permutation snarks, version 2"
+  description: >-
+    A cycle permutation graph is a finite simple cubic graph whose vertices
+    partition into two induced cycles. Its circular flow number is the least
+    real r for which some orientation admits a conserved flow with values
+    in [1, r − 1].
+
+    Every cycle permutation graph except the Petersen graph admits a
+    circular 9/2-flow. The bound is sharp on an 18-vertex Blanuša
+    snark. The Petersen graph has circular flow number five. No cycle
+    permutation graph has circular flow number 14/3. The least feasible
+    parameter exists and exceeds four when the graph has no proper
+    3-edge-colouring.
+  authors: ["Nikolay Ulyanov"]
+  responsible_maintainers: ["Nikolay Ulyanov"]
+  license: Apache-2.0
+classification:
+  arxiv: [math.CO]
+  msc2020: [05C21, 05C15, 05C70]
+
+sources:
+  - title: "Graph Puzzles V.9-preview: Circular flow numbers of permutation snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.11619v2
+    license: CC-BY-4.0
+    type: paper
+    relationship: formalizes
+    location: "Theorem 1.1 and its consequences in Section 1"
+    note: >-
+      The manuscript credits “Nikolay Ulyanov + AI-Slop”. This comparison
+      covers the revised bound without a cyclic connectivity assumption.
+  - title: "Graph Puzzles V.9-preview: Circular flow numbers of permutation snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.11619v1
+    license: CC-BY-4.0
+    type: paper
+    relationship: adapts
+    location: "Sections 2–7 and 13, Conjecture 15.1"
+    note: >-
+      The proof adapts parts of the earlier development for the 14/3
+      bound. Version 2 proves the conjectured 9/2 bound.
+  - title: "Graph Puzzles IV.9-preview: Frank number and bipartizing matchings of cycle permutation graphs"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.10671v1
+    license: CC-BY-4.0
+    type: paper
+    relationship: background
+    location: "Theorem 1.4"
+    note: >-
+      The proof uses the formalized matching theorem on the original
+      graph and on the smaller graphs in the two replacement arguments.
+  - title: "Nowhere-zero flow problems"
+    authors: ["François Jaeger"]
+    id: https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Jaeger2.pdf
+    type: paper
+    relationship: background
+    location: "Theorem 4.9"
+    note: >-
+      The balanced valuation criterion motivates the signing inequality.
+      Lean derives the needed implication from circulation bounds.
+  - title: "Graph Puzzles V.1-preview: Circular flow numbers of cyclically 5-edge-connected snarks"
+    authors: ["Nikolay Ulyanov"]
+    id: https://hexagonmath.org/2612.00959v2
+    license: CC-BY-4.0
+    type: paper
+    relationship: background
+    location: "Lemma 2.1"
+    note: >-
+      The rounding argument is used in the proof of equivalence between
+      real and modular flows. Lean proves a form allowing a small error.
+  - title: "Computational results and new bounds for the circular flow number of snarks"
+    authors: ["Jan Goedgebeur", "Davide Mattiolo", "Giuseppe Mazzuoccolo"]
+    id: https://doi.org/10.1016/j.disc.2020.112026
+    type: paper
+    relationship: independently-proves
+    location: "Existence of a sharp example of order 18 from Theorem 4.2 and the following remark"
+    note: >-
+      The Lean proof gives an explicit permutation on nine positions and
+      identifies its graph with the Blanuša construction for k = 2.
+      The upper bound on this example has an explicit flow certificate
+      and the lower bound uses a finite cut argument. The comparison
+      covers this example only.
+
+related_formalizations:
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/4ff42860a5a46e41ffc0c727bb80155255c49303/GraphPuzzles/FrankPermutation
+    relationship: builds-on
+    note: >-
+      Graph Puzzles IV.9 supplies the matching and the passage from a display
+      to the model on two cyclically numbered rims.
+  - id: https://github.com/gexahedron/graph-puzzles-lean/tree/8b8802d318b87b08512380cb22c3a20592ab3a52/GraphPuzzles/ComplexFlow
+    relationship: builds-on
+    note: >-
+      The compactness argument for normed groups in Graph Puzzles V.2
+      gives existence of a least flow parameter over the reals.
+
+status:
+  scope: >-
+    The graph has finite vertex and edge types, two numbered ends per
+    edge, no loops or parallel edges and degree three at each vertex.
+    A display consists of two disjoint induced circuits covering all
+    vertices. The Petersen exception is up to graph isomorphism with
+    arbitrary reversals of edge ends. A real flow uses signed values
+    whose absolute values belong to [1, r − 1]. Its divergence vanishes
+    at every vertex.
+
+    The first comparison proves existence at 9/2 outside the exception.
+    The second proves existence of a least feasible parameter at least
+    two and gives its bounds, including equality at five precisely on
+    the Petersen graph. The third gives a non-3-edge-colourable example
+    on 18 vertices with a 9/2-flow and no flow at any smaller parameter.
+    A vertex bijection preserving and reflecting adjacency identifies it
+    with a dot product of two Petersen graphs specified in the Challenge.
+    The fourth excludes 14/3 even as an infimum for every graph in the
+    class, including the Petersen graph.
+  axioms: [propext, Classical.choice, Quot.sound]
+fidelity:
+  divergences: >-
+    All finite implications and the boundary witnesses are verified in
+    Lean. Python programs helped find witnesses and are unnecessary for
+    checking the proof. The least-parameter assertion and direct proof of
+    sharpness supplement the manuscript. The witness has a cyclic four-cut.
+    Conjecture 1.2 about cyclically 5-edge-connected permutation snarks
+    remains outside the result. The proof guide in GraphPuzzles/NineHalves
+    gives the correspondence to the paper.
+
+automation:
+  methods:
+    - method: agent
+      models: ["Claude"]
+      tool_setup: >-
+        Claude developed the earlier Lean modules for version 1. Parts of
+        that work on signings, matchings, shores and four-cuts were adapted
+        for this proof. The model version is unconfirmed.
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Codex adapted the earlier development, formalized the five-cut
+        classification, sliding argument and replacements, and supplied
+        the modular boundary certificates. Codex also proved sharpness,
+        connected the compactness theorem and prepared the comparisons.
+  notes: >-
+    Nikolay Ulyanov directs the project and maintains the formalization.
+    The paper is primarily AI-generated.
+review:
+  status: self-assessed
+  notes: >-
+    Codex checked the statements against version 2, the proof dependencies
+    and the axiom lists. The author reports understanding parts of the
+    manuscript. No independent human verification of the Lean proof is claimed.

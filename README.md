@@ -26,6 +26,7 @@ The paper links identify the versions used for the statements.
 | [V.4 · Golden inequalities and snark flow polynomials](https://hexagonmath.org/2612.04783v1) | [Proofs](GraphPuzzles/FlowPolynomial/Final.lean) | [Statement](Palomar/GP54/Challenge.lean) · [Solution](Palomar/GP54/Solution.lean) · [Scope](Palomar/GP54/formalization.yaml) |
 | [V.6 · Nowhere-zero 5-flows on cubic graphs of weak oddness at most 4](https://hexagonmath.org/2612.09768v1) | [Proofs](GraphPuzzles/FiveFlowOddness/Claims.lean) | [Statement](Palomar/GP56/Challenge.lean) · [Solution](Palomar/GP56/Solution.lean) · [Scope](Palomar/GP56/formalization.yaml) |
 | [V.8 · Nowhere-zero 5-flows on signed permutation snarks](https://hexagonmath.org/2612.10946v1) | [Proofs](GraphPuzzles/SignedPermutationSnarks/Claims.lean) | [Statement](Palomar/GP58/Challenge.lean) · [Solution](Palomar/GP58/Solution.lean) · [Scope](Palomar/GP58/formalization.yaml) |
+| [V.9 · Circular flow numbers of permutation snarks, v2](https://hexagonmath.org/2612.11619v2) | [Proofs](GraphPuzzles/NineHalves/Claims.lean) | [Statement](Palomar/GP59/Challenge.lean) · [Solution](Palomar/GP59/Solution.lean) · [Scope](Palomar/GP59/formalization.yaml) |
 
 For V.4 the lower golden inequality and its planar equality criterion are unconditional.
 The implication from non-three-edge-colourability to strictness takes the four-colour
@@ -65,6 +66,13 @@ the supremum uses the six-flow theorem of Han, Li, Lu and Luo as a premise.
 classifies the exception up to switching and isomorphism. The proof includes both
 flow numbers of the exceptional signed Petersen graph and the gap bound for all
 flow-admissible signed permutation snarks.
+
+## Circular flow numbers
+
+[V.9 · Circular flow numbers of permutation snarks](GraphPuzzles/NineHalves/README.md)
+proves that every cycle permutation graph except the Petersen graph admits a
+circular 9/2-flow. The Lean proof also checks an 18-vertex example attaining
+the bound and excludes 14/3 as a circular flow number throughout the class.
 
 ## Further results
 

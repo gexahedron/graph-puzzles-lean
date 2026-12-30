@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Palomar.GP59.Challenge",
+  "solution_module": "Palomar.GP59.Solution",
+  "theorem_names": [
+    "GraphPuzzles.NineHalves.GP59.theorem_1_1",
+    "GraphPuzzles.NineHalves.GP59.flow_number",
+    "GraphPuzzles.NineHalves.GP59.sharpness",
+    "GraphPuzzles.NineHalves.GP59.no_fourteen_thirds"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

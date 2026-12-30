@@ -7,6 +7,9 @@ upper bound 9/2 for all cycle permutation graphs except the Petersen graph.
 The article contains its finite tables and their derivations.
 [Replay the revised tables](nine_halves/) with Python and the standard library.
 
+The [Lean formalization](../../GraphPuzzles/NineHalves/README.md) checks
+the proof and sharpness independently of these programs.
+
 ## Version 1
 
 The [original article](https://hexagonmath.org/2612.11619v1)
