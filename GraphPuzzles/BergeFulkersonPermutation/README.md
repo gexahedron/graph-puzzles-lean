@@ -1,7 +1,14 @@
 # Berge–Fulkerson covers of cycle permutation graphs (Graph Puzzles I.2)
 
-Lean formalization of *Graph Puzzles I.2-preview: Berge–Fulkerson covers of cycle permutation
-graphs*.
+The [version 2 proof](Unsigned/README.md) gives two single-spoke matchings
+for either chosen odd rim. The [Python checks](../../papers/gp12/README.md)
+reproduce the finite calculation and the examples.
+
+## Version 1
+
+The statements and comparison below refer to [Nikolay Ulyanov,
+*Berge–Fulkerson covers of cycle permutation graphs*, Graph Puzzles I.2,
+version 1](https://hexagonmath.org/2612.10000v1).
 
 ```
 lake build GraphPuzzles.BergeFulkersonPermutation.Audit --wfail

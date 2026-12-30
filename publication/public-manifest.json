@@ -19,14 +19,16 @@
     "Graph Puzzles IV.10 — Frank number of non-strong snarks",
     "Graph Puzzles IV.11 — Seven finite checks for orientable 2-bisections of snarks of oddness 2 (Python and C++17)",
     "Graph Puzzles V.8 — Nowhere-zero 5-flows on signed permutation snarks",
-    "Graph Puzzles V.9 — Circular flow numbers of permutation snarks, version 2, with sharpness and the separate computation packages for both versions"
+    "Graph Puzzles V.9 — Circular flow numbers of permutation snarks, version 2, with sharpness and the separate computation packages for both versions",
+    "Graph Puzzles I.2, version 2 — two single-spoke matchings on either prescribed odd rim, with the width-11 Lean proof and Python checks"
   ],
   "roots": [
     "GraphPuzzles",
     "GraphPuzzles.Audit",
     "GraphPuzzles.FrankPermutation.FrankSanity",
     "GraphPuzzles.FrankPermutation.MatchingSanity",
-    "GraphPuzzles.FrankNonStrong.Sanity"
+    "GraphPuzzles.FrankNonStrong.Sanity",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Audit"
   ],
   "modules": [
     "GraphPuzzles",
@@ -135,6 +137,56 @@
     "GraphPuzzles.BergeFulkersonPermutation.TravMain",
     "GraphPuzzles.BergeFulkersonPermutation.TravMult",
     "GraphPuzzles.BergeFulkersonPermutation.TravRim",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Audit",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Block",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Branch",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Claims",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Code",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.CyclicSum",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Display",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Distinct",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finish",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite10",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite11",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite3",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite4",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite5",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite6",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite7",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite8",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Finite9",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.FiniteCheck",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.FiniteData",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.FiniteLists",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.FiniteSound",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Geometry",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Hyp",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Input",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.LayerDefs",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Layers",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Main",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Pack",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.PackModels",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Path",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.PathCore",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.PathDefs",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Sound",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Success",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.SuccessCore",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Terminal",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.TerminalOrder",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Trial",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Win",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness10",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness11",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness3",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness4",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness5",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness6",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness7",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness8",
+    "GraphPuzzles.BergeFulkersonPermutation.Unsigned.Witness9",
     "GraphPuzzles.Bricks.BicriticalSplicing",
     "GraphPuzzles.Bricks.BraceContraction",
     "GraphPuzzles.Bricks.BraceRemovability",
@@ -2330,6 +2382,210 @@
     {
       "source": "GraphPuzzles/BergeFulkersonPermutation/TravRim.lean",
       "target": "GraphPuzzles/BergeFulkersonPermutation/TravRim.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Audit.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Audit.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Block.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Block.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Branch.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Branch.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Claims.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Claims.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Code.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Code.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/CyclicSum.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/CyclicSum.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Display.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Display.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Distinct.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Distinct.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finish.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finish.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite10.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite10.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite11.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite11.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite3.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite3.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite4.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite4.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite5.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite5.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite6.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite6.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite7.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite7.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite8.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite8.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite9.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Finite9.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteCheck.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteCheck.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteData.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteData.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteLists.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteLists.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteSound.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/FiniteSound.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Geometry.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Geometry.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Hyp.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Hyp.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Input.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Input.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/LayerDefs.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/LayerDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Layers.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Layers.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Main.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Main.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Pack.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Pack.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PackModels.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PackModels.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Path.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Path.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PathCore.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PathCore.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PathDefs.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/PathDefs.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/README.md",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/README.md"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Sound.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Sound.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Success.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Success.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/SuccessCore.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/SuccessCore.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Terminal.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Terminal.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/TerminalOrder.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/TerminalOrder.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Trial.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Trial.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Win.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Win.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness10.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness10.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness11.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness11.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness3.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness3.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness4.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness4.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness5.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness5.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness6.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness6.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness7.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness7.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness8.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness8.lean"
+    },
+    {
+      "source": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness9.lean",
+      "target": "GraphPuzzles/BergeFulkersonPermutation/Unsigned/Witness9.lean"
     },
     {
       "source": "GraphPuzzles/Bricks/BicriticalSplicing.lean",
@@ -9714,6 +9970,18 @@
     {
       "source": "papers/factorisations/unique_factorisation_snarks.tex",
       "target": "papers/factorisations/unique_factorisation_snarks.tex"
+    },
+    {
+      "source": "papers/gp12/README.md",
+      "target": "papers/gp12/README.md"
+    },
+    {
+      "source": "papers/gp12/blocks.py",
+      "target": "papers/gp12/blocks.py"
+    },
+    {
+      "source": "papers/gp12/graphs.py",
+      "target": "papers/gp12/graphs.py"
     },
     {
       "source": "papers/gp410/README.md",
